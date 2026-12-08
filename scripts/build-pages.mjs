@@ -36,7 +36,8 @@ async function write(path, text) {
 function target(path) {
   if (!path.startsWith('/') || path.startsWith('//')) return path;
   const url = new URL(path, website.origin);
-  if (/^\/(?:admin|media)(?:\/|$)/.test(url.pathname)) return live.origin + path;
+  const adminDetail = url.pathname.startsWith('/admin/') && url.pathname !== '/admin/';
+  if (adminDetail || /^\/media(?:\/|$)/.test(url.pathname)) return live.origin + path;
   const local = url.pathname.endsWith('/') || posix.extname(url.pathname) ? url.pathname : url.pathname+'/';
   return website.pathname.slice(0,-1) + local + url.search + url.hash;
 }

@@ -1,6 +1,6 @@
 # Defavico Travel
 
-[**Mở website Defavico Travel trên GitHub Pages**](https://nguyencaodat1-vata.github.io/defavico-travel/) · [Xem các tour](https://nguyencaodat1-vata.github.io/defavico-travel/tours/) · [Trang quản trị](https://defavico-travel.nguyencaodat1.chatgpt.site/admin)
+[**Mở website Defavico Travel trên GitHub Pages**](https://nguyencaodat1-vata.github.io/defavico-travel/) · [Xem các tour](https://nguyencaodat1-vata.github.io/defavico-travel/tours/) · [Trang quản trị](https://nguyencaodat1-vata.github.io/defavico-travel/admin/)
 
 Khách có thể xem lịch trình và mở email tư vấn được điền sẵn theo tour hoặc dịch vụ. Biểu mẫu trực tuyến và trang quản trị chạy trên [hệ thống Defavico](https://defavico-travel.nguyencaodat1.chatgpt.site) và yêu cầu tài khoản được cấp quyền.
 
