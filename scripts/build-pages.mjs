@@ -111,11 +111,6 @@ const consultation='<div class="gf-wrap"><nav class="gf-crumb" aria-label="Đư�
 await page('/tu-van','Yêu cầu tư vấn',consultation,{state:{interests,email:view.gfOffice.email,online:live.origin+'/tu-van',defaultImage:target('/assets/riviera.jpg')}});
 await page('/404.html','Không tìm thấy trang',view.notFound(),{missing:true});
 
-for (const route of ['admin']){
-  const destination=new URL('/'+route,live).href;
-  const label='Mở trang quản trị';
-  const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+label+' | Defavico Travel</title><link rel="stylesheet" href="'+target('/base.css')+'"></head><body><main class="startup-shell"><h1>'+label+'</h1><a id="destination" href="'+escape(destination)+'">'+label+' trên website Defavico Travel</a></main><script>location.replace(document.getElementById("destination").href+location.search+location.hash);</script></body></html>';
-  await write(route+'/index.html',html);
-}
+await write('admin/index.html', await read(join(project, 'scripts/pages-admin.html')));
 await write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+docs.map(url=>'<url><loc>'+escape(url)+'</loc></url>').join('')+'</urlset>\n');
 console.log('Built '+docs.length+' public pages plus the authenticated admin entry and a 404 page in pages-output/.');
