@@ -19,7 +19,7 @@ async function write(path, body) {
 const values = ['categories','designDefaults','iconPaths','gfOffice','gfCategories'];
 const functions = [
   'esc','imgUrl','picture','ico','routeTour','tranPrice','designSection','designHeading','designLink','siteAnchor','nav','foot','kicker','trail','tourCard',
-  'postCard','designCTA','homeView','selectOpt','catalogueView','vehicleGalleryView','detailView','journalView',
+  'postCard','designCTA','homeView','selectOpt','catalogueView','vehicleGalleryView','catalogueOriginal','detailView','journalView',
   'innerImage','innerCta','publicContactView','articleView','aboutView','notFound','normalizeText','matchesTourQuery','bindNav','bindHero','bindGallery','gfContent','gfArrow','servicesView'
 ];
 async function importWithExports(source, names) {

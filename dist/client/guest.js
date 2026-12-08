@@ -200,33 +200,57 @@ function vehicleGalleryView(record) {
     (photo.caption?'<small>'+esc(photo.caption)+'</small>':'')+'</figcaption>':'')+'</figure>'
  ).join('')+'</div></section>';
 }
+function catalogueOriginal(t) {
+ const url = imgUrl(t.catalogueUrl);
+ if (!url && !t.catalogueText) return '';
+ const page = t.cataloguePage ? ' · Trang '+esc(t.cataloguePage) : '';
+ return '<section class="dv-cat-original"><h3>Catalogue Defavico Travel</h3>'+
+   '<p>European Travel Collection'+page+'</p>'+
+   (url?'<a class="dv-textlink" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Xem trang catalogue gốc '+ico('northeast',15)+'</a>':'')+
+   (t.catalogueText?'<details><summary>Đọc nội dung bản gốc</summary><p class="dv-cat-transcript">'+esc(t.catalogueText)+'</p></details>':'')+'</section>';
+}
 function detailView(t,c) {
  const page=designSection(c,'tours');
  const days = t.days || [];
- const gallery = [...new Set([t.image,...(t.gallery || [])].map(photo => imgUrl(typeof photo === 'string' ? photo : photo?.url)).filter(Boolean))];
+ const photoMetadata = new Map((t.galleryDetails || t.gallery || []).filter(photo => photo && typeof photo==='object').map(photo => [imgUrl(photo.url),photo]));
+ const gallery = [...new Set([t.image,...(t.gallery || [])].map(photo => imgUrl(typeof photo === 'string' ? photo : photo?.url)).filter(Boolean))].map((url,index)=>{
+   const photo=photoMetadata.get(url) || {};
+   const license=photo.licenseUrl || (index===0 ? t.licenseUrl : '');
+   return {url,alt:photo.alt || photo.caption || t.name,caption:photo.caption || '',
+     credit:photo.credit || (index===0 ? t.imageCredit : '') || '',
+     license:String(license || '').startsWith('https://creativecommons.org/') ? license : ''};
+ });
  const related = c.tours.filter(item => item.id !== t.id && item.category === t.category).slice(0,3);
  const destinations = (t.destinations || []).join(' · ');
  const mismatch = days.length && Number(t.durationDays) !== days.length;
  const consult = '/tu-van?tour='+encodeURIComponent(t.slug);
- const thumbs = gallery.length > 1 ? '<div class="dv-thumbs">'+gallery.map((url,i) =>
-   '<button type="button" data-ph="'+esc(url)+'" aria-label="Xem ảnh '+(i+1)+' của '+esc(t.name)+'" aria-pressed="'+(i===0)+'">'+picture(url,'')+'</button>').join('')+'</div>' : '';
- const credit = t.imageCredit ? '<p class="dv-imgcredit">'+esc(t.imageCredit)+(String(t.licenseUrl||'').startsWith('https://creativecommons.org/')?' · <a href="'+esc(t.licenseUrl)+'" rel="license noopener" target="_blank">Giấy phép ảnh</a>':'')+'</p>' : '';
+ const first = gallery[0] || {url:'',alt:t.name,caption:'',credit:'',license:''};
+ const thumbs = gallery.length>1 ? '<div class="dv-thumbs">'+gallery.map((photo,i)=>
+   '<button type="button" data-ph="'+esc(photo.url)+'" data-alt="'+esc(photo.alt)+'" data-caption="'+esc(photo.caption)+'" data-credit="'+esc(photo.credit)+'" data-license="'+esc(photo.license)+'" aria-label="Xem ảnh '+(i+1)+' · '+esc(photo.alt)+'" aria-pressed="'+(i===0)+'">'+picture(photo.url,'')+'</button>').join('')+'</div>' : '';
+ const credit = '<div class="dv-photo-info" aria-live="polite"><p class="dv-photo-caption"'+(first.caption?'':' hidden')+'>'+esc(first.caption)+'</p>'+
+   '<small class="dv-imgcredit"'+(first.credit?'':' hidden')+'>'+esc(first.credit)+'</small>'+
+   '<a class="dv-photo-license" rel="license noopener" target="_blank"'+(first.license?' href="'+esc(first.license)+'"':' hidden')+'>Giấy phép ảnh</a></div>';
  const itinerary = days.map((day,i) => {
    const activities = Array.isArray(day.activities) ? day.activities : [day.activities].filter(Boolean);
    return '<details class="dv-day" '+(i===0?'open':'')+'><summary><span>Ngày '+String(i+1).padStart(2,'0')+'</span><b>'+esc(day.title)+'</b>'+ico('chevron',20)+'</summary><div>'+activities.map(activity=>'<p>'+esc(activity)+'</p>').join('')+(imgUrl(day.imageUrl)?picture(day.imageUrl,day.title):'')+'</div></details>';
  }).join('');
  return '<section class="dv-pad dv-interior">'+trail([['Tour châu Âu','/tours'],[t.name]])+
- '<div class="dv-detail dv-trip"><div class="dv-triphead">'+kicker(t.category)+'<h1>'+esc(t.name)+'</h1></div>'+
- '<div class="dv-tripmedia"><div class="dv-gallery">'+picture(gallery[0],t.name,'dv-galleryhero',true)+(gallery.length>1?'<span class="dv-ph-count" aria-hidden="true">1 / '+gallery.length+'</span>':'')+'</div>'+thumbs+credit+'</div>'+
- '<div class="dv-tripinfo"><p class="dv-detaildesc">'+esc(t.summary)+'</p><div class="dv-dfacts"><span>'+ico('clock')+' <b>'+esc(t.durationDays)+' ngày</b></span>'+
+ '<div class="dv-detail dv-trip"><div class="dv-triphead">'+kicker(t.category)+'<h1>'+esc(t.name)+'</h1>'+(t.subtitle && t.subtitle!==t.summary?'<p class="dv-trip-subtitle">'+esc(t.subtitle)+'</p>':'')+'</div>'+
+ '<div class="dv-tripmedia"><div class="dv-gallery">'+picture(first.url,first.alt,'dv-galleryhero',true)+(gallery.length>1?'<span class="dv-ph-count" aria-hidden="true">1 / '+gallery.length+'</span>':'')+'</div>'+thumbs+credit+'</div>'+
+ '<div class="dv-tripinfo"><p class="dv-detaildesc">'+esc(t.summary)+'</p>'+
+ (t.introduction && t.introduction!==t.summary?'<p class="dv-trip-intro">'+esc(t.introduction)+'</p>':'')+
+ '<div class="dv-dfacts"><span>'+ico('clock')+' <b>'+esc(t.durationDays)+' ngày'+(t.nights!=null && t.nights!==''?' · '+esc(t.nights)+' đêm':'')+'</b></span>'+
  (destinations?'<span>'+ico('pin')+' <b>'+esc(destinations)+'</b></span>':'')+(t.code?'<span>Mã tour <b>'+esc(t.code)+'</b></span>':'')+
- '</div><div class="dv-pricebox"><small>Chi phí hành trình</small><strong>'+esc(tranPrice(t))+'</strong><div class="dv-tripactions"><a class="dv-btn dv-darkbtn" href="'+consult+'">'+esc(page.consultLabel)+' '+ico('arrow',17)+'</a>'+
+ '</div>'+(t.route?'<p class="dv-trip-route"><strong>Tuyến hành trình</strong>'+esc(t.route)+'</p>':'')+
+ '<div class="dv-pricebox"><small>Chi phí hành trình</small><strong>'+esc(tranPrice(t))+'</strong><div class="dv-tripactions"><a class="dv-btn dv-darkbtn" href="'+consult+'">'+esc(page.consultLabel)+' '+ico('arrow',17)+'</a>'+
  (days.length?'<a class="dv-textlink" href="#lich-trinh">Xem lịch trình</a>':'')+'</div></div></div></div>'+
  '<section class="dv-itin" id="lich-trinh"><div class="dv-itinheading"><h2>'+designHeading(page.itineraryTitle)+'</h2>'+
  (days.length>1?'<button type="button" class="dv-expanddays" aria-controls="dv-days" aria-expanded="false">Mở tất cả</button>':'')+'</div>'+
  (mismatch?'<p class="dv-tripnotice">Tour công bố '+esc(t.durationDays)+' ngày. Lịch trình tham khảo bên dưới có '+days.length+' mục. Defavico sẽ xác nhận chương trình khi tư vấn.</p>':'')+
  '<div id="dv-days">'+(itinerary || '<p>Đội ngũ Defavico sẽ trao đổi lịch trình theo nhu cầu của bạn.</p>')+'</div></section>'+
- vehicleGalleryView(t)+
+ (t.suggestedHotels?'<section class="dv-trip-hotels"><h3>Khách sạn đề xuất</h3><p>'+esc(t.suggestedHotels)+'</p></section>':'')+
+ (t.closing?'<p class="dv-trip-closing">'+esc(t.closing)+'</p>':'')+
+ vehicleGalleryView(t)+catalogueOriginal(t)+
  (related.length?'<div class="dv-related"><h2>'+designHeading(page.relatedTitle)+'</h2><div class="dv-cardgrid">'+related.map(item=>tourCard(item)).join('')+'</div></div>':'')+'</section>'+designCTA(t,c);
 }
 function journalView(c,url){const page=designSection(c,'journal'); const topics=[...new Set(c.posts.map(p=>p.topic).filter(Boolean))], active=url.searchParams.get('chu-de')||'';
@@ -308,6 +332,15 @@ function bindGallery(root){
  thumbs.forEach((button,index) => {
    button.onclick = () => {
      hero.src = button.dataset.ph;
+     if (button.dataset.alt) hero.alt=button.dataset.alt;
+     const caption=root.querySelector('.dv-photo-caption'), credit=root.querySelector('.dv-imgcredit'), license=root.querySelector('.dv-photo-license');
+     if(caption){caption.textContent=button.dataset.caption || '';caption.hidden=!caption.textContent;}
+     if(credit){credit.textContent=button.dataset.credit || '';credit.hidden=!credit.textContent;}
+     if(license){
+       if(button.dataset.license) license.href=button.dataset.license;
+       else license.removeAttribute('href');
+       license.hidden=!button.dataset.license;
+     }
      thumbs.forEach(item => item.setAttribute('aria-pressed',String(item===button)));
      if (counter) counter.textContent = (index+1)+' / '+thumbs.length;
    };

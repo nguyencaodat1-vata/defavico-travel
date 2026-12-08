@@ -360,3 +360,16 @@
 @media(min-width:851px) and (max-width:1050px){.dv-navwrap{min-height:67px}}
 @media(max-width:850px){.dv-nav.is-open{max-height:calc(100dvh - 70px);overflow-y:auto}.dv-navitem>a{white-space:normal;overflow-wrap:anywhere}}
 .dv-site .dv-navcta{white-space:normal;overflow-wrap:anywhere;max-width:18ch}
+
+/* Details and original documents from the European Travel Collection. */
+.dv-trip-subtitle{margin:.45rem 0 0;color:var(--dv-teal,#12675e);font-size:1.04rem;font-weight:650}
+.dv-trip-intro,.dv-trip-route,.dv-trip-hotels p,.dv-trip-closing{line-height:1.65;white-space:pre-line}
+.dv-trip-route strong{display:block;font-size:.8rem;letter-spacing:.025em}
+.dv-photo-info{margin-top:.7rem;color:#455b5b;font-size:.86rem;line-height:1.45}
+.dv-photo-info p{margin:0 0 .25rem}.dv-photo-info small,.dv-photo-license{font-size:.8rem}
+.dv-photo-license{margin-inline-start:.35rem}
+.dv-cat-original,.dv-trip-hotels{padding:1.15rem 0;border-top:1px solid #cfded9;margin-top:1.1rem}
+.dv-cat-original h3,.dv-trip-hotels h3{margin:0;font-size:1.15rem}
+.dv-cat-original>p,.dv-trip-hotels p{margin:.4rem 0 .75rem}
+.dv-cat-original details{margin-top:.85rem}.dv-cat-original summary{cursor:pointer;font-weight:650}
+.dv-cat-transcript{white-space:pre-line;overflow-wrap:anywhere;max-width:78ch;line-height:1.65}

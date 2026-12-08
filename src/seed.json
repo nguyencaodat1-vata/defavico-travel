@@ -12,115 +12,62 @@
       "durationDays": 6,
       "priceMode": "onRequest",
       "referencePrice": null,
-      "currency": "VND",
-      "image": "/assets/riviera.jpg",
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p05-photo-00.webp",
       "gallery": [
-        "/assets/riviera.jpg",
-        "/assets/yacht.jpg"
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p05-photo-00.webp",
+          "caption": "Du thuyền trên biển Địa Trung Hải",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p05-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        }
       ],
       "days": [
         {
-          "title": "Nice – Monaco",
-          "activities": "Đón tại sân bay Nice và nhận phòng tại Hôtel Hermitage Monte-Carlo. Dùng bữa tại Le Louis XV – Alain Ducasse."
+          "dayNo": 1,
+          "title": "NICE – MONACO",
+          "activities": "Đón VIP tại sân bay; nghỉ tại Hôtel Hermitage Monte-Carlo. Dùng bữa tại Le Louis XV – Alain Ducasse."
         },
         {
-          "title": "Monaco",
-          "activities": "Thăm cung điện, nhà thờ, vườn hồng và bộ sưu tập xe của Hoàng thân. Ngắm hoàng hôn và dùng bữa trên du thuyền riêng."
+          "dayNo": 2,
+          "title": "MONACO",
+          "activities": "Cung điện, nhà thờ, vườn hồng và bộ sưu tập xe của Hoàng thân. Du thuyền riêng lúc hoàng hôn; dùng bữa trên tàu."
         },
         {
-          "title": "Grasse – Cannes – Îles de Lérins",
-          "activities": "Sáng tạo hương thơm tại Fragonard và ngắm Riviera bằng trực thăng. Nghỉ tại Le Negresco, dùng bữa tối tại La Chèvre d’Or."
+          "dayNo": 3,
+          "title": "GRASSE – CANNES – LÉRINS",
+          "activities": "Sáng tạo hương thơm tại Fragonard; trải nghiệm trực thăng Riviera. Nghỉ tại Le Negresco; bữa tối La Chèvre d’Or."
         },
         {
-          "title": "Saint-Jeannet",
-          "activities": "Đi chợ và dùng bữa trưa cùng đầu bếp. Thử vang, tự phối trộn và thiết kế nhãn tại Domaine des Hautes Collines. Thưởng thức bữa tối BBQ ngoài trời."
+          "dayNo": 4,
+          "title": "SAINT-JEANNET",
+          "activities": "Chợ địa phương và bữa trưa cùng đầu bếp. Domaine des Hautes Collines: thử vang, phối trộn, tạo nhãn; BBQ ngoài trời."
         },
         {
-          "title": "Nice & Villa Ephrussi",
-          "activities": "Dạo phố cổ, chợ hoa và Promenade des Anglais. Dùng bữa trưa tại Flaveur và tham quan Villa Ephrussi de Rothschild."
+          "dayNo": 5,
+          "title": "NICE & VILLA EPHRUSSI",
+          "activities": "Phố cổ, chợ hoa, Promenade des Anglais; bữa trưa Flaveur. Tham quan Villa Ephrussi de Rothschild."
         },
         {
-          "title": "Nice – Khởi hành",
-          "activities": "Dùng bữa sáng, đi xe riêng ra sân bay và sử dụng dịch vụ hỗ trợ khởi hành VIP, Fast Track theo chương trình."
+          "dayNo": 6,
+          "title": "NICE – KHỞI HÀNH",
+          "activities": "Thư thái dùng bữa sáng; xe riêng ra sân bay, hỗ trợ VIP và Fast Track khi khởi hành."
         }
       ],
-      "summary": "Khám phá Riviera qua những khu phố ven biển, nghệ thuật làm nước hoa tại Grasse và một buổi hoàng hôn trên du thuyền riêng ở Monaco.",
-      "published": true
-    },
-    {
-      "id": "eu003",
-      "slug": "eu003",
-      "name": "Pháp – Thụy Sĩ – Ý",
-      "category": "Tour trọn gói",
-      "destinations": [
-        "Pháp",
-        "Thụy Sĩ",
-        "Ý"
-      ],
-      "durationDays": 12,
-      "priceMode": "onRequest",
-      "referencePrice": null,
-      "currency": "VND",
-      "image": "/assets/alpine-lake.jpg",
-      "gallery": [
-        "/assets/paris-seine.jpg",
-        "/assets/alps.jpg",
-        "/assets/zurich.jpg",
-        "/assets/rome.jpg"
-      ],
-      "days": [
-        {
-          "title": "Việt Nam – Paris",
-          "activities": "Bay từ Việt Nam đến sân bay Paris Charles de Gaulle. Giờ đến được xác nhận theo chuyến bay."
-        },
-        {
-          "title": "Paris",
-          "activities": "Tham quan Khải Hoàn Môn, quảng trường Concorde, cầu Alexandre III, Invalides, Trocadéro, tháp Eiffel và sông Seine."
-        },
-        {
-          "title": "Paris",
-          "activities": "Khám phá Louvre, Panthéon, vườn Luxembourg, Notre-Dame và tòa thị chính. Dành thời gian mua sắm."
-        },
-        {
-          "title": "Paris – Beaune – Annecy",
-          "activities": "Đi bộ trong phố cổ Beaune, dùng bữa trưa, tiếp tục đến trung tâm Annecy, tòa thị chính và hồ Annecy. Nghỉ đêm tại Annecy."
-        },
-        {
-          "title": "Annecy – Geneva",
-          "activities": "Tham quan đài phun nước Jet d’Eau, hồ Geneva, Palais des Nations, St-Pierre, đảo Rousseau và phố cổ."
-        },
-        {
-          "title": "Geneva – Chillon – Bern – Lucerne",
-          "activities": "Qua Chillon ở Veytaux. Dừng chân tại phố cổ Bern trước khi đến Lucerne."
-        },
-        {
-          "title": "Lucerne – Titlis – Zurich",
-          "activities": "Ghé Engelberg và Titlis. Trở lại Lucerne thăm cầu gỗ và tượng Sư tử rồi di chuyển đến Zurich."
-        },
-        {
-          "title": "Zurich – Milan",
-          "activities": "Dạo sông Limmat, hồ Zurich, phố cổ, Fraumünster và Bahnhofstrasse. Chiều đến Milan và mua sắm."
-        },
-        {
-          "title": "Milan – Florence",
-          "activities": "Ghé lâu đài Sforza, Duomo, nhà hát La Scala và Galleria Vittorio Emanuele II. Chiều đi Florence."
-        },
-        {
-          "title": "Florence – Pisa – Rome",
-          "activities": "Khám phá Duomo, tháp Giotto và cầu Ponte Vecchio. Đến Pisa ngắm tháp nghiêng rồi tiếp tục đi Rome."
-        },
-        {
-          "title": "Rome – Việt Nam",
-          "activities": "Ghé Sant’Angelo, Vatican, Roman Forum, Colosseum và đài phun nước Trevi. Buổi tối ra sân bay về Việt Nam."
-        },
-        {
-          "title": "Đến Việt Nam",
-          "activities": "Đoàn về đến Việt Nam, kết thúc hành trình."
-        }
-      ],
-      "summary": "Từ Paris qua miền Alpes đến các thành phố di sản nước Ý. Hành trình 12 ngày, 11 đêm đưa bạn từ bờ hồ Annecy, Lucerne đến Florence và Rome.",
+      "summary": "Nghệ thuật sống thanh lịch bên bờ Địa Trung Hải.",
       "published": true,
-      "code": "EU003"
+      "subtitle": "Heritage & Prestige Journey",
+      "introduction": "Khám phá vẻ thanh lịch của Riviera qua khách sạn huyền thoại, du thuyền riêng, trực thăng ngắm biển và những trải nghiệm nước hoa, ẩm thực, rượu vang được tuyển chọn.",
+      "route": "MONACO · GRASSE · CANNES · ÎLES DE LÉRINS · NICE",
+      "suggestedHotels": "Hôtel Hermitage Monte-Carlo\nHôtel Le Negresco",
+      "closing": "Một hành trình riêng tư giữa di sản, nghệ thuật sống và biển xanh Địa Trung Hải.",
+      "cataloguePage": 5,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p05.pdf",
+      "catalogueText": "DEFAVICO TRAVEL\nLUXURY PRIVATE JOURNEYS\nBẢN ĐỒ HÀNH TRÌNH\nGrasse\nCannes\nÎles de Lérins\nSaint-Jeannet\nNice\nMonaco\nMÉDITERRANÉE\nSơ đồ tuyến · khởi hành / kết thúc: Nice\nFRENCH RIVIERA\nHeritage & Prestige Journey\n06 NGÀY  /  MONACO · GRASSE · CANNES · ÎLES DE LÉRINS · NICE\nNghệ thuật sống thanh lịch bên bờ Địa Trung Hải.\nKhám phá vẻ thanh lịch của Riviera qua khách sạn huyền thoại, du thuyền riêng, trực thăng ngắm biển và\nnhững trải nghiệm nước hoa, ẩm thực, rượu vang được tuyển chọn.\nHÀNH TRÌNH TÓM TẮT\n01\nNICE – MONACO\nĐón VIP tại sân bay; nghỉ tại Hôtel Hermitage\nMonte-Carlo. Dùng bữa tại Le Louis XV – Alain\nDucasse.\n02\nMONACO\nCung điện, nhà thờ, vườn hồng và bộ sưu tập xe\ncủa Hoàng thân. Du thuyền riêng lúc hoàng hôn;\ndùng bữa trên tàu.\n03\nGRASSE – CANNES – LÉRINS\nSáng tạo hương thơm tại Fragonard; trải nghiệm\ntrực thăng Riviera. Nghỉ tại Le Negresco; bữa tối\nLa Chèvre d’Or.\n04\nSAINT-JEANNET\nChợ địa phương và bữa trưa cùng đầu bếp.\nDomaine des Hautes Collines: thử vang, phối\ntrộn, tạo nhãn; BBQ ngoài trời.\n05\nNICE & VILLA EPHRUSSI\nPhố cổ, chợ hoa, Promenade des Anglais; bữa\ntrưa Flaveur. Tham quan Villa Ephrussi de\nRothschild.\n06\nNICE – KHỞI HÀNH\nThư thái dùng bữa sáng; xe riêng ra sân bay, hỗ\ntrợ VIP và Fast Track khi khởi hành.\nKHÁCH SẠN ĐỀ XUẤT\nHôtel Hermitage Monte-Carlo · Hôtel Le Negresco\nMột hành trình riêng tư giữa di sản, nghệ thuật sống và biển xanh Địa Trung Hải.\nHÀNH TRÌNH DÀNH RIÊNG CHO BẠN\nwww.defavico-travel.com"
     },
     {
       "id": "only-spain",
@@ -133,56 +80,80 @@
       "durationDays": 10,
       "priceMode": "onRequest",
       "referencePrice": null,
-      "currency": "VND",
-      "image": "/assets/spain.jpg",
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p06-photo-00.webp",
       "gallery": [
-        "/assets/spain.jpg",
-        "/assets/barcelona.jpg"
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p06-photo-00.webp",
+          "caption": "Vịnh biển và bờ đá Địa Trung Hải",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p06-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        }
       ],
       "days": [
         {
-          "title": "TP.HCM – Barcelona",
-          "activities": "Khởi hành quốc tế từ Tân Sơn Nhất, nghỉ đêm trên máy bay."
+          "dayNo": 1,
+          "title": "TP.HCM – BARCELONA",
+          "activities": "Khởi hành quốc tế từ Tân Sơn Nhất. Nghỉ đêm trên máy bay."
         },
         {
-          "title": "Barcelona",
-          "activities": "Đón riêng, nhận phòng El Palace. Dạo Passeig de Gràcia, thăm Casa Batlló và khám phá ẩm thực tại Moments, Via Veneto."
+          "dayNo": 2,
+          "title": "BARCELONA",
+          "activities": "Đón riêng; nghỉ El Palace. Passeig de Gràcia, Casa Batlló; ẩm thực Moments và Via Veneto."
         },
         {
-          "title": "Gaudí & Barça",
-          "activities": "Tham quan Sagrada Família. Trải nghiệm Barça Sky Tour bằng trực thăng, thưởng thức tapas và dùng bữa tối tại Lasarte."
+          "dayNo": 3,
+          "title": "GAUDÍ & BARÇA",
+          "activities": "Sagrada Família; Barça Sky Tour bằng trực thăng và trải nghiệm Barça. Tapas; bữa tối Lasarte."
         },
         {
-          "title": "Barcelona – Mallorca",
-          "activities": "Bay đến Palma, nhận phòng Cap Rocat. Thư giãn tại spa và dùng bữa tối ở La Fortaleza Terrace."
+          "dayNo": 4,
+          "title": "BARCELONA – MALLORCA",
+          "activities": "Bay đến Palma; nghỉ Cap Rocat. Spa, thư giãn và bữa tối La Fortaleza Terrace."
         },
         {
-          "title": "Mallorca",
-          "activities": "Khám phá các vịnh biển bằng du thuyền riêng, dùng bữa trên tàu. Buổi tối thưởng thức ẩm thực tại Béns d’Avall."
+          "dayNo": 5,
+          "title": "MALLORCA",
+          "activities": "Du thuyền riêng, khám phá vịnh biển và dùng bữa trên tàu; bữa tối Béns d’Avall."
         },
         {
-          "title": "Málaga – Marbella",
-          "activities": "Bay đến Málaga, ghé bảo tàng Picasso, Alcazaba và Gibralfaro. Nhận phòng Marbella Club và dùng bữa tối tại Skina."
+          "dayNo": 6,
+          "title": "MÁLAGA – MARBELLA",
+          "activities": "Bay đến Málaga; bảo tàng Picasso, Alcazaba và Gibralfaro. Nghỉ Marbella Club; bữa tối Skina."
         },
         {
-          "title": "Marbella",
-          "activities": "Chơi golf tại Marbella Club Golf Resort, ghé Puerto Banús và dùng bữa tối tại The Grill."
+          "dayNo": 7,
+          "title": "MARBELLA",
+          "activities": "Golf tại Marbella Club Golf Resort; nghỉ dưỡng, shopping Puerto Banús; cocktail và The Grill."
         },
         {
-          "title": "Marbella – Seville",
-          "activities": "Di chuyển bằng xe riêng đến Seville, nhận phòng Hotel Alfonso XIII. Dạo phố cổ bằng xe ngựa, có thể chọn xem flamenco. Dùng bữa tại Cañabota."
+          "dayNo": 8,
+          "title": "MARBELLA – SEVILLE",
+          "activities": "Xe riêng đến Seville; nghỉ Hotel Alfonso XIII. Xe ngựa phố cổ; flamenco tùy chọn; Cañabota."
         },
         {
-          "title": "Di sản Andalusia",
-          "activities": "Thăm Royal Alcázar, khu Santa Cruz, Plaza de España và công viên María Luisa. Dùng bữa tối tại Abantal."
+          "dayNo": 9,
+          "title": "DI SẢN ANDALUSIA",
+          "activities": "Royal Alcázar, Santa Cruz, Plaza de España và Maria Luisa Park. Bữa tối tại Abantal."
         },
         {
-          "title": "Seville – Khởi hành",
-          "activities": "Ghé nhà thờ Seville và tháp La Giralda, mua sắm, dùng bữa trưa nhẹ. Xe riêng đưa ra sân bay, có hỗ trợ khởi hành VIP."
+          "dayNo": 10,
+          "title": "SEVILLE – KHỞI HÀNH",
+          "activities": "Nhà thờ Seville và La Giralda; shopping, bữa trưa nhẹ. Xe riêng và hỗ trợ VIP tại sân bay."
         }
       ],
-      "summary": "Từ các công trình của Gaudí tại Barcelona đến vịnh biển Mallorca và phố cổ Seville, hành trình kết hợp du thuyền riêng, golf và ẩm thực Andalusia.",
-      "published": true
+      "summary": "Từ kiến trúc Gaudí đến vịnh biển Mallorca và di sản Andalusia, tận hưởng một Tây Ban Nha tinh tế với du thuyền riêng, golf, spa và những bàn tiệc đặc sắc.",
+      "published": true,
+      "subtitle": "Huyền thoại ven biển & Tinh hoa đảo ngọc",
+      "route": "BARCELONA · MALLORCA · MÁLAGA · MARBELLA · SEVILLE",
+      "suggestedHotels": "El Palace Barcelona\nCap Rocat\nMarbella Club Hotel\nHotel Alfonso XIII Seville",
+      "cataloguePage": 6,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p06.pdf",
+      "catalogueText": "DEFAVICO TRAVEL\nLUXURY PRIVATE JOURNEYS\nBẢN ĐỒ HÀNH TRÌNH\nBarcelona\nMallorca\nSeville\nMarbella\nMálaga\nESPAÑA\nXe\nBay · sơ đồ tuyến\nONLY SPAIN\nHuyền thoại ven biển &\nTinh hoa đảo ngọc\n10 NGÀY  /  BARCELONA · MALLORCA · MÁLAGA · MARBELLA · SEVILLE\nTừ kiến trúc Gaudí đến vịnh biển Mallorca và di sản Andalusia, tận hưởng một Tây Ban Nha tinh tế với du thuyền\nriêng, golf, spa và những bàn tiệc đặc sắc.\nHÀNH TRÌNH TÓM TẮT\n01\nTP.HCM – BARCELONA\nKhởi hành quốc tế từ Tân Sơn Nhất. Nghỉ đêm\ntrên máy bay.\n02\nBARCELONA\nĐón riêng; nghỉ El Palace. Passeig de Gràcia,\nCasa Batlló; ẩm thực Moments và Via Veneto.\n03\nGAUDÍ & BARÇA\nSagrada Família; Barça Sky Tour bằng trực thăng\nvà trải nghiệm Barça. Tapas; bữa tối Lasarte.\n04\nBARCELONA – MALLORCA\nBay đến Palma; nghỉ Cap Rocat. Spa, thư giãn và\nbữa tối La Fortaleza Terrace.\n05\nMALLORCA\nDu thuyền riêng, khám phá vịnh biển và dùng\nbữa trên tàu; bữa tối Béns d’Avall.\n06\nMÁLAGA – MARBELLA\nBay đến Málaga; bảo tàng Picasso, Alcazaba và\nGibralfaro. Nghỉ Marbella Club; bữa tối Skina.\n07\nMARBELLA\nGolf tại Marbella Club Golf Resort; nghỉ dưỡng,\nshopping Puerto Banús; cocktail và The Grill.\n08\nMARBELLA – SEVILLE\nXe riêng đến Seville; nghỉ Hotel Alfonso XIII. Xe\nngựa phố cổ; flamenco tùy chọn; Cañabota.\n09\nDI SẢN ANDALUSIA\nRoyal Alcázar, Santa Cruz, Plaza de España và\nMaria Luisa Park. Bữa tối tại Abantal.\n10\nSEVILLE – KHỞI HÀNH\nNhà thờ Seville và La Giralda; shopping, bữa trưa\nnhẹ. Xe riêng và hỗ trợ VIP tại sân bay.\nKHÁCH SẠN ĐỀ XUẤT\nEl Palace Barcelona · Cap Rocat\nMarbella Club Hotel · Hotel Alfonso XIII Seville\nHÀNH TRÌNH DÀNH RIÊNG CHO BẠN\nwww.defavico-travel.com"
     },
     {
       "id": "ve-ben-duc-me-lo-duc",
@@ -198,71 +169,94 @@
       "durationDays": 13,
       "priceMode": "onRequest",
       "referencePrice": null,
-      "currency": "VND",
-      "image": "/assets/lourdes.jpg",
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p08-photo-00.webp",
       "gallery": [
-        "/assets/lourdes.jpg",
-        "/assets/rome.jpg",
-        "/assets/venice.jpg"
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p08-photo-00.webp",
+          "caption": "Thánh địa Đức Mẹ Lộ Đức",
+          "credit": "Ảnh: Père Igor / Wikimedia Commons · CC BY-SA 3.0 · Cắt khung",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "type": "photo"
+        }
       ],
       "days": [
         {
-          "title": "TP.HCM – Paris",
-          "activities": "Khởi hành từ Tân Sơn Nhất và nghỉ đêm trên máy bay."
+          "dayNo": 1,
+          "title": "TP.HCM - PARIS",
+          "activities": "Khởi hành từ Tân Sơn Nhất. Nghỉ đêm trên máy bay."
         },
         {
-          "title": "Paris · Dấu ấn đức tin",
-          "activities": "Ghé Khải Hoàn Môn, Concorde, cầu Alexandre III và Madeleine. Thăm nhà nguyện Ảnh Phép Lạ, Hội Thừa sai Paris (MEP), bảo tàng các thánh tử đạo Việt Nam và dự Thánh lễ tại MEP."
+          "dayNo": 2,
+          "title": "PARIS · DẤU ẤN ĐỨC TIN",
+          "activities": "Khải Hoàn Môn, Concorde, cầu Alexandre III, Madeleine; nhà nguyện Ảnh Phép Lạ, MEP và bảo tàng các thánh tử đạo Việt Nam. Thánh lễ tại MEP."
         },
         {
-          "title": "Paris · Thánh đường và di sản",
-          "activities": "Thăm Trocadéro, tháp Eiffel, đi du thuyền trên sông Seine, ghé Notre-Dame và Sacré-Cœur. Thánh lễ tại Giáo xứ Việt Nam."
+          "dayNo": 3,
+          "title": "PARIS · THÁNH ĐƯỜNG & DI SẢN",
+          "activities": "Trocadéro, Eiffel, du thuyền Seine, Notre-Dame và Sacré-Cœur. Thánh lễ tại Giáo xứ Việt Nam."
         },
         {
-          "title": "Paris – Lisieux – Saintes",
-          "activities": "Viếng nhà thánh Têrêsa Hài Đồng Giêsu, nhà thờ chính tòa Lisieux và tham quan tu viện Mont Saint-Michel. Nghỉ tại Saintes."
+          "dayNo": 4,
+          "title": "PARIS - LISIEUX - SAINTES",
+          "activities": "Viếng nhà thánh Têrêsa Hài Đồng Giêsu và nhà thờ chính tòa Lisieux; tham quan tu viện Mont Saint-Michel. Nghỉ tại Saintes."
         },
         {
-          "title": "Saintes – Lourdes",
-          "activities": "Viếng các đền thánh Đức Mẹ Mân Côi và Đức Mẹ Vô Nhiễm, bảo tàng Bernadette, Boly Mill và Đàng Thánh Giá. Kiệu nến theo lịch Đền thánh."
+          "dayNo": 5,
+          "title": "SAINTES - LOURDES",
+          "activities": "Đền thánh Đức Mẹ Mân Côi, Đức Mẹ Vô Nhiễm, bảo tàng Bernadette, Boly Mill và Đàng Thánh Giá. Kiệu nến kính Đức Mẹ."
         },
         {
-          "title": "Lourdes – Avignon",
-          "activities": "Tham quan Cung điện các Giáo hoàng, cầu Avignon và nhà thờ chính tòa. Nghỉ đêm tại Avignon."
+          "dayNo": 6,
+          "title": "LOURDES - AVIGNON",
+          "activities": "Cung điện các Giáo hoàng, cầu Avignon và nhà thờ chính tòa. Nghỉ đêm tại Avignon."
         },
         {
-          "title": "Avignon – Riviera – Milan",
-          "activities": "Đi qua Cannes, Promenade des Anglais và phố cổ Nice. Dừng tại Monaco chụp ảnh Casino Monte Carlo trước khi đi Milan."
+          "dayNo": 7,
+          "title": "AVIGNON - RIVIERA - MILAN",
+          "activities": "Cannes, đại lộ Promenade des Anglais, phố cổ Nice và Monaco; chụp ảnh Casino Monte Carlo. Tiếp tục đến Milan."
         },
         {
-          "title": "Milan – Venice",
-          "activities": "Tham quan lâu đài Sforza, Duomo và Galleria Vittorio Emanuele II. Di chuyển đến Venice, nghỉ tại Mestre."
+          "dayNo": 8,
+          "title": "MILAN - VENICE",
+          "activities": "Lâu đài Sforza, Duomo và Galleria Vittorio Emanuele II. Di chuyển đến Venice, nghỉ tại Mestre."
         },
         {
-          "title": "Venice – Florence",
-          "activities": "Thăm cầu Rialto, quảng trường và nhà thờ San Marco, Cầu Than Thở. Tiếp tục đến Florence."
+          "dayNo": 9,
+          "title": "VENICE - FLORENCE",
+          "activities": "Cầu Rialto, quảng trường và nhà thờ San Marco, Cầu Than Thở. Di chuyển đến Florence."
         },
         {
-          "title": "Florence – Pisa – Rome",
-          "activities": "Tham quan Duomo, tháp Giotto, Ponte Vecchio, Piazza della Signoria và Palazzo Vecchio. Tại Pisa ghé tháp nghiêng, thánh đường và nhà rửa tội. Nghỉ tại Phát Diệm."
+          "dayNo": 10,
+          "title": "FLORENCE - PISA - ROME",
+          "activities": "Duomo, tháp Giotto, nhà rửa tội, Ponte Vecchio, Piazza della Signoria và Palazzo Vecchio. Pisa: tháp nghiêng, thánh đường, nhà rửa tội. Nghỉ tại Phát Diệm."
         },
         {
-          "title": "Vatican · Hiệp thông",
-          "activities": "Cầu nguyện tại quảng trường Thánh Phêrô, viếng Vương cung thánh đường, Bảo tàng Vatican và nhà nguyện Sistina. Thánh lễ theo lịch cử hành."
+          "dayNo": 11,
+          "title": "VATICAN · HIỆP THÔNG",
+          "activities": "Cầu nguyện tại quảng trường Thánh Phêrô; viếng Vương cung thánh đường, Bảo tàng Vatican và nhà nguyện Sistina. Thánh lễ theo lịch cử hành."
         },
         {
-          "title": "Rome · Các đại thánh đường",
-          "activities": "Ghé Roman Forum, Colosseum, Khải Hoàn Môn, Trevi và Pantheon. Viếng Thánh Phaolô, Đức Bà Cả và Thánh Gioan Latêranô."
+          "dayNo": 12,
+          "title": "ROME · CÁC ĐẠI THÁNH ĐƯỜNG",
+          "activities": "Roman Forum, Colosseum, Khải Hoàn Môn, Trevi và Pantheon; viếng Thánh Phaolô, Đức Bà Cả và Thánh Gioan Latêranô."
         },
         {
-          "title": "Rome – Việt Nam",
-          "activities": "Dùng bữa sáng, ra sân bay Rome và làm thủ tục về Việt Nam."
+          "dayNo": 13,
+          "title": "ROME - VIỆT NAM",
+          "activities": "Ăn sáng, ra sân bay Rome và làm thủ tục trở về Việt Nam."
         }
       ],
-      "summary": "Từ Paris và Lourdes qua Avignon, bờ Địa Trung Hải và các thành phố nghệ thuật của Ý, chuyến hành hương khép lại tại Vatican.",
+      "summary": "Từ những thánh đường Paris đến Lourdes, hành trình dẫn ta về bên Đức Mẹ trong lời kinh và ánh nến. Qua Avignon, miền Địa Trung Hải và các thành phố nghệ thuật nước Ý, chuyến đi khép lại tại Vatican, trong tâm tình tạ ơn và hiệp thông.",
       "published": true,
-      "imageCredit": "Lourdes · Père Igor / Wikimedia Commons · CC BY-SA 3.0 · Ảnh được cắt khung và thu nhỏ.",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "subtitle": "Từ Lourdes đến Vatican",
+      "route": "Paris - Lisieux - Mont Saint-Michel - Saintes - Lourdes - Avignon - Cannes - Nice - Monaco - Milan - Venice - Florence - Pisa - Rome - Vatican",
+      "closing": "Thánh lễ, kiệu nến và các hoạt động với Đức Thánh Cha được bố trí theo lịch của Đền thánh và Vatican.",
+      "imageCredit": "Ảnh: Père Igor / Wikimedia Commons · CC BY-SA 3.0 · Cắt khung",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "cataloguePage": 8,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p08.pdf",
+      "catalogueText": "DEFAVICO TRAVEL  /  PILGRIMAGE COLLECTION\nHÀNH TRÌNH 01\nVỀ BÊN\nĐỨC MẸ\nLỘ ĐỨC\nTừ Lourdes đến Vatican\nPHÁP · MONACO\nÝ · VATICAN\n13 NGÀY\nẢnh: Père Igor / Wikimedia Commons · CC BY-SA 3.0 · Cắt khung\nTừ những thánh đường Paris đến Lourdes, hành trình dẫn ta về bên Đức Mẹ trong lời kinh và ánh nến. Qua Avignon,\nmiền Địa Trung Hải và các thành phố nghệ thuật nước Ý, chuyến đi khép lại tại Vatican, trong tâm tình tạ ơn và hiệp\nthông.\nParis - Lisieux - Mont Saint-Michel - Saintes - Lourdes - Avignon\nCannes - Nice - Monaco - Milan - Venice - Florence - Pisa - Rome - Vatican\n01\nTP.HCM - PARIS\nKhởi hành từ Tân Sơn Nhất. Nghỉ đêm trên máy bay.\n02\nPARIS · DẤU ẤN ĐỨC TIN\nKhải Hoàn Môn, Concorde, cầu Alexandre III,\nMadeleine; nhà nguyện Ảnh Phép Lạ, MEP và bảo tàng\ncác thánh tử đạo Việt Nam. Thánh lễ tại MEP.\n03\nPARIS · THÁNH ĐƯỜNG & DI SẢN\nTrocadéro, Eiffel, du thuyền Seine, Notre-Dame và\nSacré-Cœur. Thánh lễ tại Giáo xứ Việt Nam.\n04\nPARIS - LISIEUX - SAINTES\nViếng nhà thánh Têrêsa Hài Đồng Giêsu và nhà thờ\nchính tòa Lisieux; tham quan tu viện Mont\nSaint-Michel. Nghỉ tại Saintes.\n05\nSAINTES - LOURDES\nĐền thánh Đức Mẹ Mân Côi, Đức Mẹ Vô Nhiễm, bảo\ntàng Bernadette, Boly Mill và Đàng Thánh Giá. Kiệu\nnến kính Đức Mẹ.\n06\nLOURDES - AVIGNON\nCung điện các Giáo hoàng, cầu Avignon và nhà thờ\nchính tòa. Nghỉ đêm tại Avignon.\n07\nAVIGNON - RIVIERA - MILAN\nCannes, đại lộ Promenade des Anglais, phố cổ Nice và\nMonaco; chụp ảnh Casino Monte Carlo. Tiếp tục đến\nMilan.\n08\nMILAN - VENICE\nLâu đài Sforza, Duomo và Galleria Vittorio Emanuele II.\nDi chuyển đến Venice, nghỉ tại Mestre.\n09\nVENICE - FLORENCE\nCầu Rialto, quảng trường và nhà thờ San Marco, Cầu\nThan Thở. Di chuyển đến Florence.\n10\nFLORENCE - PISA - ROME\nDuomo, tháp Giotto, nhà rửa tội, Ponte Vecchio, Piazza\ndella Signoria và Palazzo Vecchio. Pisa: tháp nghiêng,\nthánh đường, nhà rửa tội. Nghỉ tại Phát Diệm.\n11\nVATICAN · HIỆP THÔNG\nCầu nguyện tại quảng trường Thánh Phêrô; viếng\nVương cung thánh đường, Bảo tàng Vatican và nhà\nnguyện Sistina. Thánh lễ theo lịch cử hành.\n12\nROME · CÁC ĐẠI THÁNH ĐƯỜNG\nRoman Forum, Colosseum, Khải Hoàn Môn, Trevi và\nPantheon; viếng Thánh Phaolô, Đức Bà Cả và Thánh\nGioan Latêranô.\n13\nROME - VIỆT NAM\nĂn sáng, ra sân bay Rome và làm thủ tục trở về Việt\nNam.\nThánh lễ, kiệu nến và các hoạt động với Đức Thánh Cha được bố trí theo lịch của Đền thánh và Vatican.\nDEFAVICO TRAVEL  ·  HÀNH TRÌNH ĐỨC TIN\n08"
     },
     {
       "id": "lourdes-fatima-vatican",
@@ -279,71 +273,95 @@
       "durationDays": 12,
       "priceMode": "onRequest",
       "referencePrice": null,
-      "currency": "VND",
-      "image": "/assets/fatima.jpg",
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p09-photo-00.webp",
       "gallery": [
-        "/assets/fatima.jpg",
-        "/assets/rome.jpg"
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p09-photo-00.webp",
+          "caption": "Quảng trường thánh địa Fátima về đêm",
+          "credit": "Ảnh: Berthold Werner / Wikimedia Commons · CC BY-SA 3.0 · Cắt khung",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "type": "photo"
+        }
       ],
       "days": [
         {
-          "title": "TP.HCM – Paris",
+          "dayNo": 1,
+          "title": "TP.HCM - PARIS",
           "activities": "Bay đến Paris, nối chuyến qua Doha. Nghỉ đêm trên máy bay."
         },
         {
-          "title": "Paris · Khởi đầu hành hương",
-          "activities": "Đến Montmartre, dự Thánh lễ tại Sacré-Cœur. Chụp ảnh Notre-Dame, Khải Hoàn Môn và Eiffel, dạo Champs-Élysées và đi du thuyền trên sông Seine."
+          "dayNo": 2,
+          "title": "PARIS · KHỞI ĐẦU HÀNH HƯƠNG",
+          "activities": "Montmartre, Thánh lễ tại Sacré-Cœur; chụp ảnh Notre-Dame, Khải Hoàn Môn và Eiffel. Champs-Élysées và du thuyền Seine."
         },
         {
-          "title": "Paris – Lourdes",
-          "activities": "Đi tàu TGV đến Lourdes. Thăm đền thánh, hang Massabielle, Boly Mill và Vương cung thánh đường Piô X."
+          "dayNo": 3,
+          "title": "PARIS - LOURDES · TÀU TGV",
+          "activities": "Dâng lễ tại Đền thánh Lourdes; Đức Mẹ Mân Côi, hang Massabielle, Boly Mill và Vương cung thánh đường Piô X."
         },
         {
-          "title": "Lourdes – Loyola – Burgos",
-          "activities": "Viếng Đền thánh Inhaxiô Loyola và nhà thờ chính tòa Đức Mẹ Burgos. Nghỉ đêm tại Burgos."
+          "dayNo": 4,
+          "title": "LOURDES - LOYOLA - BURGOS",
+          "activities": "Viếng Đền thánh Inhaxiô Loyola, rồi nhà thờ chính tòa Đức Mẹ Burgos. Nghỉ tại Burgos."
         },
         {
-          "title": "Burgos – Santiago",
-          "activities": "Viếng nhà thờ chính tòa Santiago de Compostela, nơi kính thánh Giacôbê Tông đồ, rồi khám phá phố cổ."
+          "dayNo": 5,
+          "title": "BURGOS - SANTIAGO",
+          "activities": "Viếng nhà thờ chính tòa Santiago de Compostela, nơi kính thánh Giacôbê Tông đồ; khám phá phố cổ."
         },
         {
-          "title": "Santiago – Fátima",
-          "activities": "Viếng Đền thánh Fátima, Vương cung thánh đường Ba Ngôi, Đức Mẹ Mân Côi và Loca do Cabeço. Rước kiệu theo lịch Đền thánh."
+          "dayNo": 6,
+          "title": "SANTIAGO - FÁTIMA",
+          "activities": "Viếng Đền thánh Fátima, Vương cung thánh đường Ba Ngôi, Đức Mẹ Mân Côi và Loca do Cabeço. Rước kiệu Đức Mẹ theo lịch Đền thánh."
         },
         {
-          "title": "Fátima – Lisbon – Rome",
-          "activities": "Cầu nguyện tại Fátima. Có thể ghé tượng Chúa Kitô Vua nếu thời gian cho phép. Bay từ Lisbon đến Rome."
+          "dayNo": 7,
+          "title": "FÁTIMA - LISBON - ROME",
+          "activities": "Cầu nguyện tại Fátima; tượng Chúa Kitô Vua nếu thời gian cho phép. Bay Lisbon - Rome, nhận phòng nghỉ."
         },
         {
-          "title": "Rome – Assisi",
-          "activities": "Viếng Đức Maria Các Thiên Thần, Thánh Phanxicô, Francesco Piccolino và Thánh Clara. Viếng thánh Carlo Acutis tại Santa Maria Maggiore."
+          "dayNo": 8,
+          "title": "ROME - ASSISI",
+          "activities": "Đức Maria Các Thiên Thần, Thánh Phanxicô, nơi sinh Francesco Piccolino và Thánh Clara; viếng thánh Carlo Acutis tại Santa Maria Maggiore."
         },
         {
-          "title": "Assisi – Rome",
-          "activities": "Viếng Thánh Phaolô Ngoại Thành và Thánh Giá Giêrusalem. Chụp ảnh Colosseum nếu kịp thời gian."
+          "dayNo": 9,
+          "title": "ASSISI - ROME",
+          "activities": "Viếng Thánh Phaolô Ngoại Thành, Thánh Giá Giêrusalem; chụp ảnh Colosseum nếu kịp thời gian."
         },
         {
-          "title": "Rome – Vatican",
-          "activities": "Dâng lễ tại Đức Bà Cả. Viếng Thánh Gioan Latêranô, Cầu Thang Thánh và Vương cung thánh đường Thánh Phêrô."
+          "dayNo": 10,
+          "title": "ROME - VATICAN",
+          "activities": "Dâng lễ tại Đức Bà Cả; viếng Thánh Gioan Latêranô, Cầu Thang Thánh và Vương cung thánh đường Thánh Phêrô."
         },
         {
-          "title": "Rome – TP.HCM",
-          "activities": "Dự kiến tiếp kiến Đức Thánh Cha theo lịch Vatican. Ra sân bay và về Việt Nam qua Doha."
+          "dayNo": 11,
+          "title": "ROME - TP.HCM",
+          "activities": "Dự kiến tiếp kiến Đức Thánh Cha theo lịch Vatican. Ra sân bay, bay về Việt Nam qua Doha."
         },
         {
-          "title": "TP.HCM · Bình an trở về",
-          "activities": "Đến Tân Sơn Nhất, kết thúc hành trình hành hương."
+          "dayNo": 12,
+          "title": "TP.HCM · BÌNH AN TRỞ VỀ",
+          "activities": "Đến Tân Sơn Nhất, kết thúc hành trình trong tâm tình tạ ơn."
         }
       ],
-      "summary": "Viếng các đền thánh Lourdes và Fátima, dừng tại Loyola, Santiago de Compostela và Assisi trước khi đến Rome và Vatican.",
+      "summary": "Về bên Đức Mẹ tại Lourdes và Fátima, bước theo dấu chân các thánh ở Loyola, Santiago và Assisi, rồi tìm về cội nguồn đức tin tại Rome - Vatican. Mỗi điểm dừng mở ra một khoảng lặng để cầu nguyện, phó thác và nâng đỡ nhau trong tình hiệp thông.",
       "published": true,
-      "imageCredit": "Fátima · Berthold Werner / Wikimedia Commons · CC BY-SA 3.0 · Ảnh được cắt khung và thu nhỏ.",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "subtitle": "Một hành trình, một đức tin",
+      "route": "Paris - Lourdes - Loyola - Burgos - Santiago de Compostela - Fátima - Lisbon - Rome - Assisi - Rome - Vatican",
+      "closing": "Thánh lễ, kiệu nến và các hoạt động với Đức Thánh Cha được bố trí theo lịch của Đền thánh và Vatican.",
+      "imageCredit": "Ảnh: Berthold Werner / Wikimedia Commons · CC BY-SA 3.0 · Cắt khung",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "cataloguePage": 9,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p09.pdf",
+      "catalogueText": "DEFAVICO TRAVEL  /  PILGRIMAGE COLLECTION\nHÀNH TRÌNH 02\nLOURDES\nFÁTIMA\nVATICAN\nMột hành trình, một đức tin\nPHÁP · TÂY BAN NHA\nBỒ ĐÀO NHA · Ý · VATICAN\n12 NGÀY\nẢnh: Berthold Werner / Wikimedia Commons · CC BY-SA 3.0 · Cắt khung\nVề bên Đức Mẹ tại Lourdes và Fátima, bước theo dấu chân các thánh ở Loyola, Santiago và Assisi, rồi tìm về cội\nnguồn đức tin tại Rome - Vatican. Mỗi điểm dừng mở ra một khoảng lặng để cầu nguyện, phó thác và nâng đỡ nhau\ntrong tình hiệp thông.\nParis - Lourdes - Loyola - Burgos - Santiago de Compostela - Fátima\nLisbon - Rome - Assisi - Rome - Vatican\n01\nTP.HCM - PARIS\nBay đến Paris, nối chuyến qua Doha. Nghỉ đêm trên\nmáy bay.\n02\nPARIS · KHỞI ĐẦU HÀNH HƯƠNG\nMontmartre, Thánh lễ tại Sacré-Cœur; chụp ảnh\nNotre-Dame, Khải Hoàn Môn và Eiffel. Champs-Élysées\nvà du thuyền Seine.\n03\nPARIS - LOURDES · TÀU TGV\nDâng lễ tại Đền thánh Lourdes; Đức Mẹ Mân Côi, hang\nMassabielle, Boly Mill và Vương cung thánh đường Piô\nX.\n04\nLOURDES - LOYOLA - BURGOS\nViếng Đền thánh Inhaxiô Loyola, rồi nhà thờ chính tòa\nĐức Mẹ Burgos. Nghỉ tại Burgos.\n05\nBURGOS - SANTIAGO\nViếng nhà thờ chính tòa Santiago de Compostela, nơi\nkính thánh Giacôbê Tông đồ; khám phá phố cổ.\n06\nSANTIAGO - FÁTIMA\nViếng Đền thánh Fátima, Vương cung thánh đường Ba\nNgôi, Đức Mẹ Mân Côi và Loca do Cabeço. Rước kiệu\nĐức Mẹ theo lịch Đền thánh.\n07\nFÁTIMA - LISBON - ROME\nCầu nguyện tại Fátima; tượng Chúa Kitô Vua nếu thời\ngian cho phép. Bay Lisbon - Rome, nhận phòng nghỉ.\n08\nROME - ASSISI\nĐức Maria Các Thiên Thần, Thánh Phanxicô, nơi sinh\nFrancesco Piccolino và Thánh Clara; viếng thánh Carlo\nAcutis tại Santa Maria Maggiore.\n09\nASSISI - ROME\nViếng Thánh Phaolô Ngoại Thành, Thánh Giá\nGiêrusalem; chụp ảnh Colosseum nếu kịp thời gian.\n10\nROME - VATICAN\nDâng lễ tại Đức Bà Cả; viếng Thánh Gioan Latêranô,\nCầu Thang Thánh và Vương cung thánh đường Thánh\nPhêrô.\n11\nROME - TP.HCM\nDự kiến tiếp kiến Đức Thánh Cha theo lịch Vatican. Ra\nsân bay, bay về Việt Nam qua Doha.\n12\nTP.HCM · BÌNH AN TRỞ VỀ\nĐến Tân Sơn Nhất, kết thúc hành trình trong tâm tình\ntạ ơn.\nThánh lễ, kiệu nến và các hoạt động với Đức Thánh Cha được bố trí theo lịch của Đền thánh và Vatican.\nDEFAVICO TRAVEL  ·  HÀNH TRÌNH ĐỨC TIN\n09"
     },
     {
       "id": "eu001",
       "slug": "eu001",
       "name": "Hà Lan – Bỉ – Pháp – Anh",
+      "code": "EU001",
       "category": "Tour trọn gói",
       "destinations": [
         "Hà Lan",
@@ -354,66 +372,2273 @@
       "durationDays": 12,
       "priceMode": "onRequest",
       "referencePrice": null,
-      "currency": "VND",
-      "image": "/assets/london.jpg",
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p11-photo-01.webp",
       "gallery": [
-        "/assets/london.jpg",
-        "/assets/paris-seine.jpg",
-        "/assets/eiffel.jpg"
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p11-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p11-photo-01.webp",
+          "caption": "Cầu Tháp và sông Thames, London",
+          "type": "photo"
+        }
       ],
       "days": [
         {
-          "title": "Việt Nam – Paris – Amsterdam",
-          "activities": "Bay từ Hà Nội hoặc TP.HCM, nối chuyến tại sân bay Paris Charles de Gaulle. Nghỉ đêm trên máy bay."
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS → AMSTERDAM",
+          "activities": "Bay từ Hà Nội / TP.HCM · Nối chuyến tại Paris/CDG · Nghỉ đêm trên máy bay"
         },
         {
-          "title": "Amsterdam",
-          "activities": "Đến Amsterdam, đón đoàn, dùng bữa trưa và tham quan phố đèn đỏ."
+          "dayNo": 2,
+          "title": "AMSTERDAM CITY TOUR",
+          "activities": "Đến sân bay Amsterdam · Đón đoàn · Ăn trưa · Tham quan phố đèn đỏ"
         },
         {
-          "title": "Amsterdam – Bruxelles",
-          "activities": "Tham quan Zaanse Schans, quảng trường Dam, Gassan và đi du thuyền trên kênh. Chiều di chuyển đến Bruxelles."
+          "dayNo": 3,
+          "title": "AMSTERDAM → BRUXELLES",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · 16:30 đi Bruxelles · 205 km"
         },
         {
-          "title": "Bruxelles – Paris",
-          "activities": "Tham quan Atomium, Grand Place, cung điện và Manneken-Pis. Chiều đến Paris."
+          "dayNo": 4,
+          "title": "BRUXELLES → PARIS",
+          "activities": "Atomium · Grand Place · Cung điện · Manneken-Pis · 15:00 đi Paris · 305 km"
         },
         {
-          "title": "Paris",
-          "activities": "Ghé Khải Hoàn Môn, Concorde, Invalides, Trocadéro và tháp Eiffel. Đi du thuyền trên sông Seine."
+          "dayNo": 5,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Invalides · Trocadéro · Eiffel · Du thuyền Seine"
         },
         {
-          "title": "Paris",
-          "activities": "Ghé Louvre, Quận 13, Panthéon, vườn Luxembourg, Notre-Dame và tòa thị chính."
+          "dayNo": 6,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Quận 13 · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính"
         },
         {
-          "title": "Paris – Versailles",
-          "activities": "Thăm cung điện Versailles, trở về trung tâm Paris và ghé Vương cung thánh đường Sacré-Cœur."
+          "dayNo": 7,
+          "title": "PARIS · VERSAILLES",
+          "activities": "Cung điện Versailles · Trở về trung tâm Paris · Vương cung Sacré-Cœur"
         },
         {
-          "title": "Paris – Val d’Europe",
-          "activities": "Dành thời gian mua sắm, dùng bữa trưa tại Val d’Europe rồi quay về Paris."
+          "dayNo": 8,
+          "title": "PARIS · VAL D’EUROPE",
+          "activities": "Mua sắm tại Val d’Europe · Ăn trưa · Tiếp tục mua sắm · 17:00 trở về Paris"
         },
         {
-          "title": "Paris · Mua sắm",
-          "activities": "Dạo Champs-Élysées, Galeries Lafayette và Printemps."
+          "dayNo": 9,
+          "title": "PARIS SHOPPING TOUR",
+          "activities": "Đại lộ Champs-Élysées · Galeries Lafayette · Printemps · Mua sắm"
         },
         {
-          "title": "Paris – London",
-          "activities": "Di chuyển đến London, ghé Tháp London và cầu Tower Bridge."
+          "dayNo": 10,
+          "title": "PARIS → LONDON",
+          "activities": "Di chuyển đến London* · Tháp London · Cầu Tower Bridge"
         },
         {
-          "title": "London",
-          "activities": "Đi du thuyền trên sông Thames, ghé Greenwich, Hyde Park, Piccadilly Circus và Shaftesbury. Tự do mua sắm."
+          "dayNo": 11,
+          "title": "LONDON CITY TOUR",
+          "activities": "Du thuyền Thames · Greenwich · Hyde Park · Piccadilly Circus · Shaftesbury · Tự do mua sắm"
         },
         {
-          "title": "London – Việt Nam",
-          "activities": "Dùng bữa sáng, trả phòng và ra sân bay London khởi hành về Việt Nam."
+          "dayNo": 12,
+          "title": "LONDON → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay London · Bay về Việt Nam"
         }
       ],
-      "summary": "Ghé bốn thành phố Amsterdam, Bruxelles, Paris và London. Chương trình dành thời gian cho du thuyền trên kênh Amsterdam, sông Seine, sông Thames và mua sắm tại Paris.",
+      "summary": "NHỮNG THÀNH PHỐ BIỂU TƯỢNG VÀ TRẢI NGHIỆM MUA SẮM CHÂU ÂU",
       "published": true,
-      "code": "EU001"
+      "subtitle": "NHỮNG THÀNH PHỐ BIỂU TƯỢNG VÀ TRẢI NGHIỆM MUA SẮM CHÂU ÂU",
+      "route": "Amsterdam → Bruxelles → Paris → London",
+      "nights": 11,
+      "cataloguePage": 11,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p11.pdf",
+      "catalogueText": "EU001\n12 NGÀY · 11 ĐÊM\nHÀ LAN – BỈ – PHÁP – ANH\nNHỮNG THÀNH PHỐ BIỂU TƯỢNG VÀ TRẢI NGHIỆM MUA SẮM CHÂU ÂU\nAmsterdam → Bruxelles → Paris → London\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS → AMSTERDAM\nBay từ Hà Nội / TP.HCM · Nối chuyến tại\nParis/CDG · Nghỉ đêm trên máy bay\n07\nPARIS · VERSAILLES\nCung điện Versailles · Trở về trung tâm Paris ·\nVương cung Sacré-Cœur\n02\nAMSTERDAM CITY TOUR\nĐến sân bay Amsterdam · Đón đoàn · Ăn trưa ·\nTham quan phố đèn đỏ\n08\nPARIS · VAL D’EUROPE\nMua sắm tại Val d’Europe · Ăn trưa · Tiếp tục\nmua sắm · 17:00 trở về Paris\n03\nAMSTERDAM → BRUXELLES\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · 16:30 đi Bruxelles · 205 km\n09\nPARIS SHOPPING TOUR\nĐại lộ Champs-Élysées · Galeries Lafayette ·\nPrintemps · Mua sắm\n04\nBRUXELLES → PARIS\nAtomium · Grand Place · Cung điện ·\nManneken-Pis · 15:00 đi Paris · 305 km\n10\nPARIS → LONDON\nDi chuyển đến London* · Tháp London · Cầu\nTower Bridge\n05\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Invalides · Trocadéro\n· Eiffel · Du thuyền Seine\n11\nLONDON CITY TOUR\nDu thuyền Thames · Greenwich · Hyde Park ·\nPiccadilly Circus · Shaftesbury · Tự do mua sắm\n06\nPARIS CITY TOUR\nLouvre · Quận 13 · Panthéon · Luxembourg ·\nNotre-Dame · Tòa thị chính\n12\nLONDON → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay London · Bay về\nViệt Nam\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n11"
+    },
+    {
+      "id": "eu002",
+      "slug": "eu002",
+      "name": "Pháp – Bỉ – Hà Lan – Đức – Thụy Sĩ – Ý",
+      "code": "EU002",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Bỉ",
+        "Hà Lan",
+        "Đức",
+        "Thụy Sĩ",
+        "Ý"
+      ],
+      "durationDays": 14,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p12-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p12-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p12-photo-01.webp",
+          "caption": "Đài phun nước Trevi, Rome",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p12-photo-02.webp",
+          "caption": "Sông Limmat và khu phố cổ Zürich",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p12-photo-03.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Đón đoàn · Ra sân bay · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Panthéon · Notre-Dame · Tòa thị chính · Sacré-Cœur · Champs-Élysées · Mua sắm"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS · VERSAILLES",
+          "activities": "Cung điện Versailles · Ăn trưa tại Versailles · Champs-Élysées · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "PARIS → BRUXELLES",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Đêm Bruxelles"
+        },
+        {
+          "dayNo": 6,
+          "title": "BRUXELLES → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 7,
+          "title": "AMSTERDAM → BONN → FRANKFURT",
+          "activities": "Đại học Bonn · Nhà Beethoven · Altes Rathaus · Đi Frankfurt · Opera · Römerberg · Phố cổ"
+        },
+        {
+          "dayNo": 8,
+          "title": "FRANKFURT → ZURICH",
+          "activities": "Di chuyển đến Zurich · Limmat · Grossmünster · St. Peter · Fraumünster"
+        },
+        {
+          "dayNo": 9,
+          "title": "ZURICH → MILAN",
+          "activities": "Di chuyển đến Milan · Sforza · Duomo · La Scala · Galleria Vittorio Emanuele II"
+        },
+        {
+          "dayNo": 10,
+          "title": "MILAN → FLORENCE",
+          "activities": "Duomo · Giotto · Nhà rửa tội · Ponte Vecchio · Signoria · Palazzo Vecchio"
+        },
+        {
+          "dayNo": 11,
+          "title": "FLORENCE → PISA → ROME",
+          "activities": "98 km đến Pisa · Tháp nghiêng · Thánh đường · Nhà rửa tội · 350 km đến Rome"
+        },
+        {
+          "dayNo": 12,
+          "title": "ROME CITY TOUR",
+          "activities": "Sant’Angelo · Vatican · Quảng trường · Đền Thánh Phêrô · Roman Forum · Colosseum"
+        },
+        {
+          "dayNo": 13,
+          "title": "ROME → VIỆT NAM",
+          "activities": "San Giovanni · Santa Maria · Venezia · Spanish Steps · Trevi · Panthéon · Tối ra sân bay"
+        },
+        {
+          "dayNo": 14,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "TỪ PARIS ĐẾN ROME · HÀNH TRÌNH QUA NHỮNG DI SẢN CHÂU ÂU",
+      "published": true,
+      "subtitle": "TỪ PARIS ĐẾN ROME · HÀNH TRÌNH QUA NHỮNG DI SẢN CHÂU ÂU",
+      "route": "Paris → Bruxelles → Amsterdam → Bonn → Frankfurt → Zurich → Milan → Florence → Pisa → Rome",
+      "nights": 13,
+      "cataloguePage": 12,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p12.pdf",
+      "catalogueText": "EU002\n14 NGÀY · 13 ĐÊM\nPHÁP – BỈ – HÀ LAN – ĐỨC – THỤY SĨ – Ý\nTỪ PARIS ĐẾN ROME · HÀNH TRÌNH QUA NHỮNG DI SẢN CHÂU ÂU\nParis → Bruxelles → Amsterdam → Bonn → Frankfurt → Zurich → Milan → Florence → Pisa → Rome\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nĐón đoàn · Ra sân bay · Bay đến Paris · Nghỉ đêm\ntrên máy bay\n08\nFRANKFURT → ZURICH\nDi chuyển đến Zurich · Limmat · Grossmünster ·\nSt. Peter · Fraumünster\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n09\nZURICH → MILAN\nDi chuyển đến Milan · Sforza · Duomo · La Scala ·\nGalleria Vittorio Emanuele II\n03\nPARIS CITY TOUR\nLouvre · Panthéon · Notre-Dame · Tòa thị chính ·\nSacré-Cœur · Champs-Élysées · Mua sắm\n10\nMILAN → FLORENCE\nDuomo · Giotto · Nhà rửa tội · Ponte Vecchio ·\nSignoria · Palazzo Vecchio\n04\nPARIS · VERSAILLES\nCung điện Versailles · Ăn trưa tại Versailles ·\nChamps-Élysées · Mua sắm\n11\nFLORENCE → PISA → ROME\n98 km đến Pisa · Tháp nghiêng · Thánh đường ·\nNhà rửa tội · 350 km đến Rome\n05\nPARIS → BRUXELLES\nAtomium · Grand Place · Cung điện Hoàng gia Bỉ ·\nManneken-Pis · Đêm Bruxelles\n12\nROME CITY TOUR\nSant’Angelo · Vatican · Quảng trường · Đền\nThánh Phêrô · Roman Forum · Colosseum\n06\nBRUXELLES → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n13\nROME → VIỆT NAM\nSan Giovanni · Santa Maria · Venezia · Spanish\nSteps · Trevi · Panthéon · Tối ra sân bay\n07\nAMSTERDAM → BONN → FRANKFURT\nĐại học Bonn · Nhà Beethoven · Altes Rathaus ·\nĐi Frankfurt · Opera · Römerberg · Phố cổ\n14\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n12"
+    },
+    {
+      "id": "eu003",
+      "slug": "eu003",
+      "name": "Pháp – Thụy Sĩ – Ý",
+      "code": "EU003",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Thụy Sĩ",
+        "Ý"
+      ],
+      "durationDays": 12,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p13-photo-02.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p13-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p13-map-01.webp",
+          "caption": "Phóng to tuyến Thụy Sĩ · Ngày 6–7",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p13-photo-02.webp",
+          "caption": "Núi tuyết trên dãy Alps",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p12-photo-02.webp",
+          "caption": "Sông Limmat và khu phố cổ Zürich",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Việt Nam · Bay đến Paris/CDG · Giờ đến cần xác nhận*"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính · Mua sắm"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS → BEAUNE → ANNECY",
+          "activities": "Phố cổ Beaune · Ăn trưa · Trung tâm · Tòa thị chính · Hồ Annecy · Đêm Annecy"
+        },
+        {
+          "dayNo": 5,
+          "title": "ANNECY → GENEVA",
+          "activities": "Jet d’Eau · Hồ Geneva · Palais des Nations · St-Pierre · Île Rousseau · Phố cổ"
+        },
+        {
+          "dayNo": 6,
+          "title": "GENEVA → CHILLON → BERN → LUCERNE",
+          "activities": "Chillon/Veytaux · 95 km · Bern · 91 km · Phố cổ · Đi Lucerne · 110 km"
+        },
+        {
+          "dayNo": 7,
+          "title": "LUCERNE → TITLIS → ZURICH",
+          "activities": "Engelberg · Titlis · 35 km · Trở lại Lucerne · Cầu gỗ · Tượng Sư tử · Zurich · 52 km"
+        },
+        {
+          "dayNo": 8,
+          "title": "ZURICH → MILAN",
+          "activities": "Limmat · Hồ Zurich · Phố cổ · Fraumünster · Bahnhofstrasse · Chiều đi Milan · Mua sắm"
+        },
+        {
+          "dayNo": 9,
+          "title": "MILAN → FLORENCE",
+          "activities": "Sforza · Duomo · La Scala · Galleria Vittorio Emanuele II · Chiều đi Florence"
+        },
+        {
+          "dayNo": 10,
+          "title": "FLORENCE → PISA → ROME",
+          "activities": "Duomo · Giotto · Ponte Vecchio · Pisa · 98 km · Tháp nghiêng · Đi Rome · 350 km"
+        },
+        {
+          "dayNo": 11,
+          "title": "ROME → VIỆT NAM",
+          "activities": "Sant’Angelo · Vatican · Forum · Colosseum · Trevi · Tối ra sân bay, bay về"
+        },
+        {
+          "dayNo": 12,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "TỪ PARIS QUA MIỀN ALPES ĐẾN NHỮNG DI SẢN NƯỚC Ý",
+      "published": true,
+      "subtitle": "TỪ PARIS QUA MIỀN ALPES ĐẾN NHỮNG DI SẢN NƯỚC Ý",
+      "route": "Paris → Beaune → Annecy → Geneva → Zurich → Milan → Florence → Pisa → Rome",
+      "nights": 11,
+      "cataloguePage": 13,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p13.pdf",
+      "catalogueText": "EU003\n12 NGÀY · 11 ĐÊM\nPHÁP – THỤY SĨ – Ý\nTỪ PARIS QUA MIỀN ALPES ĐẾN NHỮNG DI SẢN NƯỚC Ý\nParis → Beaune → Annecy → Geneva → Zurich → Milan → Florence → Pisa → Rome\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Việt Nam · Bay đến Paris/CDG · Giờ\nđến cần xác nhận*\n07\nLUCERNE → TITLIS → ZURICH\nEngelberg · Titlis · 35 km · Trở lại Lucerne · Cầu\ngỗ · Tượng Sư tử · Zurich · 52 km\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n08\nZURICH → MILAN\nLimmat · Hồ Zurich · Phố cổ · Fraumünster ·\nBahnhofstrasse · Chiều đi Milan · Mua sắm\n03\nPARIS CITY TOUR\nLouvre · Panthéon · Luxembourg · Notre-Dame ·\nTòa thị chính · Mua sắm\n09\nMILAN → FLORENCE\nSforza · Duomo · La Scala · Galleria Vittorio\nEmanuele II · Chiều đi Florence\n04\nPARIS → BEAUNE → ANNECY\nPhố cổ Beaune · Ăn trưa · Trung tâm · Tòa thị\nchính · Hồ Annecy · Đêm Annecy\n10\nFLORENCE → PISA → ROME\nDuomo · Giotto · Ponte Vecchio · Pisa · 98 km ·\nTháp nghiêng · Đi Rome · 350 km\n05\nANNECY → GENEVA\nJet d’Eau · Hồ Geneva · Palais des Nations ·\nSt-Pierre · Île Rousseau · Phố cổ\n11\nROME → VIỆT NAM\nSant’Angelo · Vatican · Forum · Colosseum · Trevi\n· Tối ra sân bay, bay về\n06\nGENEVA → CHILLON → BERN → LUCERNE\nChillon/Veytaux · 95 km · Bern · 91 km · Phố cổ ·\nĐi Lucerne · 110 km\n12\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n13"
+    },
+    {
+      "id": "eu004",
+      "slug": "eu004",
+      "name": "Hà Lan – Bỉ – Pháp – Ý",
+      "code": "EU004",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Hà Lan",
+        "Bỉ",
+        "Pháp",
+        "Ý"
+      ],
+      "durationDays": 9,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-photo-01.webp",
+          "caption": "Đài phun nước Trevi, Rome",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-photo-02.webp",
+          "caption": "Sông Arno ở Florence",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-photo-03.webp",
+          "caption": "Toàn cảnh Venice và đầm phá",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → AMSTERDAM",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Amsterdam · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "AMSTERDAM CITY TOUR",
+          "activities": "Đến sân bay đầu giờ chiều · Zaanse Schans · Dam Square · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 3,
+          "title": "AMSTERDAM → ROTTERDAM → BRUXELLES",
+          "activities": "Rotterdam · Tháp Euromast · Atomium · Grand Place · Tòa thị chính · Manneken-Pis"
+        },
+        {
+          "dayNo": 4,
+          "title": "BRUXELLES → PARIS",
+          "activities": "Đi Paris · 306 km · Trocadéro · Tháp Eiffel · Du thuyền sông Seine"
+        },
+        {
+          "dayNo": 5,
+          "title": "PARIS → VENICE",
+          "activities": "Vendôme · Opéra · Sacré-Cœur · Louvre · Mua sắm · Chiều bay Orly → Venice"
+        },
+        {
+          "dayNo": 6,
+          "title": "VENICE → FLORENCE",
+          "activities": "Vaporetto · San Marco · Doges · Cầu Than Thở · Rialto · Chiều đi Florence · 256 km"
+        },
+        {
+          "dayNo": 7,
+          "title": "FLORENCE → PISA → ROME",
+          "activities": "Florence · Duomo · Ponte Vecchio · Pisa · Tháp nghiêng · 98 km · Đi Rome · 350 km"
+        },
+        {
+          "dayNo": 8,
+          "title": "ROME → VIỆT NAM",
+          "activities": "Sant’Angelo · Vatican · Quảng trường · Đền Thánh Phêrô · Forum · Colosseum · Tối bay về"
+        },
+        {
+          "dayNo": 9,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Amsterdam → Rotterdam → Bruxelles → Paris → Venice → Florence → Pisa → Rome",
+      "nights": 8,
+      "cataloguePage": 14,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p14.pdf",
+      "catalogueText": "EU004\n09 NGÀY 08 ĐÊM\nHÀ LAN – BỈ – PHÁP – Ý\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nAmsterdam → Rotterdam → Bruxelles → Paris → Venice → Florence → Pisa → Rome\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → AMSTERDAM\nKhởi hành từ Hà Nội / TP.HCM · Bay đến\nAmsterdam · Nghỉ đêm trên máy bay\n06\nVENICE → FLORENCE\nVaporetto · San Marco · Doges · Cầu Than Thở\n· Rialto · Chiều đi Florence · 256 km\n02\nAMSTERDAM CITY TOUR\nĐến sân bay đầu giờ chiều · Zaanse Schans ·\nDam Square · Tham quan phố đèn đỏ\n07\nFLORENCE → PISA → ROME\nFlorence · Duomo · Ponte Vecchio · Pisa · Tháp\nnghiêng · 98 km · Đi Rome · 350 km\n03\nAMSTERDAM → ROTTERDAM →\nBRUXELLES\nRotterdam · Tháp Euromast · Atomium ·\nGrand Place · Tòa thị chính · Manneken-Pis\n08\nROME → VIỆT NAM\nSant’Angelo · Vatican · Quảng trường · Đền\nThánh Phêrô · Forum · Colosseum · Tối bay về\n04\nBRUXELLES → PARIS\nĐi Paris · 306 km · Trocadéro · Tháp Eiffel · Du\nthuyền sông Seine\n09\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\n05\nPARIS → VENICE\nVendôme · Opéra · Sacré-Cœur · Louvre · Mua\nsắm · Chiều bay Orly → Venice\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n14"
+    },
+    {
+      "id": "eu005",
+      "slug": "eu005",
+      "name": "Pháp – Luxembourg – Bỉ – Hà Lan – Đức",
+      "code": "EU005",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Luxembourg",
+        "Bỉ",
+        "Hà Lan",
+        "Đức"
+      ],
+      "durationDays": 11,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-03.webp",
+          "caption": "Kiến trúc châu Âu trên hành trình",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính Paris"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS · VERSAILLES",
+          "activities": "Cung điện Versailles · Sacré-Cœur · Montmartre · Champs-Élysées · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "PARIS → LUXEMBOURG",
+          "activities": "Di chuyển · 380 km · Guillaume II · Grand Ducal · Cầu Adolphe · Notre-Dame"
+        },
+        {
+          "dayNo": 6,
+          "title": "LUXEMBOURG → BRUXELLES",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Mua sắm"
+        },
+        {
+          "dayNo": 7,
+          "title": "BRUXELLES → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 8,
+          "title": "AMSTERDAM → LA HAYE → COLOGNE",
+          "activities": "La Haye · 61 km · Binnenhof · Tòa án quốc tế · Scheveningen · Cologne · Nhà thờ · Mua sắm"
+        },
+        {
+          "dayNo": 9,
+          "title": "COLOGNE → BONN → FRANKFURT",
+          "activities": "Đại học Bonn · Nhà Beethoven · Altes Rathaus · Đi Frankfurt · Opera · Römerberg · Phố cổ"
+        },
+        {
+          "dayNo": 10,
+          "title": "FRANKFURT → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Frankfurt · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 11,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Luxembourg → Bruxelles → Amsterdam → La Haye → Cologne → Bonn → Frankfurt",
+      "nights": 10,
+      "cataloguePage": 15,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p15.pdf",
+      "catalogueText": "EU005\n11 NGÀY 10 ĐÊM\nPHÁP – LUXEMBOURG – BỈ – HÀ LAN – ĐỨC\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Luxembourg → Bruxelles → Amsterdam → La Haye → Cologne → Bonn → Frankfurt\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Paris ·\nNghỉ đêm trên máy bay\n07\nBRUXELLES → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n08\nAMSTERDAM → LA HAYE → COLOGNE\nLa Haye · 61 km · Binnenhof · Tòa án quốc tế ·\nScheveningen · Cologne · Nhà thờ · Mua sắm\n03\nPARIS CITY TOUR\nLouvre · Panthéon · Luxembourg · Notre-Dame ·\nTòa thị chính Paris\n09\nCOLOGNE → BONN → FRANKFURT\nĐại học Bonn · Nhà Beethoven · Altes Rathaus ·\nĐi Frankfurt · Opera · Römerberg · Phố cổ\n04\nPARIS · VERSAILLES\nCung điện Versailles · Sacré-Cœur · Montmartre ·\nChamps-Élysées · Mua sắm\n10\nFRANKFURT → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Frankfurt · Bay\nvề Việt Nam\n05\nPARIS → LUXEMBOURG\nDi chuyển · 380 km · Guillaume II · Grand Ducal ·\nCầu Adolphe · Notre-Dame\n11\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\n06\nLUXEMBOURG → BRUXELLES\nAtomium · Grand Place · Cung điện Hoàng gia Bỉ ·\nManneken-Pis · Mua sắm\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n15"
+    },
+    {
+      "id": "eu006",
+      "slug": "eu006",
+      "name": "Pháp – Thụy Sĩ",
+      "code": "EU006",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Thụy Sĩ"
+      ],
+      "durationDays": 9,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p16-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p16-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p16-photo-01.webp",
+          "caption": "Cung điện Liên bang tại Bern",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p16-photo-02.webp",
+          "caption": "Khung cảnh mùa đông tại Thụy Sĩ",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p16-photo-03.webp",
+          "caption": "Sông Limmat và khu phố cổ Zürich",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Việt Nam · Bay đến Paris/CDG · Giờ đến cần xác nhận*"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính · Mua sắm"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS → BEAUNE → ANNECY",
+          "activities": "Phố cổ Beaune · Ăn trưa · Trung tâm · Tòa thị chính · Hồ Annecy · Đêm Annecy"
+        },
+        {
+          "dayNo": 5,
+          "title": "ANNECY → GENEVA",
+          "activities": "Jet d’Eau · Hồ Geneva · Palais des Nations · St-Pierre · Île Rousseau · Phố cổ"
+        },
+        {
+          "dayNo": 6,
+          "title": "GENEVA → VEYTAUX → BERN → LUCERNE",
+          "activities": "Veytaux · 95 km · Tham quan* · Bern · 91 km · Phố cổ · Quốc hội · Lucerne · 110 km"
+        },
+        {
+          "dayNo": 7,
+          "title": "LUCERNE → TITLIS → ZURICH",
+          "activities": "Engelberg · Titlis · 35 km · Trở lại Lucerne · Cầu gỗ · Tượng Sư tử · Zurich · 52 km"
+        },
+        {
+          "dayNo": 8,
+          "title": "ZURICH → RHINE FALLS → VIỆT NAM",
+          "activities": "Schaffhausen · Thác Rhine · 47 km · Trở lại Zurich · Phố cổ · Bahnhofstrasse · Tối bay về"
+        },
+        {
+          "dayNo": 9,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Beaune → Annecy → Geneva → Veytaux → Bern → Lucerne → Engelberg → Lucerne → Zurich → Schaffhausen → Zurich",
+      "nights": 8,
+      "cataloguePage": 16,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p16.pdf",
+      "catalogueText": "EU006\n09 NGÀY 08 ĐÊM\nPHÁP – THỤY SĨ\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Beaune → Annecy → Geneva → Veytaux → Bern → Lucerne → Engelberg → Lucerne → Zurich → Schaffhausen → Zurich\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Việt Nam · Bay đến Paris/CDG ·\nGiờ đến cần xác nhận*\n06\nGENEVA → VEYTAUX → BERN → LUCERNE\nVeytaux · 95 km · Tham quan* · Bern · 91 km ·\nPhố cổ · Quốc hội · Lucerne · 110 km\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n07\nLUCERNE → TITLIS → ZURICH\nEngelberg · Titlis · 35 km · Trở lại Lucerne ·\nCầu gỗ · Tượng Sư tử · Zurich · 52 km\n03\nPARIS CITY TOUR\nLouvre · Panthéon · Luxembourg ·\nNotre-Dame · Tòa thị chính · Mua sắm\n08\nZURICH → RHINE FALLS → VIỆT NAM\nSchaffhausen · Thác Rhine · 47 km · Trở lại\nZurich · Phố cổ · Bahnhofstrasse · Tối bay về\n04\nPARIS → BEAUNE → ANNECY\nPhố cổ Beaune · Ăn trưa · Trung tâm · Tòa thị\nchính · Hồ Annecy · Đêm Annecy\n09\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\n05\nANNECY → GENEVA\nJet d’Eau · Hồ Geneva · Palais des Nations ·\nSt-Pierre · Île Rousseau · Phố cổ\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n16"
+    },
+    {
+      "id": "eu007",
+      "slug": "eu007",
+      "name": "Đức – Hà Lan – Bỉ – Pháp",
+      "code": "EU007",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Đức",
+        "Hà Lan",
+        "Bỉ",
+        "Pháp"
+      ],
+      "durationDays": 8,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p17-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p17-photo-03.webp",
+          "caption": "Tháp Eiffel tại Paris",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → FRANKFURT",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Frankfurt · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "FRANKFURT → BONN → COLOGNE",
+          "activities": "Goethe · Opera · Trung tâm · Bonn · Đại học · Beethoven · Cologne · Nhà thờ · Phố cổ"
+        },
+        {
+          "dayNo": 3,
+          "title": "COLOGNE → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 4,
+          "title": "BRUXELLES CITY TOUR",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "BRUXELLES → PARIS",
+          "activities": "Di chuyển đến Paris · 306 km · Trocadéro · Tháp Eiffel · Du thuyền sông Seine"
+        },
+        {
+          "dayNo": 6,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính · Mua sắm"
+        },
+        {
+          "dayNo": 7,
+          "title": "PARIS → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Paris · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 8,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Frankfurt → Bonn → Cologne → Amsterdam → Bruxelles → Paris",
+      "nights": 7,
+      "cataloguePage": 17,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p17.pdf",
+      "catalogueText": "EU007\n08 NGÀY 07 ĐÊM\nĐỨC – HÀ LAN – BỈ – PHÁP\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nFrankfurt → Bonn → Cologne → Amsterdam → Bruxelles → Paris\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → FRANKFURT\nKhởi hành từ Hà Nội / TP.HCM · Bay đến\nFrankfurt · Nghỉ đêm trên máy bay\n05\nBRUXELLES → PARIS\nDi chuyển đến Paris · 306 km · Trocadéro ·\nTháp Eiffel · Du thuyền sông Seine\n02\nFRANKFURT → BONN → COLOGNE\nGoethe · Opera · Trung tâm · Bonn · Đại học ·\nBeethoven · Cologne · Nhà thờ · Phố cổ\n06\nPARIS CITY TOUR\nLouvre · Panthéon · Luxembourg ·\nNotre-Dame · Tòa thị chính · Mua sắm\n03\nCOLOGNE → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n07\nPARIS → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Paris · Bay\nvề Việt Nam\n04\nBRUXELLES CITY TOUR\nAtomium · Grand Place · Cung điện Hoàng gia\nBỉ · Manneken-Pis · Mua sắm\n08\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n17"
+    },
+    {
+      "id": "eu008",
+      "slug": "eu008",
+      "name": "Pháp – Bỉ – Hà Lan – Đức",
+      "code": "EU008",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Bỉ",
+        "Hà Lan",
+        "Đức"
+      ],
+      "durationDays": 8,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p18-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p18-photo-03.webp",
+          "caption": "Toàn cảnh khu trung tâm Frankfurt",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Việt Nam · Bay đến Paris/CDG · Giờ đến cần xác nhận*"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Notre-Dame · Tòa thị chính · Sacré-Cœur · Mua sắm tại Paris"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS → BRUXELLES",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "BRUXELLES → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 6,
+          "title": "AMSTERDAM → LISSE → COLOGNE",
+          "activities": "Lisse · 34 km · Keukenhof* · Đi Cologne · 265 km · Nhà thờ · Trung tâm · Mua sắm"
+        },
+        {
+          "dayNo": 7,
+          "title": "COLOGNE → BONN → FRANKFURT",
+          "activities": "Đại học Bonn · Nhà Beethoven · Altes Rathaus · Đi Frankfurt · Opera · Römerberg · Phố cổ"
+        },
+        {
+          "dayNo": 8,
+          "title": "FRANKFURT → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Frankfurt · Bay về Việt Nam"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Bruxelles → Amsterdam → Lisse → Cologne → Bonn → Frankfurt",
+      "nights": 7,
+      "cataloguePage": 18,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p18.pdf",
+      "catalogueText": "EU008\n08 NGÀY 07 ĐÊM\nPHÁP – BỈ – HÀ LAN – ĐỨC\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Bruxelles → Amsterdam → Lisse → Cologne → Bonn → Frankfurt\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Việt Nam · Bay đến Paris/CDG ·\nGiờ đến cần xác nhận*\n05\nBRUXELLES → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n06\nAMSTERDAM → LISSE → COLOGNE\nLisse · 34 km · Keukenhof* · Đi Cologne · 265\nkm · Nhà thờ · Trung tâm · Mua sắm\n03\nPARIS CITY TOUR\nLouvre · Notre-Dame · Tòa thị chính ·\nSacré-Cœur · Mua sắm tại Paris\n07\nCOLOGNE → BONN → FRANKFURT\nĐại học Bonn · Nhà Beethoven · Altes Rathaus\n· Đi Frankfurt · Opera · Römerberg · Phố cổ\n04\nPARIS → BRUXELLES\nAtomium · Grand Place · Cung điện Hoàng gia\nBỉ · Manneken-Pis · Mua sắm\n08\nFRANKFURT → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Frankfurt ·\nBay về Việt Nam\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n18"
+    },
+    {
+      "id": "eu009",
+      "slug": "eu009",
+      "name": "Pháp – Bỉ – Hà Lan – Đức – Thụy Sĩ – Ý",
+      "code": "EU009",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Bỉ",
+        "Hà Lan",
+        "Đức",
+        "Thụy Sĩ",
+        "Ý"
+      ],
+      "durationDays": 12,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p19-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p19-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p19-photo-01.webp",
+          "caption": "Sông Limmat và khu phố cổ Zürich",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p19-photo-03.webp",
+          "caption": "Hồ và rừng trên hành trình",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Sacré-Cœur · Louvre (chụp ảnh) · Panthéon · Notre-Dame · Tòa thị chính · Mua sắm"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS → BRUXELLES",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "BRUXELLES → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 6,
+          "title": "AMSTERDAM → BONN → FRANKFURT",
+          "activities": "Đại học Bonn · Nhà Beethoven · Altes Rathaus · Đi Frankfurt · Opera · Römerberg · Phố cổ"
+        },
+        {
+          "dayNo": 7,
+          "title": "FRANKFURT → TITISEE",
+          "activities": "Rừng Đen · Hồ Titisee · Phòng trưng bày đồng hồ cúc cu · Tự do nghỉ ngơi, khám phá"
+        },
+        {
+          "dayNo": 8,
+          "title": "TITISEE → ZURICH → MILAN",
+          "activities": "Limmat · Grossmünster · St. Peter · Fraumünster · Mua sắm · Cuối chiều đi Milan"
+        },
+        {
+          "dayNo": 9,
+          "title": "MILAN → FLORENCE",
+          "activities": "Sforza · Duomo · La Scala · Galleria Vittorio Emanuele II · Di chuyển đến Florence"
+        },
+        {
+          "dayNo": 10,
+          "title": "FLORENCE → PISA → ROME",
+          "activities": "Florence · Duomo · Ponte Vecchio · Pisa · Tháp nghiêng · 98 km · Đi Rome · 350 km"
+        },
+        {
+          "dayNo": 11,
+          "title": "ROME → VIỆT NAM",
+          "activities": "Sant’Angelo · Vatican · Forum · Colosseum · Trevi · Tối ra sân bay, bay về"
+        },
+        {
+          "dayNo": 12,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Bruxelles → Amsterdam → Bonn → Frankfurt → Titisee → Zurich → Milan → Florence → Pisa → Rome",
+      "nights": 11,
+      "cataloguePage": 19,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p19.pdf",
+      "catalogueText": "EU009\n12 NGÀY 11 ĐÊM\nPHÁP – BỈ – HÀ LAN – ĐỨC – THỤY SĨ – Ý\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Bruxelles → Amsterdam → Bonn → Frankfurt → Titisee → Zurich → Milan → Florence → Pisa → Rome\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Paris ·\nNghỉ đêm trên máy bay\n07\nFRANKFURT → TITISEE\nRừng Đen · Hồ Titisee · Phòng trưng bày đồng hồ\ncúc cu · Tự do nghỉ ngơi, khám phá\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n08\nTITISEE → ZURICH → MILAN\nLimmat · Grossmünster · St. Peter · Fraumünster\n· Mua sắm · Cuối chiều đi Milan\n03\nPARIS CITY TOUR\nSacré-Cœur · Louvre (chụp ảnh) · Panthéon ·\nNotre-Dame · Tòa thị chính · Mua sắm\n09\nMILAN → FLORENCE\nSforza · Duomo · La Scala · Galleria Vittorio\nEmanuele II · Di chuyển đến Florence\n04\nPARIS → BRUXELLES\nAtomium · Grand Place · Cung điện Hoàng gia Bỉ ·\nManneken-Pis · Mua sắm\n10\nFLORENCE → PISA → ROME\nFlorence · Duomo · Ponte Vecchio · Pisa · Tháp\nnghiêng · 98 km · Đi Rome · 350 km\n05\nBRUXELLES → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n11\nROME → VIỆT NAM\nSant’Angelo · Vatican · Forum · Colosseum · Trevi\n· Tối ra sân bay, bay về\n06\nAMSTERDAM → BONN → FRANKFURT\nĐại học Bonn · Nhà Beethoven · Altes Rathaus ·\nĐi Frankfurt · Opera · Römerberg · Phố cổ\n12\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n19"
+    },
+    {
+      "id": "eu010",
+      "slug": "eu010",
+      "name": "Pháp – Bỉ – Hà Lan – Đức – Thụy Sĩ – Ý",
+      "code": "EU010",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Bỉ",
+        "Hà Lan",
+        "Đức",
+        "Thụy Sĩ",
+        "Ý"
+      ],
+      "durationDays": 14,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p19-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p20-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p19-photo-01.webp",
+          "caption": "Sông Limmat và khu phố cổ Zürich",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-photo-01.webp",
+          "caption": "Đài phun nước Trevi, Rome",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Panthéon · Notre-Dame · Tòa thị chính · Louvre · Champs-Élysées · Mua sắm tại Paris"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS SHOPPING TOUR",
+          "activities": "Outlet Marne-la-Vallée · Galeries Lafayette · Nước hoa · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "PARIS → BRUXELLES",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Mua sắm"
+        },
+        {
+          "dayNo": 6,
+          "title": "BRUXELLES → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 7,
+          "title": "AMSTERDAM → BONN → FRANKFURT",
+          "activities": "Đại học Bonn · Nhà Beethoven · Altes Rathaus · Đi Frankfurt · Opera · Römerberg · Phố cổ"
+        },
+        {
+          "dayNo": 8,
+          "title": "FRANKFURT → ZURICH",
+          "activities": "Di chuyển đến Zurich · Limmat · Grossmünster · St. Peter · Fraumünster"
+        },
+        {
+          "dayNo": 9,
+          "title": "ZURICH → MILAN",
+          "activities": "Bucherer · Mua sắm đồng hồ · Sforza · Duomo · La Scala · Galleria Vittorio Emanuele II"
+        },
+        {
+          "dayNo": 10,
+          "title": "MILAN → FLORENCE",
+          "activities": "Mua sắm thời trang tại Milan · Duomo · Giotto · Ponte Vecchio · Signoria · Palazzo Vecchio"
+        },
+        {
+          "dayNo": 11,
+          "title": "FLORENCE → PISA → ROME",
+          "activities": "Mua sắm đồ da tại Florence · Điểm ghé Pisa cần xác nhận* · Chiều đi Rome · 350 km"
+        },
+        {
+          "dayNo": 12,
+          "title": "ROME CITY TOUR",
+          "activities": "Sant’Angelo · Vatican · Quảng trường · Đền Thánh Phêrô · Roman Forum · Colosseum"
+        },
+        {
+          "dayNo": 13,
+          "title": "ROME → VIỆT NAM",
+          "activities": "Mua sắm tại Rome · Đài phun nước Trevi · Tối ra sân bay, bay về"
+        },
+        {
+          "dayNo": 14,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Bruxelles → Amsterdam → Bonn → Frankfurt → Zurich → Milan → Florence → Pisa → Rome",
+      "nights": 13,
+      "cataloguePage": 20,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p20.pdf",
+      "catalogueText": "EU010\n14 NGÀY 13 ĐÊM\nPHÁP – BỈ – HÀ LAN – ĐỨC – THỤY SĨ – Ý\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Bruxelles → Amsterdam → Bonn → Frankfurt → Zurich → Milan → Florence → Pisa → Rome\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Paris ·\nNghỉ đêm trên máy bay\n08\nFRANKFURT → ZURICH\nDi chuyển đến Zurich · Limmat · Grossmünster ·\nSt. Peter · Fraumünster\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n09\nZURICH → MILAN\nBucherer · Mua sắm đồng hồ · Sforza · Duomo ·\nLa Scala · Galleria Vittorio Emanuele II\n03\nPARIS CITY TOUR\nPanthéon · Notre-Dame · Tòa thị chính · Louvre ·\nChamps-Élysées · Mua sắm tại Paris\n10\nMILAN → FLORENCE\nMua sắm thời trang tại Milan · Duomo · Giotto ·\nPonte Vecchio · Signoria · Palazzo Vecchio\n04\nPARIS SHOPPING TOUR\nOutlet Marne-la-Vallée · Galeries Lafayette · Nước\nhoa · Mua sắm\n11\nFLORENCE → PISA → ROME\nMua sắm đồ da tại Florence · Điểm ghé Pisa cần\nxác nhận* · Chiều đi Rome · 350 km\n05\nPARIS → BRUXELLES\nAtomium · Grand Place · Cung điện Hoàng gia Bỉ ·\nManneken-Pis · Mua sắm\n12\nROME CITY TOUR\nSant’Angelo · Vatican · Quảng trường · Đền\nThánh Phêrô · Roman Forum · Colosseum\n06\nBRUXELLES → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n13\nROME → VIỆT NAM\nMua sắm tại Rome · Đài phun nước Trevi · Tối ra\nsân bay, bay về\n07\nAMSTERDAM → BONN → FRANKFURT\nĐại học Bonn · Nhà Beethoven · Altes Rathaus ·\nĐi Frankfurt · Opera · Römerberg · Phố cổ\n14\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n20"
+    },
+    {
+      "id": "eu011",
+      "slug": "eu011",
+      "name": "Đức – Thụy Sĩ – Ý",
+      "code": "EU011",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Đức",
+        "Thụy Sĩ",
+        "Ý"
+      ],
+      "durationDays": 10,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p21-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-photo-01.webp",
+          "caption": "Đài phun nước Trevi, Rome",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → FRANKFURT",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Frankfurt · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "FRANKFURT → HEIDELBERG → FRANKFURT",
+          "activities": "Goethe · Opera · Nhà thờ · Heidelberg · Lâu đài · Phố cổ · Cuối chiều về Frankfurt"
+        },
+        {
+          "dayNo": 3,
+          "title": "FRANKFURT → TITISEE → ZURICH",
+          "activities": "Titisee · 303 km · Hồ · Đồng hồ cúc cu · Mua sắm · Di chuyển đến Zurich"
+        },
+        {
+          "dayNo": 4,
+          "title": "ZURICH → LUCERNE → MILAN",
+          "activities": "Limmat · Fraumünster · Phố cổ · Lucerne · Cầu gỗ · Sư tử · Chiều di chuyển đến Milan"
+        },
+        {
+          "dayNo": 5,
+          "title": "MILAN → VENICE",
+          "activities": "Sforza · Duomo · La Scala · Galleria Vittorio Emanuele II · Chiều đi Venice"
+        },
+        {
+          "dayNo": 6,
+          "title": "VENICE → FLORENCE",
+          "activities": "Vaporetto · San Marco · Doges · Rialto · Đi Florence · Duomo · Giotto · Ponte Vecchio"
+        },
+        {
+          "dayNo": 7,
+          "title": "FLORENCE → PISA → ROME",
+          "activities": "Pisa · Tháp nghiêng · 98 km · Thánh đường · Nhà rửa tội · Đi Rome · 350 km"
+        },
+        {
+          "dayNo": 8,
+          "title": "ROME CITY TOUR",
+          "activities": "Sant’Angelo · Vatican · Quảng trường · Đền Thánh Phêrô · Roman Forum · Colosseum"
+        },
+        {
+          "dayNo": 9,
+          "title": "ROME → VIỆT NAM",
+          "activities": "San Giovanni · Santa Maria · Venezia · Spanish Steps · Trevi · Panthéon · Tối ra sân bay"
+        },
+        {
+          "dayNo": 10,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Frankfurt → Heidelberg → Frankfurt → Titisee → Zurich → Lucerne → Milan → Venice → Florence → Pisa → Rome",
+      "nights": 9,
+      "cataloguePage": 21,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p21.pdf",
+      "catalogueText": "EU011\n10 NGÀY 09 ĐÊM\nĐỨC – THỤY SĨ – Ý\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nFrankfurt → Heidelberg → Frankfurt → Titisee → Zurich → Lucerne → Milan → Venice → Florence → Pisa → Rome\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → FRANKFURT\nKhởi hành từ Hà Nội / TP.HCM · Bay đến\nFrankfurt · Nghỉ đêm trên máy bay\n06\nVENICE → FLORENCE\nVaporetto · San Marco · Doges · Rialto · Đi\nFlorence · Duomo · Giotto · Ponte Vecchio\n02\nFRANKFURT → HEIDELBERG →\nFRANKFURT\nGoethe · Opera · Nhà thờ · Heidelberg · Lâu\nđài · Phố cổ · Cuối chiều về Frankfurt\n07\nFLORENCE → PISA → ROME\nPisa · Tháp nghiêng · 98 km · Thánh đường ·\nNhà rửa tội · Đi Rome · 350 km\n03\nFRANKFURT → TITISEE → ZURICH\nTitisee · 303 km · Hồ · Đồng hồ cúc cu · Mua\nsắm · Di chuyển đến Zurich\n08\nROME CITY TOUR\nSant’Angelo · Vatican · Quảng trường · Đền\nThánh Phêrô · Roman Forum · Colosseum\n04\nZURICH → LUCERNE → MILAN\nLimmat · Fraumünster · Phố cổ · Lucerne · Cầu\ngỗ · Sư tử · Chiều di chuyển đến Milan\n09\nROME → VIỆT NAM\nSan Giovanni · Santa Maria · Venezia ·\nSpanish Steps · Trevi · Panthéon · Tối ra sân\nbay\n05\nMILAN → VENICE\nSforza · Duomo · La Scala · Galleria Vittorio\nEmanuele II · Chiều đi Venice\n10\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n21"
+    },
+    {
+      "id": "eu012",
+      "slug": "eu012",
+      "name": "Pháp – Ý – Tây Ban Nha",
+      "code": "EU012",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Ý",
+        "Tây Ban Nha"
+      ],
+      "durationDays": 12,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p22-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p22-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p22-photo-01.webp",
+          "caption": "Toàn cảnh Barcelona và bến cảng",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p22-photo-02.webp",
+          "caption": "Florence nhìn từ bên kia sông Arno",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p14-photo-01.webp",
+          "caption": "Đài phun nước Trevi, Rome",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính · Mua sắm"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS → MILAN",
+          "activities": "Bay từ Paris đến Milan · Sforza · Duomo · La Scala · Galleria Vittorio Emanuele II"
+        },
+        {
+          "dayNo": 5,
+          "title": "MILAN → VENICE",
+          "activities": "Vaporetto · Cầu Than Thở · San Marco · Doges · Tháp Đồng hồ · Rialto"
+        },
+        {
+          "dayNo": 6,
+          "title": "VENICE → FLORENCE",
+          "activities": "Duomo · Giotto · Nhà rửa tội · Ponte Vecchio · Signoria · Palazzo Vecchio"
+        },
+        {
+          "dayNo": 7,
+          "title": "FLORENCE → PISA → ROME",
+          "activities": "Pisa · Tháp nghiêng · Thánh đường · Nhà rửa tội · Chiều đi Rome · 350 km"
+        },
+        {
+          "dayNo": 8,
+          "title": "ROME CITY TOUR · TREVI",
+          "activities": "Sant’Angelo · Vatican · Quảng trường · Đền Thánh Phêrô · Forum · Colosseum · Trevi"
+        },
+        {
+          "dayNo": 9,
+          "title": "ROME → BARCELONA",
+          "activities": "Bay từ Rome đến Barcelona · Sagrada Família · Plaça Catalunya · La Rambla · Boqueria · Cảng"
+        },
+        {
+          "dayNo": 10,
+          "title": "BARCELONA CITY TOUR",
+          "activities": "Công viên Park Güell · Đồi Montjuïc · Nghỉ đêm tại Barcelona"
+        },
+        {
+          "dayNo": 11,
+          "title": "BARCELONA → VIỆT NAM",
+          "activities": "Mua sắm tại Barcelona · Ra sân bay, bay về Việt Nam · Ăn uống trên máy bay"
+        },
+        {
+          "dayNo": 12,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Milan → Venice → Florence → Pisa → Rome → Barcelona",
+      "nights": 11,
+      "cataloguePage": 22,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p22.pdf",
+      "catalogueText": "EU012\n12 NGÀY 11 ĐÊM\nPHÁP – Ý – TÂY BAN NHA\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Milan → Venice → Florence → Pisa → Rome → Barcelona\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Paris ·\nNghỉ đêm trên máy bay\n07\nFLORENCE → PISA → ROME\nPisa · Tháp nghiêng · Thánh đường · Nhà rửa tội ·\nChiều đi Rome · 350 km\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n08\nROME CITY TOUR · TREVI\nSant’Angelo · Vatican · Quảng trường · Đền\nThánh Phêrô · Forum · Colosseum · Trevi\n03\nPARIS CITY TOUR\nLouvre · Panthéon · Luxembourg · Notre-Dame ·\nTòa thị chính · Mua sắm\n09\nROME → BARCELONA\nBay từ Rome đến Barcelona · Sagrada Família ·\nPlaça Catalunya · La Rambla · Boqueria · Cảng\n04\nPARIS → MILAN\nBay từ Paris đến Milan · Sforza · Duomo · La Scala\n· Galleria Vittorio Emanuele II\n10\nBARCELONA CITY TOUR\nCông viên Park Güell · Đồi Montjuïc · Nghỉ đêm\ntại Barcelona\n05\nMILAN → VENICE\nVaporetto · Cầu Than Thở · San Marco · Doges ·\nTháp Đồng hồ · Rialto\n11\nBARCELONA → VIỆT NAM\nMua sắm tại Barcelona · Ra sân bay, bay về Việt\nNam · Ăn uống trên máy bay\n06\nVENICE → FLORENCE\nDuomo · Giotto · Nhà rửa tội · Ponte Vecchio ·\nSignoria · Palazzo Vecchio\n12\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n22"
+    },
+    {
+      "id": "eu013",
+      "slug": "eu013",
+      "name": "Đức – Hà Lan – Bỉ – Pháp",
+      "code": "EU013",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Đức",
+        "Hà Lan",
+        "Bỉ",
+        "Pháp"
+      ],
+      "durationDays": 10,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p23-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p17-photo-03.webp",
+          "caption": "Tháp Eiffel tại Paris",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → FRANKFURT",
+          "activities": "Bay đến Frankfurt theo tiêu đề* · Giờ và điểm đến cần xác nhận · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "FRANKFURT CITY TOUR",
+          "activities": "Opera · Römerberg · Rathaus · Nikolaikirche · Kaiserstraße · Trung tâm tài chính"
+        },
+        {
+          "dayNo": 3,
+          "title": "FRANKFURT · THAM QUAN / MUA SẮM*",
+          "activities": "Tham quan hãng xe theo file* · Chương trình mua sắm* · Các địa điểm N3 cần xác nhận"
+        },
+        {
+          "dayNo": 4,
+          "title": "FRANKFURT → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 5,
+          "title": "BRUXELLES CITY TOUR",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Mua sắm"
+        },
+        {
+          "dayNo": 6,
+          "title": "BRUXELLES → PARIS",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 7,
+          "title": "PARIS · VERSAILLES · LOUVRE",
+          "activities": "Cung điện Versailles · Louvre · Notre-Dame · Tòa thị chính Paris"
+        },
+        {
+          "dayNo": 8,
+          "title": "PARIS · MUA SẮM",
+          "activities": "Sacré-Cœur · Montmartre · Champs-Élysées · Mua sắm · Nghỉ đêm tại Paris"
+        },
+        {
+          "dayNo": 9,
+          "title": "PARIS → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Paris · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 10,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Frankfurt → Amsterdam → Bruxelles → Paris",
+      "nights": 9,
+      "cataloguePage": 23,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p23.pdf",
+      "catalogueText": "EU013\n10 NGÀY 09 ĐÊM\nĐỨC – HÀ LAN – BỈ – PHÁP\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nFrankfurt → Amsterdam → Bruxelles → Paris\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → FRANKFURT\nBay đến Frankfurt theo tiêu đề* · Giờ và điểm\nđến cần xác nhận · Nghỉ đêm trên máy bay\n06\nBRUXELLES → PARIS\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n02\nFRANKFURT CITY TOUR\nOpera · Römerberg · Rathaus · Nikolaikirche ·\nKaiserstraße · Trung tâm tài chính\n07\nPARIS · VERSAILLES · LOUVRE\nCung điện Versailles · Louvre · Notre-Dame ·\nTòa thị chính Paris\n03\nFRANKFURT · THAM QUAN / MUA SẮM*\nTham quan hãng xe theo file* · Chương trình\nmua sắm* · Các địa điểm N3 cần xác nhận\n08\nPARIS · MUA SẮM\nSacré-Cœur · Montmartre · Champs-Élysées ·\nMua sắm · Nghỉ đêm tại Paris\n04\nFRANKFURT → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n09\nPARIS → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Paris · Bay\nvề Việt Nam\n05\nBRUXELLES CITY TOUR\nAtomium · Grand Place · Cung điện Hoàng gia\nBỉ · Manneken-Pis · Mua sắm\n10\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n23"
+    },
+    {
+      "id": "eu014",
+      "slug": "eu014",
+      "name": "Na Uy – Đan Mạch – Thụy Điển – Phần Lan",
+      "code": "EU014",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Na Uy",
+        "Đan Mạch",
+        "Thụy Điển",
+        "Phần Lan"
+      ],
+      "durationDays": 12,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-photo-01.webp",
+          "caption": "Pháo đài ven biển ở Bắc Âu",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-photo-02.webp",
+          "caption": "Mặt tiền nhà hát trong ánh chiều",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-photo-03.webp",
+          "caption": "Nhà hát và quảng trường tại Bắc Âu",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → OSLO",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Oslo · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "OSLO CITY TOUR",
+          "activities": "Quốc hội · Tòa thị chính · Pháo đài Akershus · Holmenkollen · Chụp ảnh"
+        },
+        {
+          "dayNo": 3,
+          "title": "OSLO CITY TOUR",
+          "activities": "Bảo tàng Vigeland · Bảo tàng tàu Viking* · Công viên Vigeland"
+        },
+        {
+          "dayNo": 4,
+          "title": "OSLO → COPENHAGEN",
+          "activities": "Phòng trưng bày nghệ thuật · Chiều lên tàu biển · Ăn tối · Nghỉ đêm trên tàu"
+        },
+        {
+          "dayNo": 5,
+          "title": "COPENHAGEN CITY TOUR",
+          "activities": "Quảng trường Tòa thị chính · Nàng Tiên Cá · Carlsberg · Cung điện Amalienborg"
+        },
+        {
+          "dayNo": 6,
+          "title": "COPENHAGEN CITY TOUR",
+          "activities": "Danish Resistance Museum · Tháp Rundetårn · Lâu đài Rosenborg · Mua sắm"
+        },
+        {
+          "dayNo": 7,
+          "title": "COPENHAGEN → STOCKHOLM",
+          "activities": "Tàu hỏa đến Stockholm · Tham quan thành phố · Tháp Kaknäs theo file*"
+        },
+        {
+          "dayNo": 8,
+          "title": "STOCKHOLM CITY TOUR",
+          "activities": "Tòa thị chính Stockholm · Bảo tàng tàu Vasa · Cung điện Drottningholm"
+        },
+        {
+          "dayNo": 9,
+          "title": "STOCKHOLM → HELSINKI",
+          "activities": "Bay đến Helsinki · Bảo tàng thành phố · Quảng trường trung tâm"
+        },
+        {
+          "dayNo": 10,
+          "title": "HELSINKI CITY TOUR",
+          "activities": "Công viên Sibelius · Temppeliaukio · Uspenski · Sân vận động Olympic"
+        },
+        {
+          "dayNo": 11,
+          "title": "HELSINKI → STOCKHOLM → VIỆT NAM",
+          "activities": "Ra sân bay Helsinki · Quá cảnh tại Stockholm · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 12,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH QUA NHỮNG THỦ ĐÔ VÀ DI SẢN BẮC ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH QUA NHỮNG THỦ ĐÔ VÀ DI SẢN BẮC ÂU",
+      "route": "Oslo → Copenhagen → Stockholm → Helsinki → Stockholm",
+      "nights": 11,
+      "cataloguePage": 24,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p24.pdf",
+      "catalogueText": "EU014\n12 NGÀY 11 ĐÊM\nNA UY – ĐAN MẠCH – THỤY ĐIỂN – PHẦN LAN\nHÀNH TRÌNH QUA NHỮNG THỦ ĐÔ VÀ DI SẢN BẮC ÂU\nOslo → Copenhagen → Stockholm → Helsinki → Stockholm\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → OSLO\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Oslo ·\nNghỉ đêm trên máy bay\n07\nCOPENHAGEN → STOCKHOLM\nTàu hỏa đến Stockholm · Tham quan thành phố ·\nTháp Kaknäs theo file*\n02\nOSLO CITY TOUR\nQuốc hội · Tòa thị chính · Pháo đài Akershus ·\nHolmenkollen · Chụp ảnh\n08\nSTOCKHOLM CITY TOUR\nTòa thị chính Stockholm · Bảo tàng tàu Vasa ·\nCung điện Drottningholm\n03\nOSLO CITY TOUR\nBảo tàng Vigeland · Bảo tàng tàu Viking* · Công\nviên Vigeland\n09\nSTOCKHOLM → HELSINKI\nBay đến Helsinki · Bảo tàng thành phố · Quảng\ntrường trung tâm\n04\nOSLO → COPENHAGEN\nPhòng trưng bày nghệ thuật · Chiều lên tàu biển ·\nĂn tối · Nghỉ đêm trên tàu\n10\nHELSINKI CITY TOUR\nCông viên Sibelius · Temppeliaukio · Uspenski ·\nSân vận động Olympic\n05\nCOPENHAGEN CITY TOUR\nQuảng trường Tòa thị chính · Nàng Tiên Cá ·\nCarlsberg · Cung điện Amalienborg\n11\nHELSINKI → STOCKHOLM → VIỆT NAM\nRa sân bay Helsinki · Quá cảnh tại Stockholm ·\nBay về Việt Nam\n06\nCOPENHAGEN CITY TOUR\nDanish Resistance Museum · Tháp Rundetårn ·\nLâu đài Rosenborg · Mua sắm\n12\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n24"
+    },
+    {
+      "id": "eu015",
+      "slug": "eu015",
+      "name": "Na Uy – Đan Mạch – Thụy Điển",
+      "code": "EU015",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Na Uy",
+        "Đan Mạch",
+        "Thụy Điển"
+      ],
+      "durationDays": 10,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-photo-02.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p25-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-photo-02.webp",
+          "caption": "Mặt tiền nhà hát trong ánh chiều",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p24-photo-03.webp",
+          "caption": "Nhà hát và quảng trường tại Bắc Âu",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p25-photo-03.webp",
+          "caption": "Quảng trường và tháp đồng hồ về đêm",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → OSLO",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Oslo · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "OSLO CITY TOUR",
+          "activities": "Quốc hội · Tòa thị chính · Pháo đài Akershus · Holmenkollen · Chụp ảnh"
+        },
+        {
+          "dayNo": 3,
+          "title": "OSLO CITY TOUR",
+          "activities": "Bảo tàng Vigeland · Bảo tàng tàu Viking* · Công viên Vigeland"
+        },
+        {
+          "dayNo": 4,
+          "title": "OSLO → COPENHAGEN",
+          "activities": "Phòng trưng bày nghệ thuật · Chiều lên tàu biển · Ăn tối · Nghỉ đêm trên tàu"
+        },
+        {
+          "dayNo": 5,
+          "title": "COPENHAGEN CITY TOUR",
+          "activities": "Quảng trường Tòa thị chính · Nàng Tiên Cá · Carlsberg · Cung điện Amalienborg"
+        },
+        {
+          "dayNo": 6,
+          "title": "COPENHAGEN CITY TOUR",
+          "activities": "Danish Resistance Museum · Tháp Rundetårn · Lâu đài Rosenborg · Mua sắm"
+        },
+        {
+          "dayNo": 7,
+          "title": "COPENHAGEN → STOCKHOLM",
+          "activities": "Tàu hỏa đến Stockholm · Tham quan thành phố · Tháp Kaknäs theo file*"
+        },
+        {
+          "dayNo": 8,
+          "title": "STOCKHOLM CITY TOUR",
+          "activities": "Tòa thị chính Stockholm · Bảo tàng tàu Vasa · Cung điện Drottningholm"
+        },
+        {
+          "dayNo": 9,
+          "title": "STOCKHOLM → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Stockholm · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 10,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH QUA NHỮNG THỦ ĐÔ VÀ DI SẢN BẮC ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH QUA NHỮNG THỦ ĐÔ VÀ DI SẢN BẮC ÂU",
+      "route": "Oslo → Copenhagen → Stockholm",
+      "nights": 9,
+      "cataloguePage": 25,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p25.pdf",
+      "catalogueText": "EU015\n10 NGÀY 09 ĐÊM\nNA UY – ĐAN MẠCH – THỤY ĐIỂN\nHÀNH TRÌNH QUA NHỮNG THỦ ĐÔ VÀ DI SẢN BẮC ÂU\nOslo → Copenhagen → Stockholm\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → OSLO\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Oslo ·\nNghỉ đêm trên máy bay\n06\nCOPENHAGEN CITY TOUR\nDanish Resistance Museum · Tháp Rundetårn\n· Lâu đài Rosenborg · Mua sắm\n02\nOSLO CITY TOUR\nQuốc hội · Tòa thị chính · Pháo đài Akershus ·\nHolmenkollen · Chụp ảnh\n07\nCOPENHAGEN → STOCKHOLM\nTàu hỏa đến Stockholm · Tham quan thành\nphố · Tháp Kaknäs theo file*\n03\nOSLO CITY TOUR\nBảo tàng Vigeland · Bảo tàng tàu Viking* ·\nCông viên Vigeland\n08\nSTOCKHOLM CITY TOUR\nTòa thị chính Stockholm · Bảo tàng tàu Vasa ·\nCung điện Drottningholm\n04\nOSLO → COPENHAGEN\nPhòng trưng bày nghệ thuật · Chiều lên tàu\nbiển · Ăn tối · Nghỉ đêm trên tàu\n09\nSTOCKHOLM → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Stockholm ·\nBay về Việt Nam\n05\nCOPENHAGEN CITY TOUR\nQuảng trường Tòa thị chính · Nàng Tiên Cá ·\nCarlsberg · Cung điện Amalienborg\n10\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n25"
+    },
+    {
+      "id": "eu016",
+      "slug": "eu016",
+      "name": "Pháp – Tây Ban Nha – Bồ Đào Nha",
+      "code": "EU016",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Tây Ban Nha",
+        "Bồ Đào Nha"
+      ],
+      "durationDays": 10,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p26-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p26-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p26-photo-01.webp",
+          "caption": "Khu phố ven sông tại Bồ Đào Nha",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p26-photo-02.webp",
+          "caption": "Mặt tiền kiến trúc tại quảng trường Tây Ban Nha",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p26-photo-03.webp",
+          "caption": "Toàn cảnh Barcelona và bến cảng",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Đón đoàn, ra sân bay · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Nhà thờ Đức Bà · Panthéon · Sacré-Cœur · Mua sắm Champs-Élysées"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS → BARCELONA",
+          "activities": "Bay 07:00–08:40* · Sagrada Família · La Rambla · Boqueria · Camp Nou"
+        },
+        {
+          "dayNo": 5,
+          "title": "BARCELONA → ZARAGOZA",
+          "activities": "310 km · Thánh đường Pilar · Cung điện Aljafería · Khu phố cổ Zaragoza"
+        },
+        {
+          "dayNo": 6,
+          "title": "ZARAGOZA → MADRID",
+          "activities": "320 km · Cibeles · Plaza Mayor · Puerta del Sol · Bernabéu · Mua sắm"
+        },
+        {
+          "dayNo": 7,
+          "title": "MADRID → SALAMANCA",
+          "activities": "Sân vận động Bernabéu · Cung điện Hoàng gia · Chiều đi Salamanca"
+        },
+        {
+          "dayNo": 8,
+          "title": "SALAMANCA → LISBON",
+          "activities": "Plaza Mayor · Khu phố cổ · Nhà thờ mới và nhà thờ cũ · Chiều đi Lisbon · 470 km"
+        },
+        {
+          "dayNo": 9,
+          "title": "LISBON CITY TOUR",
+          "activities": "Jerónimos · Tháp Belém · Đài Khám phá · Comércio · Restauradores · Mua sắm"
+        },
+        {
+          "dayNo": 10,
+          "title": "LISBON → VIỆT NAM",
+          "activities": "Ăn sáng tại khách sạn · Ra sân bay Lisbon · Bay về Việt Nam"
+        }
+      ],
+      "summary": "TỪ KINH ĐÔ ÁNH SÁNG ĐẾN NHỮNG THÀNH PHỐ RỰC RỠ CỦA BÁN ĐẢO IBERIA",
+      "published": true,
+      "subtitle": "TỪ KINH ĐÔ ÁNH SÁNG ĐẾN NHỮNG THÀNH PHỐ RỰC RỠ CỦA BÁN ĐẢO IBERIA",
+      "route": "PARIS • BARCELONA • ZARAGOZA • MADRID • SALAMANCA • LISBON",
+      "nights": 9,
+      "cataloguePage": 26,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p26.pdf",
+      "catalogueText": "EU016\n10 NGÀY · 09 ĐÊM\nPHÁP – TÂY BAN NHA – BỒ ĐÀO NHA\nTỪ KINH ĐÔ ÁNH SÁNG ĐẾN NHỮNG THÀNH PHỐ RỰC RỠ CỦA BÁN ĐẢO IBERIA\nPARIS • BARCELONA • ZARAGOZA • MADRID • SALAMANCA • LISBON\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nĐón đoàn, ra sân bay · Bay đến Paris · Nghỉ\nđêm trên máy bay\n06\nZARAGOZA → MADRID\n320 km · Cibeles · Plaza Mayor · Puerta del Sol\n· Bernabéu · Mua sắm\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n07\nMADRID → SALAMANCA\nSân vận động Bernabéu · Cung điện Hoàng\ngia · Chiều đi Salamanca\n03\nPARIS CITY TOUR\nLouvre · Nhà thờ Đức Bà · Panthéon ·\nSacré-Cœur · Mua sắm Champs-Élysées\n08\nSALAMANCA → LISBON\nPlaza Mayor · Khu phố cổ · Nhà thờ mới và nhà\nthờ cũ · Chiều đi Lisbon · 470 km\n04\nPARIS → BARCELONA\nBay 07:00–08:40* · Sagrada Família · La\nRambla · Boqueria · Camp Nou\n09\nLISBON CITY TOUR\nJerónimos · Tháp Belém · Đài Khám phá ·\nComércio · Restauradores · Mua sắm\n05\nBARCELONA → ZARAGOZA\n310 km · Thánh đường Pilar · Cung điện\nAljafería · Khu phố cổ Zaragoza\n10\nLISBON → VIỆT NAM\nĂn sáng tại khách sạn · Ra sân bay Lisbon ·\nBay về Việt Nam\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n26"
+    },
+    {
+      "id": "eu017",
+      "slug": "eu017",
+      "name": "Vương quốc Anh – Anh · Wales · Scotland",
+      "code": "EU017",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Vương quốc Anh"
+      ],
+      "durationDays": 11,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p11-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p27-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p11-photo-01.webp",
+          "caption": "Cầu Tháp và sông Thames, London",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p27-photo-02.webp",
+          "caption": "Kiến trúc cổ và hiện đại tại Vương quốc Anh",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p27-photo-03.webp",
+          "caption": "Lâu đài Windsor",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "HÀ NỘI → LONDON",
+          "activities": "VN055 · HAN 11:05 → LHR 17:50 · 18:30 đón tại Heathrow · Terminal 4 · Ăn tối · Nghỉ đêm London"
+        },
+        {
+          "dayNo": 2,
+          "title": "LONDON CITY TOUR",
+          "activities": "Buckingham · St James’s · Westminster · Big Ben · Tòa nhà Quốc hội · Tower of London · Tower Bridge"
+        },
+        {
+          "dayNo": 3,
+          "title": "LONDON → WINDSOR → CAMBRIDGE → LONDON",
+          "activities": "Lâu đài Windsor · Đại học Cambridge · Trở lại London · Borough Market · Oxford / Regent Street · Trà chiều"
+        },
+        {
+          "dayNo": 4,
+          "title": "LONDON → STONEHENGE → CARDIFF",
+          "activities": "Tham quan di tích Stonehenge · Cardiff Castle · Cardiff Bay · Ăn tối · Nghỉ đêm Cardiff"
+        },
+        {
+          "dayNo": 5,
+          "title": "CARDIFF → CHESTER → LIVERPOOL",
+          "activities": "Chester: tường thành · Nhà thờ · Eastgate Clock · The Rows · Đấu trường · Ăn tối · Nghỉ đêm Liverpool"
+        },
+        {
+          "dayNo": 6,
+          "title": "LIVERPOOL CITY TOUR",
+          "activities": "Albert Dock · The Beatles Story · Royal Liver Building · Nhà thờ / St George’s · Liverpool ONE · Cavern Club nếu có thể"
+        },
+        {
+          "dayNo": 7,
+          "title": "LIVERPOOL → EDINBURGH",
+          "activities": "Di chuyển đến Edinburgh · Glenkinchie Distillery · Whisky · Ăn tối · Nghỉ đêm Edinburgh"
+        },
+        {
+          "dayNo": 8,
+          "title": "EDINBURGH CITY TOUR",
+          "activities": "Lâu đài · Royal Mile · St Giles’ · Holyroodhouse · Calton Hill · Harry Potter Tour · Phố cổ"
+        },
+        {
+          "dayNo": 9,
+          "title": "EDINBURGH → MANCHESTER",
+          "activities": "Di chuyển đến Manchester · Town Hall · Albert Square · Market Street · Nghỉ đêm Manchester"
+        },
+        {
+          "dayNo": 10,
+          "title": "MANCHESTER → OXFORD",
+          "activities": "Etihad HOẶC Science & Industry Museum · HOẶC Football Museum · Đi Oxford · Ăn tối · Nghỉ đêm Oxford"
+        },
+        {
+          "dayNo": 11,
+          "title": "OXFORD → HEATHROW → VIỆT NAM",
+          "activities": "Đại học Oxford · Bodleian Library · Radcliffe Camera · Ra sân bay Heathrow · Chuyến bay về lúc 18:55 theo file"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "London → Windsor → Cambridge → London → Stonehenge → Cardiff → Chester → Liverpool → Edinburgh → Manchester → Oxford → Heathrow",
+      "nights": 10,
+      "cataloguePage": 27,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p27.pdf",
+      "catalogueText": "EU017\n11 NGÀY · 10 ĐÊM\nVƯƠNG QUỐC ANH – ANH · WALES · SCOTLAND\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nLondon → Windsor → Cambridge → London → Stonehenge → Cardiff → Chester → Liverpool → Edinburgh → Manchester → Oxford →\nHeathrow\nLỊCH TRÌNH TỪNG NGÀY\n01\nHÀ NỘI → LONDON\nVN055 · HAN 11:05 → LHR 17:50 · 18:30 đón tại\nHeathrow · Terminal 4 · Ăn tối · Nghỉ đêm London\n07\nLIVERPOOL → EDINBURGH\nDi chuyển đến Edinburgh · Glenkinchie Distillery ·\nWhisky · Ăn tối · Nghỉ đêm Edinburgh\n02\nLONDON CITY TOUR\nBuckingham · St James’s · Westminster · Big Ben\n· Tòa nhà Quốc hội · Tower of London · Tower\nBridge\n08\nEDINBURGH CITY TOUR\nLâu đài · Royal Mile · St Giles’ · Holyroodhouse ·\nCalton Hill · Harry Potter Tour · Phố cổ\n03\nLONDON → WINDSOR → CAMBRIDGE →\nLONDON\nLâu đài Windsor · Đại học Cambridge · Trở lại\nLondon · Borough Market · Oxford / Regent\nStreet · Trà chiều\n09\nEDINBURGH → MANCHESTER\nDi chuyển đến Manchester · Town Hall · Albert\nSquare · Market Street · Nghỉ đêm Manchester\n04\nLONDON → STONEHENGE → CARDIFF\nTham quan di tích Stonehenge · Cardiff Castle ·\nCardiff Bay · Ăn tối · Nghỉ đêm Cardiff\n10\nMANCHESTER → OXFORD\nEtihad HOẶC Science & Industry Museum · HOẶC\nFootball Museum · Đi Oxford · Ăn tối · Nghỉ đêm\nOxford\n05\nCARDIFF → CHESTER → LIVERPOOL\nChester: tường thành · Nhà thờ · Eastgate Clock ·\nThe Rows · Đấu trường · Ăn tối · Nghỉ đêm\nLiverpool\n11\nOXFORD → HEATHROW → VIỆT NAM\nĐại học Oxford · Bodleian Library · Radcliffe\nCamera · Ra sân bay Heathrow · Chuyến bay về\nlúc 18:55 theo file\n06\nLIVERPOOL CITY TOUR\nAlbert Dock · The Beatles Story · Royal Liver\nBuilding · Nhà thờ / St George’s · Liverpool ONE ·\nCavern Club nếu có thể\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n27"
+    },
+    {
+      "id": "eu018",
+      "slug": "eu018",
+      "name": "Đức – Hà Lan – Bỉ – Pháp – Anh",
+      "code": "EU018",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Đức",
+        "Hà Lan",
+        "Bỉ",
+        "Pháp",
+        "Anh"
+      ],
+      "durationDays": 11,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p28-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p11-photo-01.webp",
+          "caption": "Cầu Tháp và sông Thames, London",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → FRANKFURT",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Frankfurt · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "FRANKFURT → BONN",
+          "activities": "Goethe · Opera · Zeil · Đi Bonn · 173 km · Đại học · Beethoven · Rathaus"
+        },
+        {
+          "dayNo": 3,
+          "title": "BONN → AMSTERDAM",
+          "activities": "Zaanse Schans · Dam Square · Gassan · Du thuyền kênh · Tham quan phố đèn đỏ"
+        },
+        {
+          "dayNo": 4,
+          "title": "BRUXELLES CITY TOUR",
+          "activities": "Atomium · Grand Place · Cung điện Hoàng gia Bỉ · Manneken-Pis · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "BRUXELLES → PARIS",
+          "activities": "Đi Paris · 306 km · Trocadéro · Tháp Eiffel · Du thuyền sông Seine"
+        },
+        {
+          "dayNo": 6,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Quận 13 · Thúy Nga · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính"
+        },
+        {
+          "dayNo": 7,
+          "title": "PARIS → LONDON",
+          "activities": "Tàu cao tốc qua eo biển Manche · Tháp London · Tower Bridge · Nghỉ đêm tại London"
+        },
+        {
+          "dayNo": 8,
+          "title": "LONDON CITY TOUR",
+          "activities": "Du thuyền Thames · Greenwich · Hyde Park · Piccadilly Circus · London Eye"
+        },
+        {
+          "dayNo": 9,
+          "title": "LONDON → WINDSOR → LONDON",
+          "activities": "British Museum · Lâu đài Windsor · Trở về London theo lưu trú"
+        },
+        {
+          "dayNo": 10,
+          "title": "LONDON → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay London · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 11,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Frankfurt → Bonn → Amsterdam → Bruxelles → Paris → London → Windsor → London",
+      "nights": 10,
+      "cataloguePage": 28,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p28.pdf",
+      "catalogueText": "EU018\n11 NGÀY 10 ĐÊM\nĐỨC – HÀ LAN – BỈ – PHÁP – ANH\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nFrankfurt → Bonn → Amsterdam → Bruxelles → Paris → London → Windsor → London\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → FRANKFURT\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Frankfurt\n· Nghỉ đêm trên máy bay\n07\nPARIS → LONDON\nTàu cao tốc qua eo biển Manche · Tháp London ·\nTower Bridge · Nghỉ đêm tại London\n02\nFRANKFURT → BONN\nGoethe · Opera · Zeil · Đi Bonn · 173 km · Đại học\n· Beethoven · Rathaus\n08\nLONDON CITY TOUR\nDu thuyền Thames · Greenwich · Hyde Park ·\nPiccadilly Circus · London Eye\n03\nBONN → AMSTERDAM\nZaanse Schans · Dam Square · Gassan · Du\nthuyền kênh · Tham quan phố đèn đỏ\n09\nLONDON → WINDSOR → LONDON\nBritish Museum · Lâu đài Windsor · Trở về London\ntheo lưu trú\n04\nBRUXELLES CITY TOUR\nAtomium · Grand Place · Cung điện Hoàng gia Bỉ ·\nManneken-Pis · Mua sắm\n10\nLONDON → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay London · Bay về\nViệt Nam\n05\nBRUXELLES → PARIS\nĐi Paris · 306 km · Trocadéro · Tháp Eiffel · Du\nthuyền sông Seine\n11\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình · Hẹn\ngặp lại cùng Defavico\n06\nPARIS CITY TOUR\nLouvre · Quận 13 · Thúy Nga · Panthéon ·\nLuxembourg · Notre-Dame · Tòa thị chính\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n28"
+    },
+    {
+      "id": "eu019",
+      "slug": "eu019",
+      "name": "Đức – Séc – Hungary – Pháp",
+      "code": "EU019",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Đức",
+        "Séc",
+        "Hungary",
+        "Pháp"
+      ],
+      "durationDays": 10,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p29-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p29-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p29-photo-01.webp",
+          "caption": "Dòng Danube và những cây cầu Budapest",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → FRANKFURT",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Frankfurt · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "FRANKFURT CITY TOUR",
+          "activities": "Opera · Römerberg · Rathaus · Nikolaikirche · Kaiserstraße · Trung tâm tài chính"
+        },
+        {
+          "dayNo": 3,
+          "title": "FRANKFURT → PRAGUE",
+          "activities": "Cầu Charles · Thành cổ · Cung điện mùa hè · Quảng trường · Đồng hồ thiên văn"
+        },
+        {
+          "dayNo": 4,
+          "title": "PRAGUE → BUDAPEST",
+          "activities": "Thành cổ Buda / Vár · Quảng trường Anh Hùng · Chụp ảnh tòa nhà Quốc hội"
+        },
+        {
+          "dayNo": 5,
+          "title": "BUDAPEST → PARIS",
+          "activities": "Matthias · Pháo đài Ngư Phủ · Đồi Lâu đài · Gellért · Chiều bay đến Paris"
+        },
+        {
+          "dayNo": 6,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 7,
+          "title": "PARIS · LOUVRE",
+          "activities": "Louvre · Quận 13 · Thúy Nga · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính"
+        },
+        {
+          "dayNo": 8,
+          "title": "PARIS · VERSAILLES",
+          "activities": "Cung điện Versailles · Sacré-Cœur · Montmartre · Champs-Élysées · Mua sắm"
+        },
+        {
+          "dayNo": 9,
+          "title": "PARIS → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Paris · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 10,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Frankfurt → Prague → Budapest → Paris",
+      "nights": 9,
+      "cataloguePage": 29,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p29.pdf",
+      "catalogueText": "EU019\n10 NGÀY 09 ĐÊM\nĐỨC – SÉC – HUNGARY – PHÁP\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nFrankfurt → Prague → Budapest → Paris\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → FRANKFURT\nKhởi hành từ Hà Nội / TP.HCM · Bay đến\nFrankfurt · Nghỉ đêm trên máy bay\n06\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n02\nFRANKFURT CITY TOUR\nOpera · Römerberg · Rathaus · Nikolaikirche ·\nKaiserstraße · Trung tâm tài chính\n07\nPARIS · LOUVRE\nLouvre · Quận 13 · Thúy Nga · Panthéon ·\nLuxembourg · Notre-Dame · Tòa thị chính\n03\nFRANKFURT → PRAGUE\nCầu Charles · Thành cổ · Cung điện mùa hè ·\nQuảng trường · Đồng hồ thiên văn\n08\nPARIS · VERSAILLES\nCung điện Versailles · Sacré-Cœur ·\nMontmartre · Champs-Élysées · Mua sắm\n04\nPRAGUE → BUDAPEST\nThành cổ Buda / Vár · Quảng trường Anh Hùng\n· Chụp ảnh tòa nhà Quốc hội\n09\nPARIS → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Paris · Bay\nvề Việt Nam\n05\nBUDAPEST → PARIS\nMatthias · Pháo đài Ngư Phủ · Đồi Lâu đài ·\nGellért · Chiều bay đến Paris\n10\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n29"
+    },
+    {
+      "id": "eu020",
+      "slug": "eu020",
+      "name": "Pháp – Tây Ban Nha",
+      "code": "EU020",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Tây Ban Nha"
+      ],
+      "durationDays": 10,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p30-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p30-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p30-photo-01.webp",
+          "caption": "Khu bến cảng tại Tây Ban Nha",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p22-photo-01.webp",
+          "caption": "Toàn cảnh Barcelona và bến cảng",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p30-photo-03.webp",
+          "caption": "Toàn cảnh Barcelona từ trên cao",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre · Quận 13 · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS · VERSAILLES",
+          "activities": "Cung điện Versailles · Sacré-Cœur · Montmartre · Champs-Élysées · Mua sắm"
+        },
+        {
+          "dayNo": 5,
+          "title": "PARIS → MADRID",
+          "activities": "Bay từ Paris đến Madrid · Cung điện Hoàng gia · Plaza Mayor · Puerta del Sol"
+        },
+        {
+          "dayNo": 6,
+          "title": "MADRID CITY TOUR",
+          "activities": "Thyssen-Bornemisza · Cibeles · Palacio de Comunicaciones · Bernabéu · Mua sắm"
+        },
+        {
+          "dayNo": 7,
+          "title": "MADRID → BARCELONA",
+          "activities": "Di chuyển đến Barcelona* · Sagrada Família · Catalunya · La Rambla · Boqueria · Cảng"
+        },
+        {
+          "dayNo": 8,
+          "title": "BARCELONA CITY TOUR",
+          "activities": "Công viên Park Güell · Đồi Montjuïc · Camp Nou theo chương trình"
+        },
+        {
+          "dayNo": 9,
+          "title": "BARCELONA → VIỆT NAM",
+          "activities": "Mua sắm tại trung tâm Glòries · Ra sân bay, bay về Việt Nam · Ăn tối · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 10,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Madrid → Barcelona",
+      "nights": 9,
+      "cataloguePage": 30,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p30.pdf",
+      "catalogueText": "EU020\n10 NGÀY 09 ĐÊM\nPHÁP – TÂY BAN NHA\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Madrid → Barcelona\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Paris ·\nNghỉ đêm trên máy bay\n06\nMADRID CITY TOUR\nThyssen-Bornemisza · Cibeles · Palacio de\nComunicaciones · Bernabéu · Mua sắm\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n07\nMADRID → BARCELONA\nDi chuyển đến Barcelona* · Sagrada Família ·\nCatalunya · La Rambla · Boqueria · Cảng\n03\nPARIS CITY TOUR\nLouvre · Quận 13 · Panthéon · Luxembourg ·\nNotre-Dame · Tòa thị chính\n08\nBARCELONA CITY TOUR\nCông viên Park Güell · Đồi Montjuïc · Camp\nNou theo chương trình\n04\nPARIS · VERSAILLES\nCung điện Versailles · Sacré-Cœur ·\nMontmartre · Champs-Élysées · Mua sắm\n09\nBARCELONA → VIỆT NAM\nMua sắm tại trung tâm Glòries · Ra sân bay,\nbay về Việt Nam · Ăn tối · Nghỉ đêm trên máy\nbay\n05\nPARIS → MADRID\nBay từ Paris đến Madrid · Cung điện Hoàng gia\n· Plaza Mayor · Puerta del Sol\n10\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n30"
+    },
+    {
+      "id": "eu021",
+      "slug": "eu021",
+      "name": "Pháp – Monaco – Ý – Áo – Séc – Đức",
+      "code": "EU021",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Pháp",
+        "Monaco",
+        "Ý",
+        "Áo",
+        "Séc",
+        "Đức"
+      ],
+      "durationDays": 14,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p31-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p31-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p31-photo-01.webp",
+          "caption": "Kiến trúc châu Âu dưới chân dãy núi",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → PARIS",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Paris · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 3,
+          "title": "PARIS CITY TOUR",
+          "activities": "Louvre HOẶC Versailles · Panthéon · Luxembourg · Nhà thờ Đức Bà Paris"
+        },
+        {
+          "dayNo": 4,
+          "title": "PARIS → LYON",
+          "activities": "Di chuyển đến Lyon · 470 km · Notre-Dame de Fourvière · Gallo-Roman · Trung tâm"
+        },
+        {
+          "dayNo": 5,
+          "title": "LYON → NICE",
+          "activities": "Di chuyển đến Nice* · Masséna · Promenade des Anglais · Khu phố cổ Nice"
+        },
+        {
+          "dayNo": 6,
+          "title": "NICE → MONACO → GENOA → PISA",
+          "activities": "Monte Carlo · Monaco · Bến thuyền · Genoa · Ăn trưa · Pisa · Tháp nghiêng · Nhà thờ"
+        },
+        {
+          "dayNo": 7,
+          "title": "PISA → FLORENCE → VENICE",
+          "activities": "Di chuyển đến Florence · Tham quan · Ăn trưa · Đi Venice · Đêm tại Mestre"
+        },
+        {
+          "dayNo": 8,
+          "title": "VENICE → MURANO → MESTRE",
+          "activities": "San Marco · Rialto · Phố cổ · Thuyền đến Murano · Thủy tinh · Về Mestre nghỉ đêm"
+        },
+        {
+          "dayNo": 9,
+          "title": "VENICE → HALLSTATT → SALZBURG",
+          "activities": "Đi Hallstatt · 420 km · Phố cổ · Hồ · Đi thuyền · Đi Salzburg · 73 km"
+        },
+        {
+          "dayNo": 10,
+          "title": "SALZBURG → PRAGUE",
+          "activities": "Hohensalzburg · Nonnberg · Nhà thờ · Phố cổ Salzburg · Đi Prague · 380 km"
+        },
+        {
+          "dayNo": 11,
+          "title": "PRAGUE CITY TOUR",
+          "activities": "Cầu Charles · Thành cổ · Quảng trường · Đồng hồ thiên văn · Quảng trường Wenceslas · Vltava*"
+        },
+        {
+          "dayNo": 12,
+          "title": "PRAGUE → PILSEN → NUREMBERG",
+          "activities": "Pilsen · 95 km · Bia · Phố cổ · Nuremberg · 200 km · Gostenhof · Handwerkerhof · Phố cổ"
+        },
+        {
+          "dayNo": 13,
+          "title": "NUREMBERG → FRANKFURT",
+          "activities": "Đi Frankfurt · 230 km · Opera · Rathaus · Römerberg · Nikolaikirche · Mua sắm"
+        },
+        {
+          "dayNo": 14,
+          "title": "FRANKFURT → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Frankfurt · Bay về Việt Nam"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Paris → Lyon → Nice → Monaco → Genoa → Pisa → Florence → Venice → Murano → Venice → Hallstatt → Salzburg → Prague → Pilsen → Nuremberg → Frankfurt",
+      "nights": 13,
+      "cataloguePage": 31,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p31.pdf",
+      "catalogueText": "EU021\n14 NGÀY · 13 ĐÊM\nPHÁP – MONACO – Ý – ÁO – SÉC – ĐỨC\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nParis → Lyon → Nice → Monaco → Genoa → Pisa → Florence → Venice → Murano → Venice → Hallstatt → Salzburg → Prague → Pilsen →\nNuremberg → Frankfurt\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → PARIS\nKhởi hành từ Hà Nội / TP.HCM · Bay đến Paris ·\nNghỉ đêm trên máy bay\n08\nVENICE → MURANO → MESTRE\nSan Marco · Rialto · Phố cổ · Thuyền đến Murano ·\nThủy tinh · Về Mestre nghỉ đêm\n02\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n09\nVENICE → HALLSTATT → SALZBURG\nĐi Hallstatt · 420 km · Phố cổ · Hồ · Đi thuyền · Đi\nSalzburg · 73 km\n03\nPARIS CITY TOUR\nLouvre HOẶC Versailles · Panthéon · Luxembourg\n· Nhà thờ Đức Bà Paris\n10\nSALZBURG → PRAGUE\nHohensalzburg · Nonnberg · Nhà thờ · Phố cổ\nSalzburg · Đi Prague · 380 km\n04\nPARIS → LYON\nDi chuyển đến Lyon · 470 km · Notre-Dame de\nFourvière · Gallo-Roman · Trung tâm\n11\nPRAGUE CITY TOUR\nCầu Charles · Thành cổ · Quảng trường · Đồng hồ\nthiên văn · Quảng trường Wenceslas · Vltava*\n05\nLYON → NICE\nDi chuyển đến Nice* · Masséna · Promenade des\nAnglais · Khu phố cổ Nice\n12\nPRAGUE → PILSEN → NUREMBERG\nPilsen · 95 km · Bia · Phố cổ · Nuremberg · 200\nkm · Gostenhof · Handwerkerhof · Phố cổ\n06\nNICE → MONACO → GENOA → PISA\nMonte Carlo · Monaco · Bến thuyền · Genoa · Ăn\ntrưa · Pisa · Tháp nghiêng · Nhà thờ\n13\nNUREMBERG → FRANKFURT\nĐi Frankfurt · 230 km · Opera · Rathaus ·\nRömerberg · Nikolaikirche · Mua sắm\n07\nPISA → FLORENCE → VENICE\nDi chuyển đến Florence · Tham quan · Ăn trưa ·\nĐi Venice · Đêm tại Mestre\n14\nFRANKFURT → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Frankfurt · Bay\nvề Việt Nam\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n31"
+    },
+    {
+      "id": "eu022",
+      "slug": "eu022",
+      "name": "Đức – Séc – Hungary – Pháp",
+      "code": "EU022",
+      "category": "Tour trọn gói",
+      "destinations": [
+        "Đức",
+        "Séc",
+        "Hungary",
+        "Pháp"
+      ],
+      "durationDays": 10,
+      "priceMode": "onRequest",
+      "referencePrice": null,
+      "currency": null,
+      "image": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p29-photo-01.webp",
+      "gallery": [
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p29-map.webp",
+          "caption": "Bản đồ hành trình",
+          "type": "map"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p29-photo-01.webp",
+          "caption": "Dòng Danube và những cây cầu Budapest",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-01.webp",
+          "caption": "Đường chân trời Frankfurt",
+          "type": "photo"
+        },
+        {
+          "url": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/photos/p15-photo-02.webp",
+          "caption": "Các cao ốc Frankfurt nhìn từ trên cao",
+          "type": "photo"
+        }
+      ],
+      "days": [
+        {
+          "dayNo": 1,
+          "title": "VIỆT NAM → FRANKFURT",
+          "activities": "Khởi hành từ Hà Nội / TP.HCM · Bay đến Frankfurt · Nghỉ đêm trên máy bay"
+        },
+        {
+          "dayNo": 2,
+          "title": "FRANKFURT CITY TOUR",
+          "activities": "Opera · Römerberg · Rathaus · Nikolaikirche · Kaiserstraße · Trung tâm tài chính"
+        },
+        {
+          "dayNo": 3,
+          "title": "FRANKFURT → PRAGUE",
+          "activities": "Cầu Charles · Thành cổ · Cung điện mùa hè · Quảng trường · Đồng hồ thiên văn"
+        },
+        {
+          "dayNo": 4,
+          "title": "PRAGUE → BUDAPEST",
+          "activities": "Thành cổ Buda / Vár · Quảng trường Anh Hùng · Chụp ảnh tòa nhà Quốc hội"
+        },
+        {
+          "dayNo": 5,
+          "title": "BUDAPEST → PARIS",
+          "activities": "Matthias · Pháo đài Ngư Phủ · Đồi Lâu đài · Gellért · Chiều bay đến Paris"
+        },
+        {
+          "dayNo": 6,
+          "title": "PARIS CITY TOUR",
+          "activities": "Khải Hoàn Môn · Concorde · Alexandre III · Invalides · Trocadéro · Eiffel · Seine"
+        },
+        {
+          "dayNo": 7,
+          "title": "PARIS · LOUVRE",
+          "activities": "Louvre · Quận 13 · Thúy Nga · Panthéon · Luxembourg · Notre-Dame · Tòa thị chính"
+        },
+        {
+          "dayNo": 8,
+          "title": "PARIS · VERSAILLES",
+          "activities": "Cung điện Versailles · Sacré-Cœur · Montmartre · Champs-Élysées · Mua sắm"
+        },
+        {
+          "dayNo": 9,
+          "title": "PARIS → VIỆT NAM",
+          "activities": "Ăn sáng · Trả phòng · Ra sân bay Paris · Bay về Việt Nam"
+        },
+        {
+          "dayNo": 10,
+          "title": "ĐẾN VIỆT NAM",
+          "activities": "Đoàn về đến Việt Nam · Kết thúc hành trình · Hẹn gặp lại cùng Defavico"
+        }
+      ],
+      "summary": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "published": true,
+      "subtitle": "HÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU",
+      "route": "Frankfurt → Prague → Budapest → Paris",
+      "nights": 9,
+      "cataloguePage": 32,
+      "catalogueUrl": "https://nguyencaodat1-vata.github.io/defavico-travel/assets/catalogue-26/pages/p32.pdf",
+      "catalogueText": "EU022\n10 NGÀY 09 ĐÊM\nĐỨC – SÉC – HUNGARY – PHÁP\nHÀNH TRÌNH KHÁM PHÁ NHỮNG THÀNH PHỐ BIỂU TƯỢNG CHÂU ÂU\nFrankfurt → Prague → Budapest → Paris\nLỊCH TRÌNH TỪNG NGÀY\n01\nVIỆT NAM → FRANKFURT\nKhởi hành từ Hà Nội / TP.HCM · Bay đến\nFrankfurt · Nghỉ đêm trên máy bay\n06\nPARIS CITY TOUR\nKhải Hoàn Môn · Concorde · Alexandre III ·\nInvalides · Trocadéro · Eiffel · Seine\n02\nFRANKFURT CITY TOUR\nOpera · Römerberg · Rathaus · Nikolaikirche ·\nKaiserstraße · Trung tâm tài chính\n07\nPARIS · LOUVRE\nLouvre · Quận 13 · Thúy Nga · Panthéon ·\nLuxembourg · Notre-Dame · Tòa thị chính\n03\nFRANKFURT → PRAGUE\nCầu Charles · Thành cổ · Cung điện mùa hè ·\nQuảng trường · Đồng hồ thiên văn\n08\nPARIS · VERSAILLES\nCung điện Versailles · Sacré-Cœur ·\nMontmartre · Champs-Élysées · Mua sắm\n04\nPRAGUE → BUDAPEST\nThành cổ Buda / Vár · Quảng trường Anh Hùng\n· Chụp ảnh tòa nhà Quốc hội\n09\nPARIS → VIỆT NAM\nĂn sáng · Trả phòng · Ra sân bay Paris · Bay\nvề Việt Nam\n05\nBUDAPEST → PARIS\nMatthias · Pháo đài Ngư Phủ · Đồi Lâu đài ·\nGellért · Chiều bay đến Paris\n10\nĐẾN VIỆT NAM\nĐoàn về đến Việt Nam · Kết thúc hành trình ·\nHẹn gặp lại cùng Defavico\nDEFAVICO TRAVEL / EUROPEAN TRAVEL COLLECTION\n32"
     }
   ],
   "services": [
