@@ -128,7 +128,7 @@ function articleView(p,c){const more=[...c.posts].filter(q=>q.id!==p.id).sort((a
  (more.length?'<div class="dv-related"><h2>Bài viết <em>liên quan</em></h2><div class="dv-cardgrid">'+more.map(postCard).join('')+'</div></div>':'')+'</section>'+designCTA();
 }
 function aboutView(c){return '<section class="dv-pad dv-interior">'+trail([['Giới thiệu']])+'<div class="dv-about"><div>'+kicker('Defavico Travel')+'<h1>Hành trình <em>của chúng tôi</em></h1><p class="dv-deck">Thành lập tại Pháp từ năm 2018, Defavico Travel chuyên tổ chức tour và dịch vụ mặt đất trên toàn châu Âu.</p><p>Từ những chuyến đi riêng cho gia đình đến hành trình hành hương và công tác doanh nghiệp, đội ngũ Defavico thiết kế lịch trình theo sở thích, nhịp sống và ngân sách của từng đoàn.</p><a class="dv-btn dv-darkbtn" href="/lien-he">Liên hệ Defavico '+ico('arrow',16)+'</a></div>'+picture('/assets/paris-seine.jpg','Paris bên dòng Seine','',true)+'</div><section class="dv-aboutservice">'+kicker('Đối tác & dịch vụ')+'<h2>Đồng hành <em>trên hành trình</em></h2><p>Defavico phối hợp cùng đối tác lưu trú, vận chuyển và tham quan tại các điểm đến. Đội ngũ tại Pháp đồng hành từ khâu tư vấn, thiết kế đến hỗ trợ trong chuyến đi.</p>'+
- ((c.partners||[]).length?'<div class="dv-partners">'+c.partners.map(p=>'<article>'+(p.image||p.logo?picture(p.image||p.logo,p.name||p.title):'')+'<strong>'+esc(p.name||p.title)+'</strong><p>'+esc(p.summary||p.type||'')+'</p></article>').join('')+'</div>':'')+
+ ((c.partners||[]).length?'<div class="dv-partners">'+c.partners.map(p=>'<article>'+(p.image||p.logo?picture(p.image||p.logo,p.title||p.name):'')+'<strong>'+esc(p.title||p.name)+'</strong>'+(p.topic||p.type?'<small>'+esc(p.topic||p.type)+'</small>':'')+'<p>'+esc(p.summary||'')+'</p></article>').join('')+'</div>':'')+
  '<a class="dv-textlink" href="/dich-vu">Xem dịch vụ hỗ trợ '+ico('arrow',17)+'</a></section><section class="dv-credits" id="nguon-anh"><h2>Nguồn ảnh</h2><p>Ảnh du lịch được trích từ catalogue Defavico Travel. Ảnh Lourdes do Père Igor thực hiện, ảnh Fátima do Berthold Werner thực hiện, đăng trên Wikimedia Commons. Hai ảnh được cắt khung, thu nhỏ và sử dụng theo <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>.</p></section></section>'+designCTA();}
 function notFound(){return '<section class="dv-pad dv-interior dv-empty"><h1>Không tìm thấy trang</h1><p>Liên kết có thể đã thay đổi.</p><a class="dv-btn dv-darkbtn" href="/">Về trang chủ '+ico('arrow',17)+'</a></section>';}
 function bindNav(root){
@@ -271,7 +271,7 @@ function servicesView(content, url) {
   const rows = services.map(s => {
     const price = s.priceText || s.priceLabel || '';
     return `<details class="gf-service" ${s === service ? 'open' : ''}><summary>
-      <span><strong>${esc(s.title)}</strong>${s.summary ? `<small>${esc(s.summary)}</small>` : ''}</span>
+      <span><strong>${esc(s.title)}</strong>${s.topic ? `<small>${esc(s.topic)}</small>` : ''}${s.summary ? `<small>${esc(s.summary)}</small>` : ''}</span>
       <b aria-hidden="true">+</b></summary>
       <div class="gf-service-body">${s.body ? renderRichText(s.body) : ''}
         ${price ? `<p>${esc(price)}</p>` : ''}
