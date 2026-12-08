@@ -63,6 +63,15 @@ function catalogueView(c,url){
   [['country','Điểm đến',[['','Tất cả điểm đến'],...country.map(x=>[x,x])]],['duration','Thời lượng',[['','Tất cả thời lượng'],['short','Tối đa 7 ngày'],['medium','8–11 ngày'],['long','Từ 12 ngày']]],['price','Mức giá',[['','Tất cả mức giá'],['ask','Báo giá theo yêu cầu'],['ref','Có giá tham khảo'],['under75','Dưới 75 triệu đ/khách'],['from75','Từ 75 triệu đ/khách']]]].map(([key,title,options])=>'<label><span>'+title+'</span><select data-filter="'+key+'">'+selectOpt(options,url.searchParams.get(key)||'')+'</select></label>').join('')+
   '</div></div><div class="dv-catchips" aria-label="Dòng tour">'+['Tất cả',...categories].map((cat,i)=>'<button aria-pressed="'+((url.searchParams.get('dong')||'')===(i?cat:''))+'" data-category="'+esc(i?cat:'')+'">'+cat+'</button>').join('')+'</div><div class="dv-resultline"><p id="dv-count" aria-live="polite"></p><button class="dv-reset" type="button">Xóa bộ lọc</button></div><div class="dv-cardgrid" id="dv-results"></div></div>';
 }
+function vehicleGalleryView(record) {
+ const photos = (record.vehicleGallery || []).filter(photo=>photo && imgUrl(photo.url));
+ if (!photos.length) return '';
+ return '<section class="dv-vehicle-section"><h3>Phương tiện di chuyển</h3><div class="dv-vehicle-grid">'+photos.map(photo=>
+   '<figure>'+picture(photo.url,photo.type || 'Phương tiện di chuyển')+
+   ((photo.type || photo.caption)?'<figcaption>'+(photo.type?'<strong>'+esc(photo.type)+'</strong>':'')+
+    (photo.caption?'<small>'+esc(photo.caption)+'</small>':'')+'</figcaption>':'')+'</figure>'
+ ).join('')+'</div></section>';
+}
 function detailView(t,c) {
  const days = t.days || [];
  const gallery = [...new Set([t.image,...(t.gallery || [])].map(photo => imgUrl(typeof photo === 'string' ? photo : photo?.url)).filter(Boolean))];
@@ -88,6 +97,7 @@ function detailView(t,c) {
  (days.length>1?'<button type="button" class="dv-expanddays" aria-controls="dv-days" aria-expanded="false">Mở tất cả</button>':'')+'</div>'+
  (mismatch?'<p class="dv-tripnotice">Tour công bố '+esc(t.durationDays)+' ngày. Lịch trình tham khảo bên dưới có '+days.length+' mục. Defavico sẽ xác nhận chương trình khi tư vấn.</p>':'')+
  '<div id="dv-days">'+(itinerary || '<p>Đội ngũ Defavico sẽ trao đổi lịch trình theo nhu cầu của bạn.</p>')+'</div></section>'+
+ vehicleGalleryView(t)+
  (related.length?'<div class="dv-related"><h2>Hành trình <em>liên quan</em></h2><div class="dv-cardgrid">'+related.map(item=>tourCard(item)).join('')+'</div></div>':'')+'</section>'+designCTA(t);
 }
 function journalView(c,url){const topics=[...new Set(c.posts.map(p=>p.topic).filter(Boolean))], active=url.searchParams.get('chu-de')||'';
@@ -176,6 +186,7 @@ function servicesView(content, url) {
       <span><strong>${esc(s.title)}</strong>${s.topic ? `<small>${esc(s.topic)}</small>` : ''}${s.summary ? `<small>${esc(s.summary)}</small>` : ''}</span>
       <b aria-hidden="true">+</b></summary>
       <div class="gf-service-body">${s.body ? renderRichText(s.body) : ''}
+        ${vehicleGalleryView(s)}
         ${price ? `<p>${esc(price)}</p>` : ''}
         ${s.rates?.length ? '<table class="dv-rates"><thead><tr><th>Loại xe</th><th>Đơn vị</th><th>Mức giá</th></tr></thead><tbody>'+s.rates.map(r=>'<tr><td>'+esc(r.vehicle)+'</td><td>'+esc(r.unit)+'</td><td>'+esc(r.price==null?'Theo yêu cầu':String(r.price)+' '+(s.currency||''))+'</td></tr>').join('')+'</tbody></table>':''}
         <div class="gf-servicelinks"><a class="gf-link" href="/tu-van?service=${encodeURIComponent(s.slug)}">Tư vấn dịch vụ này ${gfArrow()}</a>${service === s ? '' : '<a href="/dich-vu?service='+encodeURIComponent(s.slug)+'">Xem trang dịch vụ</a>'}</div></div></details>`;
@@ -235,5 +246,5 @@ function renderRichText(value) {
   flush();
   return out;
 }
-const contact = "<div class=\"gf-wrap\"><nav class=\"gf-crumb\" aria-label=\"Đường dẫn\"><a href=\"/\">Trang chủ</a> / <span>Liên hệ</span></nav>\n    <div class=\"gf-contact\"><section class=\"gf-contact-copy\"><small>DEFAVICO TRAVEL</small><h1>Liên hệ với<br>Defavico Travel</h1>\n    <p>Từ văn phòng tại Pháp, chúng tôi đồng hành cùng bạn trong những chuyến đi khắp châu Âu.</p>\n    <dl><div><dt>Văn phòng tại Pháp</dt><dd>2 Rue de l’Abreuvoir, 94150 Rungis, France</dd></div>\n      <div><dt>Email</dt><dd><a href=\"mailto:info@defavico-travel.com\">info@defavico-travel.com</a></dd></div>\n      <div><dt>Điện thoại</dt><dd><a href=\"tel:+33156309316\">+33 (0)1 56 30 93 16</a></dd></div></dl>\n    <div class=\"gf-map-actions\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=2%20Rue%20de%20l%E2%80%99Abreuvoir%2C%2094150%20Rungis%2C%20France\" target=\"_blank\" rel=\"noopener noreferrer\">Mở Google Maps ↗</a>\n    <button type=\"button\" class=\"gf-map-toggle\" aria-expanded=\"false\" aria-controls=\"gf-map\">Xem bản đồ tại đây</button></div>\n    <div id=\"gf-map\" hidden></div></section>\n    <section class=\"gf-formpane dv-contactnext\"><h2>Trao đổi về chuyến đi</h2><p>Chọn hành trình, ngày đi và số khách để chuẩn bị email gửi đến Defavico.</p><a class=\"dv-btn dv-darkbtn\" href=\"/tu-van\">Soạn yêu cầu tư vấn <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></a></section></div></div>";
+const contact = "<div class=\"gf-wrap\"><nav class=\"gf-crumb\" aria-label=\"Đường dẫn\"><a href=\"/\">Trang chủ</a> / <span>Liên hệ</span></nav>\n    <div class=\"gf-contact\"><section class=\"gf-contact-copy\"><small>DEFAVICO TRAVEL</small><h1>Liên hệ với<br>Defavico Travel</h1>\n    <p>Từ văn phòng tại Pháp, chúng tôi đồng hành cùng bạn trong những chuyến đi khắp châu Âu.</p>\n    <dl><div><dt>Văn phòng tại Pháp</dt><dd>2 Rue de l’Abreuvoir, 94150 Rungis, France</dd></div>\n      <div><dt>Email</dt><dd><a href=\"mailto:info@defavico-travel.com\">info@defavico-travel.com</a></dd></div>\n      <div><dt>Điện thoại</dt><dd><a href=\"tel:+33156309316\">+33 (0)1 56 30 93 16</a></dd></div></dl>\n    <div class=\"gf-map-actions\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=2%20Rue%20de%20l%E2%80%99Abreuvoir%2C%2094150%20Rungis%2C%20France\" target=\"_blank\" rel=\"noopener noreferrer\">Mở Google Maps ↗</a>\n    <button type=\"button\" class=\"gf-map-toggle\" aria-expanded=\"false\" aria-controls=\"gf-map\">Xem bản đồ tại đây</button></div>\n    <div id=\"gf-map\" hidden></div></section>\n    <section class=\"gf-formpane dv-contactnext\"><h2>Trao đổi về chuyến đi</h2><p>Chia sẻ hành trình dự kiến, số khách và thông tin liên hệ để chuyên viên Defavico tư vấn.</p><a class=\"dv-btn dv-darkbtn\" href=\"/tu-van\">Gửi yêu cầu tư vấn <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></a></section></div></div>";
 export { esc, nav, foot, ico, homeView, catalogueView, detailView, journalView, articleView, aboutView, notFound, servicesView, tourCard, bindNav, bindHero, bindGallery, matchesTourQuery, gfOffice, categories, contact };
