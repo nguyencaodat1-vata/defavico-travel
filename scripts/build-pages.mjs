@@ -20,7 +20,7 @@ const values = ['categories','catLabels','catText','gallerySlides','iconPaths','
 const functions = [
   'esc','imgUrl','picture','ico','routeTour','tranPrice','nav','foot','kicker','trail','tourCard',
   'postCard','designCTA','homeView','selectOpt','catalogueView','detailView','journalView',
-  'articleView','aboutView','notFound','bindNav','bindHero','bindGallery','gfContent','gfArrow','servicesView'
+  'articleView','aboutView','notFound','normalizeText','matchesTourQuery','bindNav','bindHero','bindGallery','gfContent','gfArrow','servicesView'
 ];
 async function importWithExports(source, names) {
   const text = source + '\nexport { ' + names.join(', ') + ' };';
@@ -30,7 +30,7 @@ const guestSource = (await read(join(client,'guest.js'))).replace("'./cms.js'", 
 const guest = await importWithExports(guestSource, [...values, ...functions, 'contactView']);
 const cms = await importWithExports(await read(join(client,'cms.js')), ['asText','linkTarget','inline']);
 const contact = guest.contactView({tours:[],services:[]}, new URL(website))
-  .replace(/<form class="gf-form"[^>]*>[\s\S]*?<\/form>/, '<a class="dv-btn dv-darkbtn" href="https://defavico-travel.nguyencaodat1.chatgpt.site/lien-he">Mở biểu mẫu liên hệ '+guest.ico('arrow',16)+'</a><p class="gf-intro">Bạn có thể dùng email, điện thoại hoặc mở biểu mẫu bằng tài khoản Defavico.</p>');
+  .replace(/<section class="gf-formpane">[\s\S]*?<\/section>/, '<section class="gf-formpane dv-contactnext"><h2>Trao đổi về chuyến đi</h2><p>Chọn hành trình, ngày đi và số khách để chuẩn bị email gửi đến Defavico.</p><a class="dv-btn dv-darkbtn" href="/tu-van">Soạn yêu cầu tư vấn '+guest.ico('arrow',16)+'</a></section>');
 
 await rm(output, {recursive:true,force:true});
 await mkdir(output, {recursive:true});
@@ -39,11 +39,12 @@ await Promise.all([
   cp(join(client,'base.css'), join(output,'base.css')),
   cp(join(client,'favicon.svg'), join(output,'favicon.svg')),
   cp(join(root,'scripts/pages-client.mjs'), join(output,'catalog-client.js')),
+  cp(join(root,'scripts/pages-inquiry.mjs'), join(output,'pages-inquiry.js')),
   write('admin/index.html', await read(join(root,'scripts/pages-admin.html'))),
   write('guest.css', (await read(join(client,'guest.css'))).replaceAll("url('/assets/", "url('./assets/")),
   write('.nojekyll','')
 ]);
-const exported = ['esc','nav','foot','ico','homeView','catalogueView','detailView','journalView','articleView','aboutView','notFound','servicesView','tourCard','bindNav','bindHero','bindGallery','gfOffice','categories','contact'];
+const exported = ['esc','nav','foot','ico','homeView','catalogueView','detailView','journalView','articleView','aboutView','notFound','servicesView','tourCard','bindNav','bindHero','bindGallery','matchesTourQuery','gfOffice','categories','contact'];
 await write('catalog-views.js', [
   ...values.map(name => {
     const value = name === 'gallerySlides' ? guest[name].map(slide => ({...slide, src:base+slide.src.slice(1)})) : guest[name];
@@ -62,7 +63,7 @@ const titles = new Map([
   ['lien-he','Liên hệ'], ['tu-van','Yêu cầu tư vấn']
 ]);
 function shell(title, missing = false) {
-  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163c3f"><title>${title} | Defavico Travel</title>${missing?'<meta name="robots" content="noindex">':''}
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; connect-src https://defavico-admin.nguyencaodat1.chatgpt.site; frame-src https://maps.google.com https://www.google.com; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163c3f"><title>${title} | Defavico Travel</title>${missing?'<meta name="robots" content="noindex">':''}
 <link rel="icon" href="${base}favicon.svg"><link rel="stylesheet" href="${base}base.css"><link rel="stylesheet" href="${base}guest.css"><link rel="preconnect" href="https://defavico-admin.nguyencaodat1.chatgpt.site"></head>
 <body><div id="app"><div class="dv-site"><header class="dv-header"><div class="dv-navwrap"><a class="dv-brand" href="${base}"><img src="${base}assets/logo.png" alt="Defavico Travel"></a></div></header>
 <main class="dv-pad dv-interior" aria-busy="true"><p role="status">Đang tải nội dung Defavico Travel…</p><noscript>Vui lòng bật JavaScript để xem danh mục đã xuất bản. Liên hệ <a href="mailto:${guest.gfOffice.email}">${guest.gfOffice.email}</a> để được tư vấn.</noscript></main></div></div><script type="module" src="${base}catalog-client.js"></script></body></html>`;
