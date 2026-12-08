@@ -1,0 +1,9 @@
+.dv-pagecover{display:block;width:100%;height:clamp(165px,26vw,365px);object-fit:cover;border-radius:5px;margin:18px 0 26px}
+.dv-aboutservice .dv-pagecover{max-height:310px}
+.dv-page-intro{max-width:760px;white-space:pre-line;line-height:1.68;margin:12px 0 18px}
+.dv-about>div>p,.dv-aboutservice>p,.gf-contact-copy>p,.gf-formpane>p.gf-intro,.gf-service-hero p{white-space:pre-line}
+.dv-about.dv-no-cover{grid-template-columns:minmax(0,760px)}
+.gf-aside .di-image-hidden{display:none}
+.dv-partners-page{margin-top:0}
+.dv-site .dv-partners-page h1{font-size:clamp(42px,4.8vw,75px);letter-spacing:-.041em;margin:12px 0 20px}
+.gf-contact-copy h1 em,.gf-service-hero h1 em{font:inherit;color:inherit}

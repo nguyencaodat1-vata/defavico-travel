@@ -1,0 +1,1251 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "header",
+      "label": "Đầu trang (header)",
+      "description": "Logo, thanh điều hướng, menu con và nút tư vấn trên các trang khách.",
+      "route": "/",
+      "fields": [
+        {
+          "key": "logo",
+          "label": "Logo",
+          "type": "image",
+          "default": "/assets/logo.png",
+          "maxLength": 1800,
+          "required": true
+        },
+        {
+          "key": "logoAlt",
+          "label": "Tên thương hiệu của logo",
+          "type": "text",
+          "default": "Defavico Travel",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "logoUrl",
+          "label": "Đường dẫn khi bấm logo",
+          "type": "url",
+          "default": "/",
+          "maxLength": 1500,
+          "required": true
+        },
+        {
+          "key": "menu",
+          "label": "Menu chính",
+          "type": "list",
+          "default": [
+            {
+              "label": "Trang chủ",
+              "url": "/",
+              "submenu": "none"
+            },
+            {
+              "label": "Tour châu Âu",
+              "url": "/tours",
+              "submenu": "tours"
+            },
+            {
+              "label": "Dịch vụ",
+              "url": "/dich-vu",
+              "submenu": "services"
+            },
+            {
+              "label": "Cẩm nang",
+              "url": "/cam-nang",
+              "submenu": "none"
+            },
+            {
+              "label": "Giới thiệu",
+              "url": "/gioi-thieu",
+              "submenu": "none"
+            },
+            {
+              "label": "Liên hệ",
+              "url": "/lien-he",
+              "submenu": "none"
+            }
+          ],
+          "fields": [
+            {
+              "key": "label",
+              "label": "Tên mục",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true
+            },
+            {
+              "key": "url",
+              "label": "Đường dẫn",
+              "type": "url",
+              "default": "",
+              "maxLength": 1500,
+              "required": true
+            },
+            {
+              "key": "submenu",
+              "label": "Nguồn menu con",
+              "type": "select",
+              "default": "none",
+              "required": true,
+              "options": [
+                {
+                  "value": "none",
+                  "label": "Không có"
+                },
+                {
+                  "value": "tours",
+                  "label": "Các dòng tour"
+                },
+                {
+                  "value": "services",
+                  "label": "Các dịch vụ đã xuất bản"
+                },
+                {
+                  "value": "custom",
+                  "label": "Liên kết tự chọn"
+                }
+              ]
+            }
+          ],
+          "maxItems": 12,
+          "minItems": 0
+        },
+        {
+          "key": "submenuLinks",
+          "label": "Liên kết menu con tự chọn",
+          "type": "list",
+          "default": [],
+          "fields": [
+            {
+              "key": "parentUrl",
+              "label": "Đường dẫn của mục cha",
+              "type": "url",
+              "default": "",
+              "maxLength": 1500,
+              "required": true
+            },
+            {
+              "key": "label",
+              "label": "Tên liên kết",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true
+            },
+            {
+              "key": "url",
+              "label": "Đường dẫn của mục con",
+              "type": "url",
+              "default": "",
+              "maxLength": 1500,
+              "required": true
+            }
+          ],
+          "maxItems": 32,
+          "minItems": 0,
+          "hint": "Chọn nguồn “Liên kết tự chọn” ở menu chính. Dùng cùng đường dẫn mục cha ở cả hai nơi."
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Tên nút tư vấn",
+          "type": "text",
+          "default": "Thiết kế tour",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "ctaUrl",
+          "label": "Đường dẫn nút tư vấn",
+          "type": "url",
+          "default": "/tu-van",
+          "maxLength": 1500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "label": "Chân trang (footer)",
+      "description": "Tên thương hiệu, lời giới thiệu và các cột liên kết. Email và điện thoại dùng chung với mục Liên hệ.",
+      "route": "/",
+      "fields": [
+        {
+          "key": "brand",
+          "label": "Tên thương hiệu",
+          "type": "textarea",
+          "default": "Defavico\nTravel",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "logo",
+          "label": "Logo thay cho tên thương hiệu",
+          "type": "image",
+          "default": "",
+          "maxLength": 1800,
+          "hint": "Để trống để hiển thị tên thương hiệu bằng chữ."
+        },
+        {
+          "key": "logoAlt",
+          "label": "Mô tả logo chân trang",
+          "type": "text",
+          "default": "",
+          "maxLength": 180
+        },
+        {
+          "key": "brandUrl",
+          "label": "Liên kết thương hiệu",
+          "type": "url",
+          "default": "/",
+          "maxLength": 1500,
+          "required": true
+        },
+        {
+          "key": "tagline",
+          "label": "Giới thiệu ngắn",
+          "type": "textarea",
+          "default": "Đồng hành cùng bạn tại châu Âu từ năm 2018.",
+          "maxLength": 2400
+        },
+        {
+          "key": "exploreTitle",
+          "label": "Tên cột khám phá",
+          "type": "text",
+          "default": "Khám phá",
+          "maxLength": 180
+        },
+        {
+          "key": "exploreLinks",
+          "label": "Liên kết cột khám phá",
+          "type": "list",
+          "default": [
+            {
+              "label": "Tour châu Âu",
+              "url": "/tours"
+            },
+            {
+              "label": "Dịch vụ hỗ trợ",
+              "url": "/dich-vu"
+            },
+            {
+              "label": "Cẩm nang",
+              "url": "/cam-nang"
+            }
+          ],
+          "fields": [
+            {
+              "key": "label",
+              "label": "Tên liên kết",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true
+            },
+            {
+              "key": "url",
+              "label": "Đường dẫn",
+              "type": "url",
+              "default": "",
+              "maxLength": 1500,
+              "required": true
+            }
+          ],
+          "maxItems": 16,
+          "minItems": 0
+        },
+        {
+          "key": "companyTitle",
+          "label": "Tên cột công ty",
+          "type": "text",
+          "default": "Defavico Travel",
+          "maxLength": 180
+        },
+        {
+          "key": "companyLinks",
+          "label": "Liên kết cột công ty",
+          "type": "list",
+          "default": [
+            {
+              "label": "Giới thiệu",
+              "url": "/gioi-thieu"
+            },
+            {
+              "label": "Đối tác",
+              "url": "/doi-tac"
+            },
+            {
+              "label": "Liên hệ",
+              "url": "/lien-he"
+            },
+            {
+              "label": "Nguồn ảnh",
+              "url": "/gioi-thieu#nguon-anh"
+            },
+            {
+              "label": "Trang quản trị",
+              "url": "/admin"
+            }
+          ],
+          "fields": [
+            {
+              "key": "label",
+              "label": "Tên liên kết",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true
+            },
+            {
+              "key": "url",
+              "label": "Đường dẫn",
+              "type": "url",
+              "default": "",
+              "maxLength": 1500,
+              "required": true
+            }
+          ],
+          "maxItems": 16,
+          "minItems": 0
+        },
+        {
+          "key": "contactTitle",
+          "label": "Tên cột liên hệ",
+          "type": "text",
+          "default": "Liên hệ tại Pháp",
+          "maxLength": 180
+        },
+        {
+          "key": "contactLinks",
+          "label": "Liên kết khác trong cột liên hệ",
+          "type": "list",
+          "default": [],
+          "fields": [
+            {
+              "key": "label",
+              "label": "Tên liên kết",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true
+            },
+            {
+              "key": "url",
+              "label": "Đường dẫn",
+              "type": "url",
+              "default": "",
+              "maxLength": 1500,
+              "required": true
+            }
+          ],
+          "maxItems": 10,
+          "minItems": 0,
+          "hint": "Ví dụ trang Facebook của công ty hoặc kênh liên hệ chính thức."
+        },
+        {
+          "key": "copyright",
+          "label": "Dòng cuối trang",
+          "type": "text",
+          "default": "Defavico Travel",
+          "maxLength": 180
+        },
+        {
+          "key": "location",
+          "label": "Địa danh cuối trang",
+          "type": "text",
+          "default": "Paris, France",
+          "maxLength": 180
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Trang chủ",
+      "description": "Ảnh trình chiếu, phần giới thiệu, tour nổi bật, dòng sản phẩm và bài cẩm nang.",
+      "route": "/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng chữ trên tiêu đề",
+          "type": "text",
+          "default": "European Travel Collection",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề chính",
+          "type": "textarea",
+          "default": "Châu Âu,\ntheo cách của bạn.",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Giới thiệu",
+          "type": "textarea",
+          "default": "Khám phá châu Âu qua những hành trình riêng, được thiết kế bởi đội ngũ am hiểu từng điểm đến.",
+          "maxLength": 2400
+        },
+        {
+          "key": "slides",
+          "label": "Ảnh trình chiếu",
+          "type": "list",
+          "default": [
+            {
+              "image": "/assets/hero-paris.jpg",
+              "alt": "Paris, Pháp",
+              "location": "Paris, Pháp"
+            },
+            {
+              "image": "/assets/alpine-lake.jpg",
+              "alt": "Miền Alps, châu Âu",
+              "location": "Miền Alps, châu Âu"
+            },
+            {
+              "image": "/assets/venice.jpg",
+              "alt": "Venice, Ý",
+              "location": "Venice, Ý"
+            }
+          ],
+          "fields": [
+            {
+              "key": "image",
+              "label": "Ảnh",
+              "type": "image",
+              "default": "",
+              "maxLength": 1800,
+              "required": true
+            },
+            {
+              "key": "alt",
+              "label": "Mô tả ảnh",
+              "type": "text",
+              "default": "",
+              "maxLength": 180
+            },
+            {
+              "key": "location",
+              "label": "Chú thích địa danh",
+              "type": "text",
+              "default": "",
+              "maxLength": 180
+            }
+          ],
+          "maxItems": 12,
+          "minItems": 1
+        },
+        {
+          "key": "searchPlaceholder",
+          "label": "Gợi ý tìm kiếm",
+          "type": "text",
+          "default": "Tên tour, mã hoặc điểm đến",
+          "maxLength": 180
+        },
+        {
+          "key": "searchButton",
+          "label": "Nút tìm kiếm",
+          "type": "text",
+          "default": "Tìm tour",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "featuredVisible",
+          "label": "Khu vực tour nổi bật",
+          "type": "select",
+          "default": "show",
+          "required": true,
+          "options": [
+            {
+              "value": "show",
+              "label": "Hiển thị"
+            },
+            {
+              "value": "hide",
+              "label": "Ẩn"
+            }
+          ]
+        },
+        {
+          "key": "featuredEyebrow",
+          "label": "Dòng giới thiệu bộ sưu tập",
+          "type": "text",
+          "default": "Bộ sưu tập tour",
+          "maxLength": 180
+        },
+        {
+          "key": "featuredTitle",
+          "label": "Tiêu đề bộ sưu tập",
+          "type": "textarea",
+          "default": "Hành trình\ntinh tuyển",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "featuredLinkLabel",
+          "label": "Tên liên kết xem tour",
+          "type": "text",
+          "default": "Xem tất cả {count} tour",
+          "maxLength": 180,
+          "hint": "Dùng {count} để hiển thị tổng số tour đang công khai."
+        },
+        {
+          "key": "featuredLinkUrl",
+          "label": "Đường dẫn xem tour",
+          "type": "url",
+          "default": "/tours",
+          "maxLength": 1500,
+          "required": true
+        },
+        {
+          "key": "featuredTours",
+          "label": "Tour nổi bật",
+          "type": "list",
+          "default": [],
+          "fields": [
+            {
+              "key": "slug",
+              "label": "Đường dẫn ngắn của tour",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true,
+              "source": "tours"
+            }
+          ],
+          "maxItems": 6,
+          "minItems": 0,
+          "hint": "Để trống để chọn tự động. Nếu tự chọn, các tour đã xuất bản sẽ hiển thị theo thứ tự danh sách."
+        },
+        {
+          "key": "stylesVisible",
+          "label": "Khu vực dòng sản phẩm",
+          "type": "select",
+          "default": "show",
+          "required": true,
+          "options": [
+            {
+              "value": "show",
+              "label": "Hiển thị"
+            },
+            {
+              "value": "hide",
+              "label": "Ẩn"
+            }
+          ]
+        },
+        {
+          "key": "stylesEyebrow",
+          "label": "Dòng giới thiệu sản phẩm",
+          "type": "text",
+          "default": "Sáu dòng sản phẩm",
+          "maxLength": 180
+        },
+        {
+          "key": "stylesTitle",
+          "label": "Tiêu đề dòng sản phẩm",
+          "type": "textarea",
+          "default": "Phong cách\ndu lịch",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "styles",
+          "label": "Các thẻ dòng sản phẩm",
+          "type": "list",
+          "default": [
+            {
+              "label": "Luxury Travel",
+              "description": "Trải nghiệm và lưu trú cao cấp",
+              "url": "/tours?dong=Luxury%20Travel"
+            },
+            {
+              "label": "Private Tour",
+              "description": "Lịch trình riêng cho gia đình, nhóm nhỏ",
+              "url": "/tours?dong=Private%20Tour"
+            },
+            {
+              "label": "Tour trọn gói",
+              "description": "Hành trình và dịch vụ trọn gói",
+              "url": "/tours?dong=Tour%20tr%E1%BB%8Dn%20g%C3%B3i"
+            },
+            {
+              "label": "Tour hành hương",
+              "description": "Những điểm đến của đức tin",
+              "url": "/tours?dong=Tour%20h%C3%A0nh%20h%C6%B0%C6%A1ng"
+            },
+            {
+              "label": "Cruise",
+              "description": "Du thuyền đường biển và đường sông",
+              "url": "/tours?dong=Cruise"
+            },
+            {
+              "label": "MICE & Business",
+              "description": "Chương trình dành cho doanh nghiệp",
+              "url": "/tours?dong=MICE%20%26%20Business"
+            }
+          ],
+          "fields": [
+            {
+              "key": "label",
+              "label": "Tên thẻ",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true
+            },
+            {
+              "key": "description",
+              "label": "Mô tả",
+              "type": "text",
+              "default": "",
+              "maxLength": 180
+            },
+            {
+              "key": "url",
+              "label": "Liên kết",
+              "type": "url",
+              "default": "",
+              "maxLength": 1500,
+              "required": true
+            }
+          ],
+          "maxItems": 18,
+          "minItems": 0
+        },
+        {
+          "key": "journalVisible",
+          "label": "Khu vực cẩm nang",
+          "type": "select",
+          "default": "show",
+          "required": true,
+          "options": [
+            {
+              "value": "show",
+              "label": "Hiển thị"
+            },
+            {
+              "value": "hide",
+              "label": "Ẩn"
+            }
+          ]
+        },
+        {
+          "key": "journalEyebrow",
+          "label": "Dòng giới thiệu cẩm nang",
+          "type": "text",
+          "default": "Cẩm nang Defavico",
+          "maxLength": 180
+        },
+        {
+          "key": "journalTitle",
+          "label": "Tiêu đề cẩm nang",
+          "type": "textarea",
+          "default": "Sổ tay\nchâu Âu",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "journalLinkLabel",
+          "label": "Tên liên kết xem cẩm nang",
+          "type": "text",
+          "default": "Xem cẩm nang",
+          "maxLength": 180
+        },
+        {
+          "key": "journalLinkUrl",
+          "label": "Đường dẫn xem cẩm nang",
+          "type": "url",
+          "default": "/cam-nang",
+          "maxLength": 1500,
+          "required": true
+        },
+        {
+          "key": "featuredPosts",
+          "label": "Bài cẩm nang nổi bật",
+          "type": "list",
+          "default": [],
+          "fields": [
+            {
+              "key": "slug",
+              "label": "Đường dẫn ngắn của bài",
+              "type": "text",
+              "default": "",
+              "maxLength": 180,
+              "required": true,
+              "source": "posts"
+            }
+          ],
+          "maxItems": 6,
+          "minItems": 0,
+          "hint": "Để trống để hiển thị bài viết tự động. Chỉ bài đã xuất bản xuất hiện trên trang khách."
+        }
+      ]
+    },
+    {
+      "id": "invitation",
+      "label": "Dải mời tư vấn",
+      "description": "Phần mời liên hệ cuối trang chủ, trang giới thiệu và trang chi tiết.",
+      "route": "/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng giới thiệu",
+          "type": "text",
+          "default": "Thiết kế tour riêng",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề",
+          "type": "textarea",
+          "default": "Chuyến đi của bạn bắt đầu từ đâu?",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Nút mời liên hệ",
+          "type": "text",
+          "default": "Trao đổi với Defavico",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "ctaUrl",
+          "label": "Đường dẫn nút",
+          "type": "url",
+          "default": "/tu-van",
+          "maxLength": 1500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "tours",
+      "label": "Trang tour",
+      "description": "Nội dung đầu danh mục và tiêu đề dùng chung trên trang chi tiết. Mỗi tour có phần ảnh, giá và lịch trình riêng trong danh mục Tour.",
+      "route": "/tours/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng trên tiêu đề",
+          "type": "text",
+          "default": "European Travel Collection",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề danh mục",
+          "type": "textarea",
+          "default": "Tìm hành trình\nchâu Âu",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Giới thiệu danh mục",
+          "type": "textarea",
+          "default": "",
+          "maxLength": 2400
+        },
+        {
+          "key": "image",
+          "label": "Ảnh đầu trang",
+          "type": "image",
+          "default": "",
+          "maxLength": 1800
+        },
+        {
+          "key": "imageAlt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "",
+          "maxLength": 180
+        },
+        {
+          "key": "searchPlaceholder",
+          "label": "Gợi ý tìm tour",
+          "type": "text",
+          "default": "Tên tour, mã hoặc điểm đến",
+          "maxLength": 180
+        },
+        {
+          "key": "consultLabel",
+          "label": "Nút tư vấn trên trang chi tiết",
+          "type": "text",
+          "default": "Tư vấn tour này",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "itineraryTitle",
+          "label": "Tiêu đề lịch trình",
+          "type": "textarea",
+          "default": "Lịch trình\ntừng ngày",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "relatedTitle",
+          "label": "Tiêu đề tour liên quan",
+          "type": "textarea",
+          "default": "Hành trình\nliên quan",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Trang dịch vụ",
+      "description": "Tiêu đề và ảnh đầu trang danh mục dịch vụ. Chi tiết và ảnh từng dịch vụ được cập nhật trong mục Dịch vụ.",
+      "route": "/dich-vu/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng giới thiệu",
+          "type": "text",
+          "default": "Dịch vụ Defavico",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề",
+          "type": "textarea",
+          "default": "Dịch vụ hỗ trợ\ntại châu Âu",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Giới thiệu",
+          "type": "textarea",
+          "default": "Từ giấy tờ trước chuyến đi đến phương tiện và vé tham quan tại điểm đến.",
+          "maxLength": 2400
+        },
+        {
+          "key": "image",
+          "label": "Ảnh đầu trang",
+          "type": "image",
+          "default": "",
+          "maxLength": 1800
+        },
+        {
+          "key": "imageAlt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "",
+          "maxLength": 180
+        },
+        {
+          "key": "listTitle",
+          "label": "Tiêu đề danh sách dịch vụ",
+          "type": "text",
+          "default": "Bạn cần hỗ trợ điều gì?",
+          "maxLength": 180
+        },
+        {
+          "key": "consultLabel",
+          "label": "Nút tư vấn từng dịch vụ",
+          "type": "text",
+          "default": "Tư vấn dịch vụ này",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "allConsultLabel",
+          "label": "Nút tư vấn dịch vụ chung",
+          "type": "text",
+          "default": "Yêu cầu tư vấn dịch vụ",
+          "maxLength": 180,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "label": "Trang cẩm nang",
+      "description": "Chỉnh phần giới thiệu danh mục và mục bài liên quan. Ảnh, tiêu đề và nội dung mỗi bài được quản lý trong Cẩm nang.",
+      "route": "/cam-nang/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng giới thiệu",
+          "type": "text",
+          "default": "Cẩm nang Defavico",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề danh mục",
+          "type": "textarea",
+          "default": "Sổ tay\nchâu Âu",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Giới thiệu danh mục",
+          "type": "textarea",
+          "default": "",
+          "maxLength": 2400
+        },
+        {
+          "key": "image",
+          "label": "Ảnh đầu trang",
+          "type": "image",
+          "default": "",
+          "maxLength": 1800
+        },
+        {
+          "key": "imageAlt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "",
+          "maxLength": 180
+        },
+        {
+          "key": "relatedTitle",
+          "label": "Tiêu đề bài liên quan",
+          "type": "textarea",
+          "default": "Bài viết\nliên quan",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "label": "Trang giới thiệu",
+      "description": "Câu chuyện thương hiệu, ảnh giới thiệu và nút liên hệ. Phần ghi công ảnh gốc được duy trì trên website.",
+      "route": "/gioi-thieu/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng giới thiệu",
+          "type": "text",
+          "default": "Defavico Travel",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề trang",
+          "type": "textarea",
+          "default": "Hành trình\ncủa chúng tôi",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Đoạn mở đầu",
+          "type": "textarea",
+          "default": "Thành lập tại Pháp từ năm 2018, Defavico Travel chuyên tổ chức tour và dịch vụ mặt đất trên toàn châu Âu.",
+          "maxLength": 2400
+        },
+        {
+          "key": "body",
+          "label": "Nội dung giới thiệu",
+          "type": "textarea",
+          "default": "Từ những chuyến đi riêng cho gia đình đến hành trình hành hương và công tác doanh nghiệp, đội ngũ Defavico thiết kế lịch trình theo sở thích, nhịp sống và ngân sách của từng đoàn.",
+          "maxLength": 2400
+        },
+        {
+          "key": "image",
+          "label": "Ảnh giới thiệu",
+          "type": "image",
+          "default": "/assets/paris-seine.jpg",
+          "maxLength": 1800
+        },
+        {
+          "key": "imageAlt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "Paris bên dòng Seine",
+          "maxLength": 180
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Tên nút liên hệ",
+          "type": "text",
+          "default": "Liên hệ Defavico",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "ctaUrl",
+          "label": "Đường dẫn liên hệ",
+          "type": "url",
+          "default": "/lien-he",
+          "maxLength": 1500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "partners",
+      "label": "Đối tác",
+      "description": "Khối đối tác dùng trên trang Giới thiệu và đường dẫn Đối tác. Từng logo đối tác có thể sửa trong danh mục Đối tác.",
+      "route": "/doi-tac/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng giới thiệu",
+          "type": "text",
+          "default": "Đối tác & dịch vụ",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề",
+          "type": "textarea",
+          "default": "Đồng hành\ntrên hành trình",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Giới thiệu",
+          "type": "textarea",
+          "default": "Defavico phối hợp cùng đối tác lưu trú, vận chuyển và tham quan tại các điểm đến. Đội ngũ tại Pháp đồng hành từ khâu tư vấn, thiết kế đến hỗ trợ trong chuyến đi.",
+          "maxLength": 2400
+        },
+        {
+          "key": "image",
+          "label": "Ảnh đầu trang",
+          "type": "image",
+          "default": "",
+          "maxLength": 1800
+        },
+        {
+          "key": "imageAlt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "",
+          "maxLength": 180
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Nút đến dịch vụ",
+          "type": "text",
+          "default": "Xem dịch vụ hỗ trợ",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "ctaUrl",
+          "label": "Đường dẫn dịch vụ",
+          "type": "url",
+          "default": "/dich-vu",
+          "maxLength": 1500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Trang liên hệ",
+      "description": "Thông tin văn phòng, email và điện thoại. Các giá trị liên hệ cũng được dùng ở chân trang, bản đồ và mục tư vấn.",
+      "route": "/lien-he/",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Dòng giới thiệu",
+          "type": "text",
+          "default": "DEFAVICO TRAVEL",
+          "maxLength": 180
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề",
+          "type": "textarea",
+          "default": "Liên hệ với\nDefavico Travel",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Giới thiệu",
+          "type": "textarea",
+          "default": "Từ văn phòng tại Pháp, chúng tôi đồng hành cùng bạn trong những chuyến đi khắp châu Âu.",
+          "maxLength": 2400
+        },
+        {
+          "key": "image",
+          "label": "Ảnh đầu trang",
+          "type": "image",
+          "default": "",
+          "maxLength": 1800
+        },
+        {
+          "key": "imageAlt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "",
+          "maxLength": 180
+        },
+        {
+          "key": "officeLabel",
+          "label": "Tên văn phòng",
+          "type": "text",
+          "default": "Văn phòng tại Pháp",
+          "maxLength": 180
+        },
+        {
+          "key": "address",
+          "label": "Địa chỉ văn phòng",
+          "type": "text",
+          "default": "2 Rue de l’Abreuvoir, 94150 Rungis, France",
+          "maxLength": 350,
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "Email tiếp nhận liên hệ",
+          "type": "email",
+          "default": "info@defavico-travel.com",
+          "maxLength": 254,
+          "required": true
+        },
+        {
+          "key": "phone",
+          "label": "Số điện thoại hiển thị",
+          "type": "text",
+          "default": "+33 (0)1 56 30 93 16",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "tel",
+          "label": "Số dùng cho nút gọi",
+          "type": "tel",
+          "default": "+33156309316",
+          "maxLength": 28,
+          "required": true
+        },
+        {
+          "key": "formTitle",
+          "label": "Tiêu đề mời tư vấn",
+          "type": "text",
+          "default": "Trao đổi về chuyến đi",
+          "maxLength": 180
+        },
+        {
+          "key": "formDescription",
+          "label": "Giới thiệu mục tư vấn",
+          "type": "textarea",
+          "default": "Chia sẻ hành trình dự kiến, số khách và thông tin liên hệ để chuyên viên Defavico tư vấn.",
+          "maxLength": 2400
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Tên nút tư vấn",
+          "type": "text",
+          "default": "Gửi yêu cầu tư vấn",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "ctaUrl",
+          "label": "Đường dẫn tư vấn",
+          "type": "url",
+          "default": "/tu-van",
+          "maxLength": 1500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "consultation",
+      "label": "Trang yêu cầu tư vấn",
+      "description": "Giới thiệu biểu mẫu, ảnh và lời nhắn khi khách chưa chọn một tour hoặc dịch vụ cụ thể.",
+      "route": "/tu-van/",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tiêu đề biểu mẫu",
+          "type": "textarea",
+          "default": "Tư vấn chuyến đi",
+          "maxLength": 180,
+          "required": true,
+          "hint": "Có thể xuống dòng để tách hai phần của tiêu đề."
+        },
+        {
+          "key": "description",
+          "label": "Giới thiệu",
+          "type": "textarea",
+          "default": "Chia sẻ dự định của bạn với đội ngũ Defavico tại Pháp. Bạn có thể để trống ngày đi nếu lịch trình còn linh hoạt.",
+          "maxLength": 2400
+        },
+        {
+          "key": "image",
+          "label": "Ảnh mặc định",
+          "type": "image",
+          "default": "/assets/riviera.jpg",
+          "maxLength": 1800
+        },
+        {
+          "key": "imageAlt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "",
+          "maxLength": 180
+        },
+        {
+          "key": "asideEyebrow",
+          "label": "Dòng giới thiệu bên cạnh",
+          "type": "text",
+          "default": "Defavico Travel",
+          "maxLength": 180
+        },
+        {
+          "key": "asideTitle",
+          "label": "Tiêu đề khi chưa chọn tour",
+          "type": "text",
+          "default": "Chuyến đi thiết kế riêng",
+          "maxLength": 180
+        },
+        {
+          "key": "asideDescription",
+          "label": "Mô tả khi chưa chọn tour",
+          "type": "textarea",
+          "default": "Đội ngũ tại Pháp sẽ cùng bạn lựa chọn điểm đến, lịch trình và dịch vụ phù hợp.",
+          "maxLength": 2400
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Tên liên kết đến danh mục",
+          "type": "text",
+          "default": "Xem các tour",
+          "maxLength": 180,
+          "required": true
+        },
+        {
+          "key": "ctaUrl",
+          "label": "Đường dẫn danh mục",
+          "type": "url",
+          "default": "/tours",
+          "maxLength": 1500,
+          "required": true
+        }
+      ]
+    }
+  ]
+}

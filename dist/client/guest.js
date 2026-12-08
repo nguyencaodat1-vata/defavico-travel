@@ -1,13 +1,8 @@
 import { renderRichText } from './cms.js';
+import designSchema from './site-design-schema.json' with {type:'json'};
+const designDefaults = Object.fromEntries(designSchema.sections.map(section=>[section.id,Object.fromEntries(section.fields.map(field=>[field.key,field.default]))]));
 
 const categories = ['Luxury Travel','Private Tour','Tour trọn gói','Tour hành hương','Cruise','MICE & Business'];
-const catLabels = ['Luxury Travel','Private Tour','Tour trọn gói','Tour hành hương','Cruise','MICE & Business'];
-const catText = ['Trải nghiệm và lưu trú cao cấp','Lịch trình riêng cho gia đình, nhóm nhỏ','Hành trình và dịch vụ trọn gói','Những điểm đến của đức tin','Du thuyền đường biển và đường sông','Chương trình dành cho doanh nghiệp'];
-const gallerySlides = [
-  {src:'/assets/hero-paris.jpg',loc:'Paris, Pháp',name:'Paris',pos:'50% 47%'},
-  {src:'/assets/alpine-lake.jpg',loc:'Miền Alps, châu Âu',name:'Miền Alps',pos:'50% 49%'},
-  {src:'/assets/venice.jpg',loc:'Venice, Ý',name:'Venice',pos:'50% 51%'}
-];
 function esc(v) {return String(v ?? '').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));}
 function imgUrl(v){
   const x=String(v || '');
@@ -33,17 +28,68 @@ const iconPaths={
 function ico(id, size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+(iconPaths[id]||'')+'</svg>';}
 function routeTour(t){return '/tours/'+encodeURIComponent(t.slug);}
 function tranPrice(t){if(t.priceMode==='reference' && t.referencePrice!=null && Number.isFinite(Number(t.referencePrice))){try{return 'Từ '+new Intl.NumberFormat('vi-VN',{style:'currency',currency:t.currency||'VND',maximumFractionDigits:0}).format(Number(t.referencePrice))+'/khách';}catch{return 'Liên hệ báo giá';}}return 'Báo giá theo yêu cầu';}
-function nav(path,content){
- const items = [['Trang chủ','/'],['Tour châu Âu','/tours'],['Dịch vụ','/dich-vu'],['Cẩm nang','/cam-nang'],['Giới thiệu','/gioi-thieu'],['Liên hệ','/lien-he']];
- function links(){return items.map(([name,href])=>{
-   const active = href==='/'? path==='/':path===href||path.startsWith(href+'/');
-   const expandable=href==='/tours'||href==='/dich-vu';
-   const sub=href==='/tours'?categories.map(c=>[c,'/tours?dong='+encodeURIComponent(c)]):(content.services||[]).map(s=>[s.title,'/dich-vu?service='+encodeURIComponent(s.slug)]);
-   return '<div class="dv-navitem"><a '+(active?'aria-current="page" ':'')+'href="'+href+'">'+name+'</a>'+
-    (expandable && sub.length?'<button class="dv-subbtn" aria-expanded="false" aria-label="Mở menu '+name+'">'+ico('chevron',13)+'</button><div class="dv-submenu" hidden>'+sub.map(([n,h])=>'<a href="'+esc(h)+'">'+esc(n)+'</a>').join('')+'</div>':'')+'</div>';}).join('');}
- return '<a href="#dv-main" class="dv-skip">Đến nội dung</a><header class="dv-header"><div class="dv-navwrap"><a class="dv-brand" href="/" aria-label="Trang chủ Defavico Travel"><img src="/assets/logo.png" alt="Defavico Travel"></a><nav class="dv-nav" id="dv-mobile-nav" aria-label="Điều hướng chính">'+links()+'<a class="dv-mobileadmin" href="/admin">'+ico('user',17)+' Trang quản trị</a></nav><div class="dv-headtools"><a class="dv-account" aria-label="Đăng nhập quản trị" title="Đăng nhập quản trị" href="/admin">'+ico('user',19)+'</a><a href="/tu-van" class="dv-navcta">Thiết kế tour '+ico('northeast',15)+'</a><button class="dv-menubtn" aria-controls="dv-mobile-nav" aria-label="Mở menu" aria-expanded="false">'+ico('menu',22)+'</button></div></div></header>';
+function designSection(content,key) {
+  const section = content?.siteDesign?.[key];
+  return section && typeof section === 'object' && !Array.isArray(section)
+    ? {...designDefaults[key], ...section} : (designDefaults[key] || {});
 }
-function foot(){return '<footer class="dv-foot"><div class="dv-footbody"><div><a href="/" class="dv-footmark">Defavico <i>Travel</i></a><p>Đồng hành cùng bạn tại châu Âu từ năm 2018.</p></div><div><strong>Khám phá</strong><a href="/tours">Tour châu Âu</a><a href="/dich-vu">Dịch vụ hỗ trợ</a><a href="/cam-nang">Cẩm nang</a></div><div><strong>Defavico Travel</strong><a href="/gioi-thieu">Giới thiệu</a><a href="/doi-tac">Đối tác</a><a href="/lien-he">Liên hệ</a><a href="/gioi-thieu#nguon-anh">Nguồn ảnh</a><a href="/admin">Trang quản trị</a></div><div><strong>Liên hệ tại Pháp</strong><a href="mailto:info@defavico-travel.com">info@defavico-travel.com</a><a href="tel:+33156309316">+33 (0)1 56 30 93 16</a></div></div><div class="dv-copy">Defavico Travel <span>Paris, France</span></div></footer>';}
+function designHeading(value, lineBreak=false) {
+  const [first='', ...rest] = String(value || '').split(/\r?\n/);
+  return esc(first) + (rest.length ? (lineBreak ? '<br>' : ' ') + '<em>'+esc(rest.join(' '))+'</em>' : '');
+}
+function designLink(value) {
+  const path=String(value || '').trim();
+  if (!path || /[\x00-\x1f\x7f\\]/.test(path) || path.startsWith('//')) return '';
+  if (path.startsWith('/') || path.startsWith('#') || path.startsWith('?')) return path;
+  try {
+    const url=new URL(path);
+    return (url.protocol==='https:' && !url.username && !url.password && /^https:\/\//i.test(path))
+      || (url.protocol==='mailto:' && /^mailto:[^?\s@]+@[^?\s@]+$/i.test(path))
+      || (url.protocol==='tel:' && /^tel:\+?[\d ().-]+$/i.test(path)) ? path : '';
+  } catch { return ''; }
+}
+function siteAnchor(label, value, className='', icon='') {
+  const href=designLink(value);
+  if (!label || !href) return '';
+  return '<a'+(className?' class="'+className+'"':'')+' href="'+esc(href)+'">'+esc(label)+(icon?' '+ico(icon,16):'')+'</a>';
+}
+function nav(path,content) {
+  const h=designSection(content,'header');
+  function itemLink(item) {
+    const href=designLink(item.url);
+    if (!href || !item.label) return '';
+    const normalized=href.split(/[?#]/)[0].replace(/\/+$/,'') || '/';
+    const active=href.startsWith('/') && (normalized==='/' ? path==='/' : path===normalized || path.startsWith(normalized+'/'));
+    let links=[];
+    if (item.submenu==='tours') links=categories.map(name=>({label:name,url:'/tours?dong='+encodeURIComponent(name)}));
+    if (item.submenu==='services') links=(content.services || []).map(s=>({label:s.title,url:'/dich-vu?service='+encodeURIComponent(s.slug)}));
+    if (item.submenu==='custom') links=(h.submenuLinks || []).filter(s=>s.parentUrl===item.url);
+    const submenu=links.map(s=>siteAnchor(s.label,s.url)).join('');
+    return '<div class="dv-navitem"><a '+(active?'aria-current="page" ':'')+'href="'+esc(href)+'">'+esc(item.label)+'</a>'+
+      (submenu?'<button class="dv-subbtn" aria-expanded="false" aria-label="Mở menu '+esc(item.label)+'">'+ico('chevron',13)+'</button><div class="dv-submenu" hidden>'+submenu+'</div>':'')+'</div>';
+  }
+  const logo=imgUrl(h.logo);
+  const brand=logo ? '<img src="'+esc(logo)+'" alt="'+esc(h.logoAlt)+'">' : esc(h.logoAlt || 'Trang chủ');
+  return '<a href="#dv-main" class="dv-skip">Đến nội dung</a><header class="dv-header"><div class="dv-navwrap"><a class="dv-brand" href="'+esc(designLink(h.logoUrl)||'/')+'" aria-label="'+esc(h.logoAlt || 'Trang chủ')+'">'+brand+'</a>'+
+    '<nav class="dv-nav" id="dv-mobile-nav" aria-label="Điều hướng chính">'+(h.menu||[]).map(itemLink).join('')+'<a class="dv-mobileadmin" href="/admin">'+ico('user',17)+' Trang quản trị</a></nav>'+
+    '<div class="dv-headtools"><a class="dv-account" aria-label="Đăng nhập quản trị" title="Đăng nhập quản trị" href="/admin">'+ico('user',19)+'</a>'+siteAnchor(h.ctaLabel,h.ctaUrl,'dv-navcta','northeast')+
+    '<button class="dv-menubtn" aria-controls="dv-mobile-nav" aria-label="Mở menu" aria-expanded="false">'+ico('menu',22)+'</button></div></div></header>';
+}
+function foot(content) {
+  const f=designSection(content,'footer'), contact=designSection(content,'contact');
+  function column(title,links) {
+    const html=(links || []).map(link=>siteAnchor(link.label,link.url)).join('');
+    return (title || html) ? '<div>'+(title?'<strong>'+esc(title)+'</strong>':'')+html+'</div>' : '';
+  }
+  const brand=String(f.brand||'').split(/\s+/);
+  const tail=brand.length>1 ? ' <i>'+esc(brand.pop())+'</i>' : '';
+  const logo=imgUrl(f.logo);
+  const wordmark=logo ? '<img class="dv-footer-logo" src="'+esc(logo)+'" alt="'+esc(f.logoAlt||String(f.brand||'').replace(/\s+/g,' '))+'">' : esc(brand.join(' '))+tail;
+  return '<footer class="dv-foot"><div class="dv-footbody"><div><a href="'+esc(designLink(f.brandUrl)||'/')+'" class="dv-footmark">'+wordmark+'</a>'+
+    (f.tagline?'<p>'+esc(f.tagline)+'</p>':'')+'</div>'+column(f.exploreTitle,f.exploreLinks)+column(f.companyTitle,f.companyLinks)+
+    column(f.contactTitle,[{label:contact.email,url:'mailto:'+contact.email},{label:contact.phone,url:'tel:'+contact.tel},...(f.contactLinks||[])])+
+    '</div><div class="dv-copy">'+esc(f.copyright)+' <span>'+esc(f.location)+'</span></div></footer>';
+}
 function kicker(txt){return '<div class="dv-kicker"><i></i>'+esc(txt)+'</div>';}
 function trail(arr){return '<nav class="dv-breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a>'+arr.map(([name,href])=>'<span>/</span>'+(href?'<a href="'+esc(href)+'">'+esc(name)+'</a>':'<b>'+esc(name)+'</b>')).join('')+'</nav>';}
 function tourCard(t,eager=false){
@@ -53,28 +99,60 @@ function tourCard(t,eager=false){
    '<h3>'+esc(t.name)+'</h3><div class="dv-cardbottom"><span>'+ico('clock',15)+esc(t.durationDays)+' ngày</span><b>'+esc(tranPrice(t))+'</b></div></a></article>';
 }
 function postCard(p){return '<article class="dv-postcard"><a href="/cam-nang/'+encodeURIComponent(p.slug)+'">'+picture(p.image,p.title)+'<small>'+esc(p.topic||'Cẩm nang')+'</small><h3>'+esc(p.title)+'</h3><span>Đọc bài viết '+ico('arrow',15)+'</span></a></article>';}
-function designCTA(tour){const path=tour ? '/tu-van?tour='+encodeURIComponent(tour.slug) : '/tu-van';return '<section class="dv-invite"><div>'+kicker('Thiết kế tour riêng')+'<h2>Chuyến đi của bạn bắt đầu từ đâu?</h2></div><a class="dv-btn dv-darkbtn" href="'+path+'">Trao đổi với Defavico '+ico('arrow',17)+'</a></section>';}
-function homeView(c){
- let featured=c.tours.slice(0,3);
- // Represent the variety of the catalogue without repeating products.
- const targeted=[c.tours.find(t=>t.slug==='french-riviera'),c.tours.find(t=>t.category==='Tour trọn gói'),c.tours.find(t=>t.category==='Tour hành hương')].filter(Boolean);
- featured=Array.from(new Set([...targeted,...featured])).slice(0,3);
- return '<section class="dv-hero" aria-label="Châu Âu cùng Defavico">'+
-   '<img class="dv-herophoto" src="'+gallerySlides[0].src+'" alt="Paris, Pháp" fetchpriority="high"><div class="dv-herooverlay"></div>'+
-   '<div class="dv-heroinner"><div class="dv-herocopy">'+kicker('European Travel Collection')+'<h1>Châu Âu,<br><em>theo cách của bạn.</em></h1>'+
-   '<p>Khám phá châu Âu qua những hành trình riêng, được thiết kế bởi đội ngũ am hiểu từng điểm đến.</p>'+
-   '<form class="dv-home-search" role="search" action="/tours" method="get"><label>'+ico('search',18)+'<input type="search" id="dv-home-query" name="q" aria-label="Tìm tour theo tên, mã hoặc điểm đến" placeholder="Tên tour, mã hoặc điểm đến" maxlength="120" enterkeyhint="search"></label><button type="submit">Tìm tour '+ico('arrow',17)+'</button></form></div>'+
-   '<div class="dv-herobottom"><div class="dv-slidecontrol"><button aria-label="Ảnh trước" data-slide="-1">'+ico('left',13)+'</button><strong data-counter>01</strong><span class="dv-track"><i></i></span><span>03</span><button aria-label="Ảnh tiếp theo" data-slide="1">'+ico('right',13)+'</button></div><span class="dv-loc">'+ico('pin',15)+'<span data-location>Paris, Pháp</span></span></div></div></section>'+
-   (featured.length?'<section class="dv-pad dv-feature">'+kicker('Bộ sưu tập tour')+'<div class="dv-heading"><h2>Hành trình <em>tinh tuyển</em></h2><a class="dv-textlink" href="/tours">Xem tất cả '+c.tours.length+' tour '+ico('arrow',18)+'</a></div><div class="dv-cardgrid">'+featured.map(t=>tourCard(t,true)).join('')+'</div></section>':'')+
-   '<section class="dv-typewrap"><div class="dv-pad">'+kicker('Sáu dòng sản phẩm')+'<div class="dv-heading"><h2>Phong cách <em>du lịch</em></h2></div><div class="dv-types">'+categories.map((t,i)=>'<a href="/tours?dong='+encodeURIComponent(t)+'"><div><h3>'+esc(catLabels[i])+'</h3><span>'+catText[i]+'</span></div>'+ico('northeast',19)+'</a>').join('')+'</div></div></section>'+
-   (c.posts.length?'<section class="dv-pad dv-journal">'+kicker('Cẩm nang Defavico')+'<div class="dv-heading"><h2>Sổ tay <em>châu Âu</em></h2><a class="dv-textlink" href="/cam-nang">Xem cẩm nang '+ico('arrow',17)+'</a></div><div class="dv-cardgrid">'+c.posts.slice(0,3).map(postCard).join('')+'</div></section>':'')+
-   designCTA();
+function designCTA(tour,content) {
+  const block=designSection(content,'invitation');
+  let url=designLink(block.ctaUrl);
+  if (tour && url && /^\/tu-van\/?(?:[?#]|$)/.test(url)) {
+    const internal=new URL(url,'https://defavico.invalid');
+    if (!internal.searchParams.has('tour')) internal.searchParams.set('tour',tour.slug);
+    url=internal.pathname+internal.search+internal.hash;
+  }
+  return '<section class="dv-invite"><div>'+(block.eyebrow?kicker(block.eyebrow):'')+(block.title?'<h2>'+designHeading(block.title)+'</h2>':'')+'</div>'+siteAnchor(block.ctaLabel,url,'dv-btn dv-darkbtn','arrow')+'</section>';
+}
+function homeView(c) {
+  const home=designSection(c,'home');
+  const slides=(home.slides||[]).filter(s=>imgUrl(s.image));
+  const first=slides[0];
+  function select(records,picks,automatic) {
+    if (!(picks||[]).length) return automatic;
+    const bySlug=new Map(records.map(r=>[r.slug,r]));
+    return [...new Set(picks.map(p=>bySlug.get(p.slug)).filter(Boolean))];
+  }
+  const targeted=[c.tours.find(t=>t.slug==='french-riviera'),c.tours.find(t=>t.category==='Tour trọn gói'),c.tours.find(t=>t.category==='Tour hành hương')].filter(Boolean);
+  const featured=select(c.tours,home.featuredTours,[...new Set([...targeted,...c.tours])].slice(0,3));
+  const posts=select(c.posts,home.featuredPosts,c.posts.slice(0,3));
+  const image=first ? esc(imgUrl(first.image)) : '';
+  const heroImage=first ? '<img class="dv-hero-scene" src="'+image+'" aria-hidden="true" alt=""><img class="dv-herophoto" src="'+image+'" alt="'+esc(first.alt)+'" fetchpriority="high">' : '';
+  const controls=slides.length>1 ? '<div class="dv-slidecontrol"><button aria-label="Ảnh trước" data-slide="-1">'+ico('left',13)+'</button><strong data-counter>01</strong><progress class="dv-track" aria-label="Vị trí ảnh" max="'+slides.length+'" value="1"></progress><span>'+String(slides.length).padStart(2,'0')+'</span><button aria-label="Ảnh tiếp theo" data-slide="1">'+ico('right',13)+'</button></div>' : '';
+  function heading(title,label,href) {
+    return '<div class="dv-heading"><h2>'+designHeading(title)+'</h2>'+siteAnchor(label,href,'dv-textlink','arrow')+'</div>';
+  }
+  return '<section class="dv-hero" aria-label="'+esc(String(home.title || 'Trang chủ').replace(/\s+/g,' '))+'">'+heroImage+'<div class="dv-herooverlay"></div>'+
+    '<div class="dv-heroinner"><div class="dv-herocopy">'+(home.eyebrow?kicker(home.eyebrow):'')+'<h1>'+designHeading(home.title,true)+'</h1>'+
+    (home.description?'<p>'+esc(home.description)+'</p>':'')+
+    '<form class="dv-home-search" role="search" action="/tours" method="get"><label>'+ico('search',18)+'<input type="search" id="dv-home-query" name="q" aria-label="'+esc(home.searchPlaceholder || 'Tìm tour')+'" placeholder="'+esc(home.searchPlaceholder)+'" maxlength="120" enterkeyhint="search"></label><button type="submit">'+esc(home.searchButton || 'Tìm tour')+' '+ico('arrow',17)+'</button></form></div>'+
+    '<div class="dv-herobottom">'+controls+(first?'<span class="dv-loc"'+(first.location?'':' hidden')+'>'+ico('pin',15)+'<span data-location>'+esc(first.location)+'</span></span>':'')+'</div></div></section>'+
+    (home.featuredVisible!=='hide' && featured.length?'<section class="dv-pad dv-feature">'+(home.featuredEyebrow?kicker(home.featuredEyebrow):'')+heading(home.featuredTitle,String(home.featuredLinkLabel||'').replaceAll('{count}',String(c.tours.length)),home.featuredLinkUrl)+'<div class="dv-cardgrid">'+featured.map(t=>tourCard(t,true)).join('')+'</div></section>':'')+
+    (home.stylesVisible!=='hide' && (home.styles||[]).length?'<section class="dv-typewrap"><div class="dv-pad">'+(home.stylesEyebrow?kicker(home.stylesEyebrow):'')+heading(home.stylesTitle)+'<div class="dv-types">'+home.styles.map(s=>{
+      const href=designLink(s.url);
+      return href && s.label ? '<a href="'+esc(href)+'"><div><h3>'+esc(s.label)+'</h3>'+(s.description?'<span>'+esc(s.description)+'</span>':'')+'</div>'+ico('northeast',19)+'</a>' : '';
+    }).join('')+'</div></div></section>':'')+
+    (home.journalVisible!=='hide' && posts.length?'<section class="dv-pad dv-journal">'+(home.journalEyebrow?kicker(home.journalEyebrow):'')+heading(home.journalTitle,home.journalLinkLabel,home.journalLinkUrl)+'<div class="dv-cardgrid">'+posts.map(postCard).join('')+'</div></section>':'')+
+    designCTA(null,c);
 }
 function selectOpt(list,val){return list.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(v)===String(val)?'selected':'')+'>'+esc(n)+'</option>').join('');}
+function innerImage(src, alt, className='dv-pagecover') {
+ return imgUrl(src) ? picture(src,alt || '',className,true) : '';
+}
+function innerCta(label, url, className='dv-textlink') {
+ const href = designLink(url);
+ return label && href ? '<a class="'+esc(className)+'" href="'+esc(href)+'">'+esc(label)+' '+ico('arrow',17)+'</a>' : '';
+}
 function catalogueView(c,url){
+ const page=designSection(c,'tours');
  let country=[...new Set(c.tours.flatMap(t=>t.destinations||[]))].sort((a,b)=>a.localeCompare(b,'vi'));
- return '<div class="dv-pad dv-interior">'+trail([['Tour châu Âu']])+kicker('European Travel Collection')+
-  '<div class="dv-heading"><h1>Tìm hành trình <em>châu Âu</em></h1></div><div class="dv-filterbar" role="search"><label class="dv-searchlabel">'+ico('search',19)+'<input type="search" id="dv-query" placeholder="Tên tour, mã hoặc điểm đến" aria-label="Tìm tour theo tên, mã hoặc điểm đến" maxlength="120" enterkeyhint="search" value="'+esc(url.searchParams.get('q')||'')+'"></label>'+
+ return '<div class="dv-pad dv-interior">'+trail([['Tour châu Âu']])+(page.eyebrow?kicker(page.eyebrow):'')+
+  '<div class="dv-heading"><h1>'+designHeading(page.title)+'</h1></div>'+(page.description?'<p class="dv-page-intro">'+esc(page.description)+'</p>':'')+innerImage(page.image,page.imageAlt)+'<div class="dv-filterbar" role="search"><label class="dv-searchlabel">'+ico('search',19)+'<input type="search" id="dv-query" placeholder="'+esc(page.searchPlaceholder)+'" aria-label="Tìm tour theo tên, mã hoặc điểm đến" maxlength="120" enterkeyhint="search" value="'+esc(url.searchParams.get('q')||'')+'"></label>'+
   '<button class="dv-mobilefilter" aria-expanded="false" aria-controls="dv-filters">'+ico('sliders',17)+' Bộ lọc<span class="dv-filter-count" hidden></span></button><div id="dv-filters" class="dv-filters">'+
   [['country','Điểm đến',[['','Tất cả điểm đến'],...country.map(x=>[x,x])]],['duration','Thời lượng',[['','Tất cả thời lượng'],['short','Tối đa 7 ngày'],['medium','8–11 ngày'],['long','Từ 12 ngày']]],['price','Mức giá',[['','Tất cả mức giá'],['ask','Báo giá theo yêu cầu'],['ref','Có giá tham khảo'],['under75','Dưới 75 triệu đ/khách'],['from75','Từ 75 triệu đ/khách']]]].map(([key,title,options])=>'<label><span>'+title+'</span><select data-filter="'+key+'">'+selectOpt(options,url.searchParams.get(key)||'')+'</select></label>').join('')+
   '</div></div><div class="dv-catchips" aria-label="Dòng tour">'+['Tất cả',...categories].map((cat,i)=>'<button aria-pressed="'+((url.searchParams.get('dong')||'')===(i?cat:''))+'" data-category="'+esc(i?cat:'')+'">'+cat+'</button>').join('')+'</div><div class="dv-resultline"><p id="dv-count" aria-live="polite"></p><button class="dv-reset" type="button">Xóa bộ lọc</button></div><div class="dv-cardgrid" id="dv-results"></div></div>';
@@ -123,6 +201,7 @@ function vehicleGalleryView(record) {
  ).join('')+'</div></section>';
 }
 function detailView(t,c) {
+ const page=designSection(c,'tours');
  const days = t.days || [];
  const gallery = [...new Set([t.image,...(t.gallery || [])].map(photo => imgUrl(typeof photo === 'string' ? photo : photo?.url)).filter(Boolean))];
  const related = c.tours.filter(item => item.id !== t.id && item.category === t.category).slice(0,3);
@@ -141,39 +220,74 @@ function detailView(t,c) {
  '<div class="dv-tripmedia"><div class="dv-gallery">'+picture(gallery[0],t.name,'dv-galleryhero',true)+(gallery.length>1?'<span class="dv-ph-count" aria-hidden="true">1 / '+gallery.length+'</span>':'')+'</div>'+thumbs+credit+'</div>'+
  '<div class="dv-tripinfo"><p class="dv-detaildesc">'+esc(t.summary)+'</p><div class="dv-dfacts"><span>'+ico('clock')+' <b>'+esc(t.durationDays)+' ngày</b></span>'+
  (destinations?'<span>'+ico('pin')+' <b>'+esc(destinations)+'</b></span>':'')+(t.code?'<span>Mã tour <b>'+esc(t.code)+'</b></span>':'')+
- '</div><div class="dv-pricebox"><small>Chi phí hành trình</small><strong>'+esc(tranPrice(t))+'</strong><div class="dv-tripactions"><a class="dv-btn dv-darkbtn" href="'+consult+'">Tư vấn tour này '+ico('arrow',17)+'</a>'+
+ '</div><div class="dv-pricebox"><small>Chi phí hành trình</small><strong>'+esc(tranPrice(t))+'</strong><div class="dv-tripactions"><a class="dv-btn dv-darkbtn" href="'+consult+'">'+esc(page.consultLabel)+' '+ico('arrow',17)+'</a>'+
  (days.length?'<a class="dv-textlink" href="#lich-trinh">Xem lịch trình</a>':'')+'</div></div></div></div>'+
- '<section class="dv-itin" id="lich-trinh"><div class="dv-itinheading"><h2>Lịch trình <em>từng ngày</em></h2>'+
+ '<section class="dv-itin" id="lich-trinh"><div class="dv-itinheading"><h2>'+designHeading(page.itineraryTitle)+'</h2>'+
  (days.length>1?'<button type="button" class="dv-expanddays" aria-controls="dv-days" aria-expanded="false">Mở tất cả</button>':'')+'</div>'+
  (mismatch?'<p class="dv-tripnotice">Tour công bố '+esc(t.durationDays)+' ngày. Lịch trình tham khảo bên dưới có '+days.length+' mục. Defavico sẽ xác nhận chương trình khi tư vấn.</p>':'')+
  '<div id="dv-days">'+(itinerary || '<p>Đội ngũ Defavico sẽ trao đổi lịch trình theo nhu cầu của bạn.</p>')+'</div></section>'+
  vehicleGalleryView(t)+
- (related.length?'<div class="dv-related"><h2>Hành trình <em>liên quan</em></h2><div class="dv-cardgrid">'+related.map(item=>tourCard(item)).join('')+'</div></div>':'')+'</section>'+designCTA(t);
+ (related.length?'<div class="dv-related"><h2>'+designHeading(page.relatedTitle)+'</h2><div class="dv-cardgrid">'+related.map(item=>tourCard(item)).join('')+'</div></div>':'')+'</section>'+designCTA(t,c);
 }
-function journalView(c,url){const topics=[...new Set(c.posts.map(p=>p.topic).filter(Boolean))], active=url.searchParams.get('chu-de')||'';
+function journalView(c,url){const page=designSection(c,'journal'); const topics=[...new Set(c.posts.map(p=>p.topic).filter(Boolean))], active=url.searchParams.get('chu-de')||'';
  const rows=c.posts.filter(p=>!active||p.topic===active);
- return '<section class="dv-pad dv-interior">'+trail([['Cẩm nang']])+kicker('Cẩm nang Defavico')+'<h1>Sổ tay <em>châu Âu</em></h1><div class="dv-catchips">'+['',...topics].map(t=>'<a '+(active===t?'aria-current="page"':'')+' href="/cam-nang'+(t?'?chu-de='+encodeURIComponent(t):'')+'">'+esc(t||'Tất cả chủ đề')+'</a>').join('')+'</div><div class="dv-cardgrid dv-bloggrid">'+rows.map(postCard).join('')+(rows.length?'':'<p>Chưa có bài viết trong chủ đề này.</p>')+'</div></section>';
+ return '<section class="dv-pad dv-interior">'+trail([['Cẩm nang']])+(page.eyebrow?kicker(page.eyebrow):'')+'<h1>'+designHeading(page.title)+'</h1>'+(page.description?'<p class="dv-page-intro">'+esc(page.description)+'</p>':'')+innerImage(page.image,page.imageAlt)+'<div class="dv-catchips">'+['',...topics].map(t=>'<a '+(active===t?'aria-current="page"':'')+' href="/cam-nang'+(t?'?chu-de='+encodeURIComponent(t):'')+'">'+esc(t||'Tất cả chủ đề')+'</a>').join('')+'</div><div class="dv-cardgrid dv-bloggrid">'+rows.map(postCard).join('')+(rows.length?'':'<p>Chưa có bài viết trong chủ đề này.</p>')+'</div></section>';
 }
-function articleView(p,c){const more=[...c.posts].filter(q=>q.id!==p.id).sort((a,b)=>Number(b.topic===p.topic)-Number(a.topic===p.topic)).slice(0,3);
+function articleView(p,c){const page=designSection(c,'journal');const more=[...c.posts].filter(q=>q.id!==p.id).sort((a,b)=>Number(b.topic===p.topic)-Number(a.topic===p.topic)).slice(0,3);
  return '<section class="dv-pad dv-interior">'+trail([['Cẩm nang','/cam-nang'],[p.title]])+'<div class="dv-article">'+kicker(p.topic||'Cẩm nang')+'<h1>'+esc(p.title)+'</h1><p class="dv-deck">'+esc(p.summary)+'</p>'+picture(p.image,p.title,'dv-articlehero',true)+'<div class="dv-prose">'+renderRichText(p.body||p.summary)+'</div></div>'+
- (more.length?'<div class="dv-related"><h2>Bài viết <em>liên quan</em></h2><div class="dv-cardgrid">'+more.map(postCard).join('')+'</div></div>':'')+'</section>'+designCTA();
+ (more.length?'<div class="dv-related"><h2>'+designHeading(page.relatedTitle)+'</h2><div class="dv-cardgrid">'+more.map(postCard).join('')+'</div></div>':'')+'</section>'+designCTA(null,c);
 }
-function aboutView(c){return '<section class="dv-pad dv-interior">'+trail([['Giới thiệu']])+'<div class="dv-about"><div>'+kicker('Defavico Travel')+'<h1>Hành trình <em>của chúng tôi</em></h1><p class="dv-deck">Thành lập tại Pháp từ năm 2018, Defavico Travel chuyên tổ chức tour và dịch vụ mặt đất trên toàn châu Âu.</p><p>Từ những chuyến đi riêng cho gia đình đến hành trình hành hương và công tác doanh nghiệp, đội ngũ Defavico thiết kế lịch trình theo sở thích, nhịp sống và ngân sách của từng đoàn.</p><a class="dv-btn dv-darkbtn" href="/lien-he">Liên hệ Defavico '+ico('arrow',16)+'</a></div>'+picture('/assets/paris-seine.jpg','Paris bên dòng Seine','',true)+'</div><section class="dv-aboutservice">'+kicker('Đối tác & dịch vụ')+'<h2>Đồng hành <em>trên hành trình</em></h2><p>Defavico phối hợp cùng đối tác lưu trú, vận chuyển và tham quan tại các điểm đến. Đội ngũ tại Pháp đồng hành từ khâu tư vấn, thiết kế đến hỗ trợ trong chuyến đi.</p>'+
- ((c.partners||[]).length?'<div class="dv-partners">'+c.partners.map(p=>'<article>'+(p.image||p.logo?picture(p.image||p.logo,p.title||p.name):'')+'<strong>'+esc(p.title||p.name)+'</strong>'+(p.topic||p.type?'<small>'+esc(p.topic||p.type)+'</small>':'')+'<p>'+esc(p.summary||'')+'</p></article>').join('')+'</div>':'')+
- '<a class="dv-textlink" href="/dich-vu">Xem dịch vụ hỗ trợ '+ico('arrow',17)+'</a></section><section class="dv-credits" id="nguon-anh"><h2>Nguồn ảnh</h2><p>Ảnh du lịch được trích từ catalogue Defavico Travel. Ảnh Lourdes do Père Igor thực hiện, ảnh Fátima do Berthold Werner thực hiện, đăng trên Wikimedia Commons. Hai ảnh được cắt khung, thu nhỏ và sử dụng theo <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>.</p></section></section>'+designCTA();}
+function aboutView(c, section='gioi-thieu') {
+ const about=designSection(c,'about'), partners=designSection(c,'partners');
+ const partnersOnly=section==='doi-tac';
+ const crumb=partnersOnly?'Đối tác':'Giới thiệu';
+ const records=(c.partners || []).map(partner => {
+   const name=partner.title || partner.name;
+   return '<article>'+innerImage(partner.image || partner.logo,name,'')+'<strong>'+esc(name)+'</strong>'+
+     ((partner.topic || partner.type)?'<small>'+esc(partner.topic || partner.type)+'</small>':'')+
+     '<p>'+esc(partner.summary || '')+'</p></article>';
+ }).join('');
+ const intro='<div class="dv-about'+(about.image?'':' dv-no-cover')+'"><div>'+(about.eyebrow?kicker(about.eyebrow):'')+'<h1>'+designHeading(about.title)+'</h1>'+
+   (about.description?'<p class="dv-deck">'+esc(about.description)+'</p>':'')+(about.body?'<p>'+esc(about.body)+'</p>':'')+
+   innerCta(about.ctaLabel,about.ctaUrl,'dv-btn dv-darkbtn')+'</div>'+innerImage(about.image,about.imageAlt,'')+'</div>';
+ const tag=partnersOnly?'h1':'h2';
+ return '<section class="dv-pad dv-interior">'+trail([[crumb]])+(partnersOnly ? '' : intro)+
+   '<section class="dv-aboutservice'+(partnersOnly?' dv-partners-page':'')+'">'+(partners.eyebrow?kicker(partners.eyebrow):'')+
+   '<'+tag+'>'+designHeading(partners.title)+'</'+tag+'>'+
+   (partners.description?'<p>'+esc(partners.description)+'</p>':'')+innerImage(partners.image,partners.imageAlt)+
+   (records?'<div class="dv-partners">'+records+'</div>':'')+innerCta(partners.ctaLabel,partners.ctaUrl)+'</section>'+
+   '<section class="dv-credits" id="nguon-anh"><h2>Nguồn ảnh</h2><p>Ảnh du lịch được trích từ catalogue Defavico Travel. Ảnh Lourdes do Père Igor thực hiện, ảnh Fátima do Berthold Werner thực hiện, đăng trên Wikimedia Commons. Hai ảnh được cắt khung, thu nhỏ và sử dụng theo <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>.</p></section></section>'+designCTA(null,c);
+}
 function notFound(){return '<section class="dv-pad dv-interior dv-empty"><h1>Không tìm thấy trang</h1><p>Liên kết có thể đã thay đổi.</p><a class="dv-btn dv-darkbtn" href="/">Về trang chủ '+ico('arrow',17)+'</a></section>';}
 function bindNav(root){
+ if (root.dvNavigationEvents) root.dvNavigationEvents.abort();
+ const events=new AbortController(); root.dvNavigationEvents=events;
  let menu=root.querySelector('.dv-menubtn'),nav=root.querySelector('.dv-nav');
  const closeSub=()=>root.querySelectorAll('.dv-subbtn').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true;});
  menu.onclick=()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'Đóng menu':'Mở menu');menu.innerHTML=ico(open?'close':'menu',22);nav.classList.toggle('is-open',open);if(!open)closeSub();};
  root.querySelectorAll('.dv-subbtn').forEach(b=>b.onclick=()=>{const show=b.getAttribute('aria-expanded')!=='true';closeSub();b.setAttribute('aria-expanded',String(show));b.nextElementSibling.hidden=!show;});
- root.querySelector('.dv-site').addEventListener('click',e=>{if(!e.target.closest('.dv-navitem'))closeSub();});
- root.querySelector('.dv-site').addEventListener('keydown',e=>{if(e.key==='Escape'){closeSub();if(menu.getAttribute('aria-expanded')==='true'){menu.click();menu.focus();}}});
+ root.querySelector('.dv-site').addEventListener('click',e=>{if(!e.target.closest('.dv-navitem'))closeSub();},{signal:events.signal});
+ root.querySelector('.dv-site').addEventListener('keydown',e=>{if(e.key==='Escape'){closeSub();if(menu.getAttribute('aria-expanded')==='true'){menu.click();menu.focus();}}},{signal:events.signal});
 }
-function bindHero(root){const hero=root.querySelector('.dv-hero');if(!hero)return;let index=0;
- hero.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{index=(index+Number(b.dataset.slide)+gallerySlides.length)%gallerySlides.length;const next=gallerySlides[index];
- const img=hero.querySelector('.dv-herophoto');img.src=next.src;img.alt=next.loc;img.style.objectPosition=next.pos;hero.style.setProperty('--scene','url("'+next.src+'")');
- hero.querySelector('[data-counter]').textContent=String(index+1).padStart(2,'0');hero.querySelector('[data-location]').textContent=next.loc;hero.querySelector('.dv-track i').style.width=((index+1)/3*100)+'%';});}
+function bindHero(root,content,resolvePath=url=>url) {
+  const hero=root.querySelector('.dv-hero');
+  if (!hero) return;
+  const slides=(designSection(content,'home').slides || []).filter(slide=>imgUrl(slide.image));
+  if (slides.length<2) return;
+  let index=0;
+  const photo=hero.querySelector('.dv-herophoto'), scene=hero.querySelector('.dv-hero-scene');
+  const place=hero.querySelector('[data-location]'), progress=hero.querySelector('.dv-track');
+  for (const button of hero.querySelectorAll('[data-slide]')) button.onclick=()=>{
+    index=(index+Number(button.dataset.slide)+slides.length)%slides.length;
+    const next=slides[index], url=resolvePath(imgUrl(next.image));
+    photo.src=url;photo.alt=next.alt || '';
+    scene.src=url;
+    place.textContent=next.location || '';
+    place.parentElement.hidden=!next.location;
+    hero.querySelector('[data-counter]').textContent=String(index+1).padStart(2,'0');
+    progress.value=index+1;
+  };
+}
 function bindGallery(root){
  const expand = root.querySelector('.dv-expanddays');
  if (expand) {
@@ -233,11 +347,11 @@ export async function renderGuest(root,path){
  else{html=servicesView(c,url);title=service?.title||'Dịch vụ hỗ trợ';route='/dich-vu';}}
  else if(route==='/cam-nang'){html=journalView(c,url);title='Cẩm nang du lịch châu Âu';}
  else if(route.startsWith('/cam-nang/')){const p=find(c.posts,route.slice(10));html=p?articleView(p,c):notFound();title=p?.seoTitle||p?.title||'Không tìm thấy bài viết';desc=p?.seoDescription||p?.summary||desc;}
- else if(route==='/gioi-thieu'||route==='/doi-tac'){html=aboutView(c);title=route==='/doi-tac'?'Đối tác của Defavico':'Giới thiệu Defavico Travel';}
+ else if(route==='/gioi-thieu'||route==='/doi-tac'){html=aboutView(c,route.slice(1));title=route==='/doi-tac'?'Đối tác của Defavico':'Giới thiệu Defavico Travel';}
  else if(route==='/lien-he'){html=contactView(c,url);title='Liên hệ';}
  else{html=notFound();title='Không tìm thấy trang';}
- root.innerHTML='<div class="dv-site">'+nav(route,c)+'<main id="dv-main" tabindex="-1">'+html+'</main>'+foot()+'</div>';
- bindNav(root);if(route==='/')bindHero(root);if(route==='/tours')bindCatalogue(root,c,url);if(route.startsWith('/tours/'))bindGallery(root);if(['/tu-van','/lien-he','/dich-vu'].includes(route))bindForms(root,c,url);
+ root.innerHTML='<div class="dv-site">'+nav(route,c)+'<main id="dv-main" tabindex="-1">'+html+'</main>'+foot(c)+'</div>';
+ bindNav(root);if(route==='/')bindHero(root,c);if(route==='/tours')bindCatalogue(root,c,url);if(route.startsWith('/tours/'))bindGallery(root);if(['/tu-van','/lien-he','/dich-vu'].includes(route))bindForms(root,c,url);
  meta(title,desc);if(route==='/doi-tac')requestAnimationFrame(()=>root.querySelector('.dv-aboutservice')?.scrollIntoView());else if(location.hash==='#nguon-anh')requestAnimationFrame(()=>root.querySelector('#nguon-anh')?.scrollIntoView());
 }
 
@@ -329,8 +443,10 @@ function formView(content, url) {
 }
 
 function servicesView(content, url) {
+  const page=designSection(content,'services');
   const {services, service} = gfContent(content, url);
-  const hero = service?.image || services.find(s => s.image)?.image;
+  const hero = service?.image || page.image || services.find(s => s.image)?.image;
+  const heroAlt = service?.image ? service.title : page.image ? page.imageAlt : '';
   const ordered = service ? [service, ...services.filter(item => item !== service)] : services;
   const rows = ordered.map(s => {
     const price = s.priceText || s.priceLabel || '';
@@ -341,29 +457,42 @@ function servicesView(content, url) {
         ${vehicleGalleryView(s)}
         ${price ? `<p>${esc(price)}</p>` : ''}
         ${s.rates?.length ? '<table class="dv-rates"><thead><tr><th>Loại xe</th><th>Đơn vị</th><th>Mức giá</th></tr></thead><tbody>'+s.rates.map(r=>'<tr><td>'+esc(r.vehicle)+'</td><td>'+esc(r.unit)+'</td><td>'+esc(r.price==null?'Theo yêu cầu':String(r.price)+' '+(s.currency||''))+'</td></tr>').join('')+'</tbody></table>':''}
-        <div class="gf-servicelinks"><a class="gf-link" href="/tu-van?service=${encodeURIComponent(s.slug)}">Tư vấn dịch vụ này ${gfArrow()}</a>${service === s ? '' : '<a href="/dich-vu?service='+encodeURIComponent(s.slug)+'">Xem trang dịch vụ</a>'}</div></div></details>`;
+        <div class="gf-servicelinks"><a class="gf-link" href="/tu-van?service=${encodeURIComponent(s.slug)}">${esc(page.consultLabel)} ${gfArrow()}</a>${service === s ? '' : '<a href="/dich-vu?service='+encodeURIComponent(s.slug)+'">Xem trang dịch vụ</a>'}</div></div></details>`;
   }).join('');
   return `<div class="gf-wrap"><nav class="gf-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <span>Dịch vụ hỗ trợ</span></nav>
-    <div class="gf-services"><header class="gf-service-hero">${hero ? `<img src="${esc(imgUrl(hero))}" alt="">` : ''}
-      <div><small>Dịch vụ Defavico</small><h1>${service ? esc(service.title) : 'Dịch vụ hỗ trợ<br>tại châu Âu'}</h1><p>${service ? esc(service.summary || '') : 'Từ giấy tờ trước chuyến đi đến phương tiện và vé tham quan tại điểm đến.'}</p></div></header>
-    <section class="gf-service-menu"><h2>Bạn cần hỗ trợ điều gì?</h2>${rows || '<p>Danh mục dịch vụ đang được cập nhật.</p>'}
-      ${services.length ? '<a class="gf-allservices" href="/tu-van?service=">Yêu cầu tư vấn dịch vụ '+gfArrow()+'</a>' : '<a class="gf-link" href="/lien-he">Liên hệ Defavico '+gfArrow()+'</a>'}</section></div></div>`;
+    <div class="gf-services"><header class="gf-service-hero">${hero ? `<img src="${esc(imgUrl(hero))}" alt="${esc(heroAlt)}">` : ''}
+      <div><small>${esc(page.eyebrow)}</small><h1>${service ? esc(service.title) : designHeading(page.title,true)}</h1><p>${esc(service ? service.summary || '' : page.description)}</p></div></header>
+    <section class="gf-service-menu"><h2>${designHeading(page.listTitle)}</h2>${rows || '<p>Danh mục dịch vụ đang được cập nhật.</p>'}
+      ${services.length ? '<a class="gf-allservices" href="/tu-van?service=">'+esc(page.allConsultLabel)+' '+gfArrow()+'</a>' : '<a class="gf-link" href="/lien-he">Liên hệ Defavico '+gfArrow()+'</a>'}</section></div></div>`;
+}
+
+function publicContactView(content, formMarkup='') {
+  const page=designSection(content,'contact');
+  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(page.address);
+  const email=designLink('mailto:'+page.email), phone=designLink('tel:'+page.tel);
+  const next=formMarkup || '<section class="gf-formpane dv-contactnext">'+
+    (page.formTitle?'<h2>'+designHeading(page.formTitle)+'</h2>':'')+
+    (page.formDescription?'<p>'+esc(page.formDescription)+'</p>':'')+
+    innerCta(page.ctaLabel,page.ctaUrl,'dv-btn dv-darkbtn')+'</section>';
+  return '<div class="gf-wrap"><nav class="gf-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <span>Liên hệ</span></nav>'+
+    '<div class="gf-contact"><section class="gf-contact-copy">'+
+    (page.eyebrow?'<small>'+esc(page.eyebrow)+'</small>':'')+
+    '<h1>'+designHeading(page.title,true)+'</h1>'+
+    (page.description?'<p>'+esc(page.description)+'</p>':'')+
+    innerImage(page.image,page.imageAlt)+
+    '<dl><div><dt>'+esc(page.officeLabel || 'Địa chỉ')+'</dt><dd>'+esc(page.address)+'</dd></div>'+
+    '<div><dt>Email</dt><dd><a href="'+esc(email)+'">'+esc(page.email)+'</a></dd></div>'+
+    '<div><dt>Điện thoại</dt><dd><a href="'+esc(phone)+'">'+esc(page.phone)+'</a></dd></div></dl>'+
+    '<div class="gf-map-actions"><a href="'+esc(map)+'" target="_blank" rel="noopener noreferrer">Mở Google Maps ↗</a>'+
+    '<button type="button" class="gf-map-toggle" aria-expanded="false" aria-controls="gf-map">Xem bản đồ tại đây</button></div>'+
+    '<div id="gf-map" hidden></div></section>'+next+'</div></div>';
 }
 
 function contactView(content, url) {
-  const context = gfContent(content,url);
-  const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(gfOffice.address);
-  return `<div class="gf-wrap"><nav class="gf-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <span>Liên hệ</span></nav>
-    <div class="gf-contact"><section class="gf-contact-copy"><small>DEFAVICO TRAVEL</small><h1>Liên hệ với<br>Defavico Travel</h1>
-    <p>Từ văn phòng tại Pháp, chúng tôi đồng hành cùng bạn trong những chuyến đi khắp châu Âu.</p>
-    <dl><div><dt>Văn phòng tại Pháp</dt><dd>${esc(gfOffice.address)}</dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:${gfOffice.email}">${gfOffice.email}</a></dd></div>
-      <div><dt>Điện thoại</dt><dd><a href="tel:${gfOffice.tel}">${gfOffice.phone}</a></dd></div></dl>
-    <div class="gf-map-actions"><a href="${esc(map)}" target="_blank" rel="noopener noreferrer">Mở Google Maps ↗</a>
-    <button type="button" class="gf-map-toggle" aria-expanded="false" aria-controls="gf-map">Xem bản đồ tại đây</button></div>
-    <div id="gf-map" hidden></div></section>
-    <section class="gf-formpane"><h2>Gửi lời nhắn</h2><p class="gf-intro">Để lại thông tin liên hệ và nội dung bạn muốn trao đổi.</p>
-      ${gfSubmit('contact',context,content)}</section></div></div>`;
+  const context=gfContent(content,url);
+  const form='<section class="gf-formpane"><h2>Gửi lời nhắn</h2><p class="gf-intro">Để lại thông tin liên hệ và nội dung bạn muốn trao đổi.</p>'+
+    gfSubmit('contact',context,content)+'</section>';
+  return publicContactView(content,form);
 }
 
 function gfRequestKey() {

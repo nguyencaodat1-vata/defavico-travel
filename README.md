@@ -14,4 +14,6 @@ Trang đăng nhập dùng email và mật khẩu được cấp. Quản trị vi
 
 Trong trang quản trị, mở tour, dịch vụ, bài viết hoặc đối tác cần sửa rồi lưu và xuất bản. Trang khách đọc danh mục đã xuất bản từ hệ thống quản trị mỗi lần mở, khi quay lại thẻ trình duyệt và mỗi 20 giây khi đang xem. Bản nháp và hồ sơ tư vấn chỉ có trong quản trị.
 
+Để thay logo, ảnh trình chiếu, chữ trên các trang hoặc liên kết ở chân trang, đăng nhập bằng tài khoản Quản trị hệ thống hoặc Biên tập nội dung. Trong mục **Nội dung website**, chọn khu vực cần sửa. Có thể tải ảnh từ thiết bị, điền mô tả ảnh và xem trước. **Lưu nháp** giữ nội dung đang hiển thị cho khách. Khi sẵn sàng, chọn **Xuất bản**. Thay đổi ở đầu trang và chân trang áp dụng cho các trang khách.
+
 Khi sửa giao diện hoặc mã nguồn, chạy `node scripts/build-pages.mjs` và đưa nội dung thư mục `pages-output/` vào thư mục gốc của nhánh `gh-pages`. Đường dẫn chia sẻ cho tour mới có dạng `/defavico-travel/tours/?id=slug-cua-tour`.
