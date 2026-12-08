@@ -451,6 +451,18 @@
       "id": "thue-xe-du-lich-vip",
       "slug": "thue-xe-du-lich-vip",
       "title": "Thuê xe du lịch VIP",
+      "vehicleGallery": [
+        {
+          "url": "/assets/vehicle-minivan.webp",
+          "type": "Minivan du lịch",
+          "caption": "Hình minh họa do AI tạo."
+        },
+        {
+          "url": "/assets/vehicle-coach.webp",
+          "type": "Xe khách du lịch",
+          "caption": "Hình minh họa do AI tạo."
+        }
+      ],
       "topic": "Vận chuyển",
       "summary": "Xe từ 8 đến 52 chỗ theo tuyến đường và quy mô đoàn.",
       "body": "Gửi điểm đón, điểm trả, ngày đi, số hành khách và lượng hành lý. Defavico sẽ trao đổi loại xe và báo giá theo lịch trình thực tế.",

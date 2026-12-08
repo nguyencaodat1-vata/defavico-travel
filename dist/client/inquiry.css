@@ -1,0 +1,19 @@
+#inquiry-form[hidden],#inquiry-receipt[hidden],#inquiry-manual[hidden]{display:none}
+.di-fields{border:0;padding:0;margin:0;min-width:0}
+.di-fields legend,#inquiry-form .di-contact-heading{font:650 1.1rem/1.35 var(--dv-sans,sans-serif);letter-spacing:0;color:#193e44;margin:0 0 12px;padding:0}
+#inquiry-form .di-contact-heading{margin:26px 0 4px}
+#inquiry-form .di-help,.di-phone{font-size:.9rem;color:#4f656a}
+#inquiry-form .di-help{margin:0 0 16px}
+.di-consent{margin:20px 0 0}
+.di-consent label{display:flex;align-items:flex-start;gap:10px;color:#324d52;font-size:.92rem;line-height:1.5}
+.di-consent input{box-sizing:border-box;flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;accent-color:#136470}
+.di-consent small{display:block;margin:5px 0 0 30px;color:#963546}
+.di-actions{margin:18px 0 0}
+#inquiry-status:not(:empty),#inquiry-email-status:not(:empty){color:#294c51;font-size:.9rem;margin:10px 0}
+.di-alternative{border-top:1px solid #d6dedb;margin-top:22px;padding:14px 0}
+.di-alternative summary{cursor:pointer;font-weight:650;color:#20555f;width:fit-content;padding:5px 0}
+.di-alternative p,.gf-wrap .di-phone{font-size:.9rem;margin:10px 0}
+#inquiry-receipt p{margin-top:12px}
+#inquiry-receipt button{margin-top:16px}
+#inquiry-receipt strong{overflow-wrap:anywhere}
+#inquiry-send:disabled{opacity:.7;cursor:progress}

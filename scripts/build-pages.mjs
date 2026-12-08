@@ -19,7 +19,7 @@ async function write(path, body) {
 const values = ['categories','catLabels','catText','gallerySlides','iconPaths','gfOffice','gfCategories'];
 const functions = [
   'esc','imgUrl','picture','ico','routeTour','tranPrice','nav','foot','kicker','trail','tourCard',
-  'postCard','designCTA','homeView','selectOpt','catalogueView','detailView','journalView',
+  'postCard','designCTA','homeView','selectOpt','catalogueView','vehicleGalleryView','detailView','journalView',
   'articleView','aboutView','notFound','normalizeText','matchesTourQuery','bindNav','bindHero','bindGallery','gfContent','gfArrow','servicesView'
 ];
 async function importWithExports(source, names) {
@@ -30,7 +30,7 @@ const guestSource = (await read(join(client,'guest.js'))).replace("'./cms.js'", 
 const guest = await importWithExports(guestSource, [...values, ...functions, 'contactView']);
 const cms = await importWithExports(await read(join(client,'cms.js')), ['asText','linkTarget','inline']);
 const contact = guest.contactView({tours:[],services:[]}, new URL(website))
-  .replace(/<section class="gf-formpane">[\s\S]*?<\/section>/, '<section class="gf-formpane dv-contactnext"><h2>Trao đổi về chuyến đi</h2><p>Chọn hành trình, ngày đi và số khách để chuẩn bị email gửi đến Defavico.</p><a class="dv-btn dv-darkbtn" href="/tu-van">Soạn yêu cầu tư vấn '+guest.ico('arrow',16)+'</a></section>');
+  .replace(/<section class="gf-formpane">[\s\S]*?<\/section>/, '<section class="gf-formpane dv-contactnext"><h2>Trao đổi về chuyến đi</h2><p>Chia sẻ hành trình dự kiến, số khách và thông tin liên hệ để chuyên viên Defavico tư vấn.</p><a class="dv-btn dv-darkbtn" href="/tu-van">Gửi yêu cầu tư vấn '+guest.ico('arrow',16)+'</a></section>');
 
 await rm(output, {recursive:true,force:true});
 await mkdir(output, {recursive:true});
@@ -41,7 +41,7 @@ await Promise.all([
   cp(join(root,'scripts/pages-client.mjs'), join(output,'catalog-client.js')),
   cp(join(root,'scripts/pages-inquiry.mjs'), join(output,'pages-inquiry.js')),
   write('admin/index.html', await read(join(root,'scripts/pages-admin.html'))),
-  write('guest.css', (await read(join(client,'guest.css'))).replaceAll("url('/assets/", "url('./assets/")),
+  write('guest.css', (await Promise.all(['guest.css','inquiry.css'].map(file=>read(join(client,file))))).join('\n').replaceAll("url('/assets/", "url('./assets/")),
   write('.nojekyll','')
 ]);
 const exported = ['esc','nav','foot','ico','homeView','catalogueView','detailView','journalView','articleView','aboutView','notFound','servicesView','tourCard','bindNav','bindHero','bindGallery','matchesTourQuery','gfOffice','categories','contact'];

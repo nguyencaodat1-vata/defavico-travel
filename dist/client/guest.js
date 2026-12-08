@@ -113,6 +113,15 @@ function bindCatalogue(root,c,url){
  root.querySelector('#dv-results').addEventListener('click',e=>{if(e.target.closest('[data-clearall]'))clear();});
  root.querySelector('.dv-mobilefilter').onclick=e=>{const b=e.currentTarget, open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);root.querySelector('.dv-filterbar').classList.toggle('show-filters',open);};sync();
 }
+function vehicleGalleryView(record) {
+ const photos = (record.vehicleGallery || []).filter(photo=>photo && imgUrl(photo.url));
+ if (!photos.length) return '';
+ return '<section class="dv-vehicle-section"><h3>Phương tiện di chuyển</h3><div class="dv-vehicle-grid">'+photos.map(photo=>
+   '<figure>'+picture(photo.url,photo.type || 'Phương tiện di chuyển')+
+   ((photo.type || photo.caption)?'<figcaption>'+(photo.type?'<strong>'+esc(photo.type)+'</strong>':'')+
+    (photo.caption?'<small>'+esc(photo.caption)+'</small>':'')+'</figcaption>':'')+'</figure>'
+ ).join('')+'</div></section>';
+}
 function detailView(t,c) {
  const days = t.days || [];
  const gallery = [...new Set([t.image,...(t.gallery || [])].map(photo => imgUrl(typeof photo === 'string' ? photo : photo?.url)).filter(Boolean))];
@@ -138,6 +147,7 @@ function detailView(t,c) {
  (days.length>1?'<button type="button" class="dv-expanddays" aria-controls="dv-days" aria-expanded="false">Mở tất cả</button>':'')+'</div>'+
  (mismatch?'<p class="dv-tripnotice">Tour công bố '+esc(t.durationDays)+' ngày. Lịch trình tham khảo bên dưới có '+days.length+' mục. Defavico sẽ xác nhận chương trình khi tư vấn.</p>':'')+
  '<div id="dv-days">'+(itinerary || '<p>Đội ngũ Defavico sẽ trao đổi lịch trình theo nhu cầu của bạn.</p>')+'</div></section>'+
+ vehicleGalleryView(t)+
  (related.length?'<div class="dv-related"><h2>Hành trình <em>liên quan</em></h2><div class="dv-cardgrid">'+related.map(item=>tourCard(item)).join('')+'</div></div>':'')+'</section>'+designCTA(t);
 }
 function journalView(c,url){const topics=[...new Set(c.posts.map(p=>p.topic).filter(Boolean))], active=url.searchParams.get('chu-de')||'';
@@ -328,6 +338,7 @@ function servicesView(content, url) {
       <span><strong>${esc(s.title)}</strong>${s.topic ? `<small>${esc(s.topic)}</small>` : ''}${s.summary ? `<small>${esc(s.summary)}</small>` : ''}</span>
       <b aria-hidden="true">+</b></summary>
       <div class="gf-service-body">${s.body ? renderRichText(s.body) : ''}
+        ${vehicleGalleryView(s)}
         ${price ? `<p>${esc(price)}</p>` : ''}
         ${s.rates?.length ? '<table class="dv-rates"><thead><tr><th>Loại xe</th><th>Đơn vị</th><th>Mức giá</th></tr></thead><tbody>'+s.rates.map(r=>'<tr><td>'+esc(r.vehicle)+'</td><td>'+esc(r.unit)+'</td><td>'+esc(r.price==null?'Theo yêu cầu':String(r.price)+' '+(s.currency||''))+'</td></tr>').join('')+'</tbody></table>':''}
         <div class="gf-servicelinks"><a class="gf-link" href="/tu-van?service=${encodeURIComponent(s.slug)}">Tư vấn dịch vụ này ${gfArrow()}</a>${service === s ? '' : '<a href="/dich-vu?service='+encodeURIComponent(s.slug)+'">Xem trang dịch vụ</a>'}</div></div></details>`;

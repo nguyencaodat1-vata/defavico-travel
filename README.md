@@ -2,7 +2,13 @@
 
 [**Mở website Defavico Travel trên GitHub Pages**](https://nguyencaodat1-vata.github.io/defavico-travel/) · [Xem các tour](https://nguyencaodat1-vata.github.io/defavico-travel/tours/) · [Trang quản trị](https://nguyencaodat1-vata.github.io/defavico-travel/admin/)
 
-Khách có thể xem lịch trình và mở email tư vấn được điền sẵn theo tour hoặc dịch vụ. [Trang quản trị demo](https://nguyencaodat1-vata.github.io/defavico-travel/admin/) dùng email và mật khẩu được cấp. Quản trị viên có thể xuất bản danh mục công khai và thực hành với hồ sơ tư vấn mẫu. [Trang quản trị vận hành](https://defavico-travel.nguyencaodat1.chatgpt.site/admin) sử dụng tài khoản có quyền truy cập hệ thống Defavico.
+## Tiếp nhận yêu cầu tư vấn
+
+Từ một tour hoặc dịch vụ, khách chọn **Tư vấn**, điền họ tên, số khách và ít nhất một cách liên hệ. Khi khách đồng ý cho Defavico lưu thông tin và bấm **Gửi yêu cầu tư vấn**, trang khách chuyển yêu cầu tới hệ thống tiếp nhận. Khách thấy mã yêu cầu sau khi hệ thống lưu thành công. Quản trị viên hoặc nhân viên tư vấn đăng nhập rồi mở **Yêu cầu tư vấn** để xem thông tin và xử lý.
+
+Khách cũng có thể chọn **Liên hệ qua email** để tự gửi thư. Nút **Mở bản nháp email** chỉ soạn nội dung trong ứng dụng email của khách. Yêu cầu gửi qua nút này do nhân viên tiếp nhận tại hộp thư.
+
+Trang đăng nhập dùng email và mật khẩu được cấp. Quản trị viên quản lý tài khoản và nghiệp vụ, biên tập viên quản lý nội dung, nhân viên tư vấn xử lý hồ sơ khách. Tài khoản demo dùng hồ sơ mẫu.
 
 ## Cập nhật danh mục trên GitHub Pages
 
