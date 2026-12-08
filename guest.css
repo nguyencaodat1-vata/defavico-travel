@@ -341,6 +341,26 @@
 .dv-vehicle-grid figcaption small{color:#526764;line-height:1.45}
 @media(max-width:620px){.dv-vehicle-grid{grid-template-columns:1fr;gap:12px}}
 
+.dv-hero:before{display:none}
+.dv-site .dv-hero-scene{position:absolute;inset:-3%;z-index:-4;width:106%;height:106%;max-width:none;object-fit:cover;filter:blur(12px)}
+.dv-slidecontrol progress.dv-track{appearance:none;border:0;height:2px;border-radius:0;color:#ffe4ad}
+.dv-slidecontrol progress.dv-track::-webkit-progress-bar{background:#d7d4bd71}
+.dv-slidecontrol progress.dv-track::-webkit-progress-value{background:#ffe4ad}
+.dv-slidecontrol progress.dv-track::-moz-progress-bar{background:#ffe4ad}
+.dv-site .dv-footer-logo{width:auto;height:auto;max-height:70px;max-width:min(170px,100%);object-fit:contain}
+.dv-herocopy,.dv-footbody>div,.dv-navitem{min-width:0}
+.dv-herocopy h1,.dv-footbody,.dv-types h3{overflow-wrap:anywhere}
+.dv-loc[hidden]{display:none}
+@media(min-width:851px){
+  .dv-navwrap{height:auto;min-height:78px}
+  .dv-nav{height:auto;flex:1;min-width:0;justify-content:flex-end;flex-wrap:wrap;row-gap:0}
+  .dv-navitem{height:auto}
+  .dv-navitem>a{max-width:24ch;white-space:normal;overflow-wrap:anywhere}
+}
+@media(min-width:851px) and (max-width:1050px){.dv-navwrap{min-height:67px}}
+@media(max-width:850px){.dv-nav.is-open{max-height:calc(100dvh - 70px);overflow-y:auto}.dv-navitem>a{white-space:normal;overflow-wrap:anywhere}}
+.dv-site .dv-navcta{white-space:normal;overflow-wrap:anywhere;max-width:18ch}
+
 #inquiry-form[hidden],#inquiry-receipt[hidden],#inquiry-manual[hidden]{display:none}
 .di-fields{border:0;padding:0;margin:0;min-width:0}
 .di-fields legend,#inquiry-form .di-contact-heading{font:650 1.1rem/1.35 var(--dv-sans,sans-serif);letter-spacing:0;color:#193e44;margin:0 0 12px;padding:0}
@@ -360,3 +380,13 @@
 #inquiry-receipt button{margin-top:16px}
 #inquiry-receipt strong{overflow-wrap:anywhere}
 #inquiry-send:disabled{opacity:.7;cursor:progress}
+
+.dv-pagecover{display:block;width:100%;height:clamp(165px,26vw,365px);object-fit:cover;border-radius:5px;margin:18px 0 26px}
+.dv-aboutservice .dv-pagecover{max-height:310px}
+.dv-page-intro{max-width:760px;white-space:pre-line;line-height:1.68;margin:12px 0 18px}
+.dv-about>div>p,.dv-aboutservice>p,.gf-contact-copy>p,.gf-formpane>p.gf-intro,.gf-service-hero p{white-space:pre-line}
+.dv-about.dv-no-cover{grid-template-columns:minmax(0,760px)}
+.gf-aside .di-image-hidden{display:none}
+.dv-partners-page{margin-top:0}
+.dv-site .dv-partners-page h1{font-size:clamp(42px,4.8vw,75px);letter-spacing:-.041em;margin:12px 0 20px}
+.gf-contact-copy h1 em,.gf-service-hero h1 em{font:inherit;color:inherit}

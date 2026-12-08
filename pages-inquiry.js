@@ -33,7 +33,9 @@ export function consultation(content,{view,esc,ico,localPath}) {
     if (!choices.length) return '';
     return '<optgroup label="'+label+'">'+choices.map(entry=>'<option value="'+esc(key+':'+entry.value)+'">'+esc(entry.title)+'</option>').join('')+'</optgroup>';
   }).join('');
-  const office = view.gfOffice;
+  const office = view.designSection(content,'contact');
+  const page = view.designSection(content,'consultation');
+  const image = page.image ? localPath(page.image) : '';
   const tripFields = [
     field('interest','Hành trình hoặc dịch vụ','<select id="pages-interest" name="interest"><option value="">Chuyến đi thiết kế riêng</option>'+options+'</select>',true),
     input('destination','Điểm đến mong muốn','maxlength="200" placeholder="Ví dụ: Nice, Monaco"',true),
@@ -48,19 +50,22 @@ export function consultation(content,{view,esc,ico,localPath}) {
     input('phone','Số điện thoại','type="tel" autocomplete="tel" maxlength="30"')
   ].join('');
   const body = `<div class="gf-wrap"><nav class="gf-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <span>Yêu cầu tư vấn</span></nav>
-<div class="gf-consult"><section class="gf-formpane"><h1>Tư vấn chuyến đi</h1><p class="gf-intro">Chia sẻ dự định của bạn với đội ngũ Defavico tại Pháp. Bạn có thể để trống ngày đi nếu lịch trình còn linh hoạt.</p>
+<div class="gf-consult"><section class="gf-formpane"><h1>${view.designHeading(page.title)}</h1>${page.description?'<p class="gf-intro">'+esc(page.description)+'</p>':''}
 <form id="inquiry-form" class="gf-form" method="dialog" novalidate>
 <fieldset id="inquiry-details" class="di-fields"><legend>Chuyến đi của bạn</legend><div class="gf-fields">${tripFields}</div>
 <h2 class="di-contact-heading">Thông tin liên hệ</h2><p class="di-help">Điền email hoặc số điện thoại để chuyên viên phản hồi.</p><div class="gf-fields">${contactFields}</div>
 <div class="di-consent"><label><input id="inquiry-consent" name="consent" type="checkbox" aria-describedby="inquiry-error-consent"> <span>Tôi đồng ý để Defavico lưu thông tin trong yêu cầu này và liên hệ tư vấn chuyến đi.</span></label><small id="inquiry-error-consent" aria-live="polite"></small></div></fieldset>
 <div class="di-actions"><button id="inquiry-send" class="gf-button" type="submit">Gửi yêu cầu tư vấn</button><p id="inquiry-status" role="status" aria-live="polite"></p></div>
-<details class="di-alternative"><summary>Liên hệ qua email</summary><p>Tự gửi thư tới <a href="mailto:${esc(office.email)}">${esc(office.email)}</a> bằng ứng dụng email của bạn.</p>
+<details class="di-alternative"><summary>Liên hệ qua email</summary><p>Tự gửi thư tới <a href="${esc(view.designLink('mailto:'+office.email))}">${esc(office.email)}</a> bằng ứng dụng email của bạn.</p>
 <div class="gf-map-actions"><button id="pages-email" class="gf-map-toggle" type="button">Mở bản nháp email</button><button type="button" id="inquiry-copy" class="gf-map-toggle">Sao chép nội dung</button></div>
 <p id="inquiry-email-status" role="status" aria-live="polite"></p><label id="inquiry-manual" class="gf-field" hidden><span>Nội dung để sao chép</span><textarea readonly rows="6"></textarea></label></details></form>
 <section id="inquiry-receipt" class="gf-confirm" tabindex="-1" hidden><h2>Đã nhận yêu cầu tư vấn</h2><p>Mã yêu cầu của bạn <strong id="inquiry-reference"></strong></p><p>Chuyên viên Defavico sẽ phản hồi qua thông tin liên hệ bạn đã cung cấp. Hãy giữ mã để tiện trao đổi.</p><button id="inquiry-new" type="button" class="gf-map-toggle">Tạo yêu cầu khác</button></section>
-<p class="di-phone">Điện thoại <a href="tel:${esc(office.tel)}">${esc(office.phone)}</a></p></section>
-<aside class="gf-aside"><img id="pages-interest-photo" src="/assets/riviera.jpg" alt="" loading="lazy"><div><small id="pages-interest-group"></small><h2 id="pages-interest-name"></h2><p id="pages-interest-summary"></p><a href="/tours">Xem các tour ${ico('arrow',16)}</a></div></aside></div></div>`;
-  return {body,title:'Yêu cầu tư vấn',state:{interests,email:office.email,defaultImage:localPath('/assets/riviera.jpg')}};
+<p class="di-phone">Điện thoại <a href="${esc(view.designLink('tel:'+office.tel))}">${esc(office.phone)}</a></p></section>
+<aside class="gf-aside"><img id="pages-interest-photo" ${image?'src="'+esc(image)+'"':'class="di-image-hidden"'} alt="${esc(page.imageAlt)}" loading="lazy"><div><small id="pages-interest-group"></small><h2 id="pages-interest-name"></h2><p id="pages-interest-summary"></p><a href="${esc(view.designLink(page.ctaUrl))}">${esc(page.ctaLabel)} ${ico('arrow',16)}</a></div></aside></div></div>`;
+  return {body,title:page.title.replace(/\s+/g,' '),desc:page.description,image:page.image,state:{
+    interests,email:office.email,defaultImage:image,defaultImageAlt:page.imageAlt,
+    asideEyebrow:page.asideEyebrow,asideTitle:page.asideTitle,asideDescription:page.asideDescription
+  }};
 }
 
 function validate(data,date,send) {
@@ -115,11 +120,16 @@ export function setupConsultation(state,{app,localPath}) {
       history.replaceState(history.state,'',url.href);
     }
     if (!customDestination) form.elements.destination.value=entry?.destination || '';
-    const generic=url.searchParams.has('service')?'Tư vấn dịch vụ':'Chuyến đi thiết kế riêng';
-    app.querySelector('#pages-interest-group').textContent=entry?.group || 'Defavico Travel';
+    const generic=url.searchParams.has('service')?'Tư vấn dịch vụ':state.asideTitle;
+    app.querySelector('#pages-interest-group').textContent=entry?.group || state.asideEyebrow;
     app.querySelector('#pages-interest-name').textContent=entry?.title || generic;
-    app.querySelector('#pages-interest-summary').textContent=entry?.summary || 'Đội ngũ tại Pháp sẽ cùng bạn lựa chọn điểm đến, lịch trình và dịch vụ phù hợp.';
-    app.querySelector('#pages-interest-photo').src=entry?.image ? localPath(entry.image) : state.defaultImage;
+    app.querySelector('#pages-interest-summary').textContent=entry?.summary || state.asideDescription;
+    const photo=app.querySelector('#pages-interest-photo');
+    const src=entry?.image ? localPath(entry.image) : state.defaultImage;
+    photo.classList.toggle('di-image-hidden',!src);
+    if(src)photo.src=src;
+    else photo.removeAttribute('src');
+    photo.alt=entry?.image ? entry.title : state.defaultImageAlt;
   }
   function capture() {
     draft=Object.fromEntries(fields.map(name=>[name,form.elements[name].value]));

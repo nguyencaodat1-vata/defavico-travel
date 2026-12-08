@@ -44,16 +44,23 @@ const emptyTours = '<div class="dv-empty" hidden id="pages-empty"><h3>Chưa tìm
 function selectPage(content, route) {
   const {section, slug, url} = route;
   const missing = {body:view.notFound(), title:'Không tìm thấy trang', missing:true};
+  const pageMeta = (key, fallbackTitle) => {
+    const section = view.designSection(content,key);
+    return {title:String(section.title || fallbackTitle).replace(/\s+/g,' ').trim(), desc:section.description, image:section.image};
+  };
   if (slug && !Object.hasOwn(groups, section)) return missing;
   if (!section && section !== '') return missing;
-  if (section === '') return {body:view.homeView(content), title:'Châu Âu, theo cách của bạn'};
+  if (section === '') {
+    const home=view.designSection(content,'home');
+    return {...pageMeta('home','Trang chủ'),body:view.homeView(content),image:home.slides?.[0]?.image};
+  }
   if (section === 'tours') {
     if (slug) {
       const tour = content.tours.find(record => record.slug === slug);
       return tour ? {body:view.detailView(tour,content), title:tour.name, desc:tour.summary, image:tour.image} : missing;
     }
     const html = view.catalogueView(content,url).replace('id="dv-results"></div>', 'id="dv-results">'+content.tours.map(t=>view.tourCard(t)).join('')+'</div>'+emptyTours);
-    return {body:html,title:'Tour châu Âu',state:{tours:content.tours}};
+    return {...pageMeta('tours','Tour châu Âu'),body:html,state:{tours:content.tours}};
   }
   if (section === 'dich-vu') {
     const wanted = slug || url.searchParams.get('service');
@@ -61,16 +68,17 @@ function selectPage(content, route) {
     if (wanted && !service) return missing;
     const serviceURL = new URL(url);
     if (service) serviceURL.searchParams.set('service',service.slug);
-    return {body:view.servicesView(content,serviceURL),title:service?.title || 'Dịch vụ hỗ trợ',desc:service?.summary,image:service?.image,state:{serviceIDs:content.services.map(record=>record.id)}};
+    const meta=service ? {title:service.title,desc:service.summary,image:service.image} : pageMeta('services','Dịch vụ hỗ trợ');
+    return {...meta,body:view.servicesView(content,serviceURL),state:{serviceIDs:content.services.map(record=>record.id)}};
   }
   if (section === 'cam-nang') {
-    if (!slug) return {body:view.journalView(content,url), title:'Cẩm nang du lịch châu Âu'};
+    if (!slug) return {...pageMeta('journal','Cẩm nang du lịch châu Âu'),body:view.journalView(content,url)};
     const post = content.posts.find(record => record.slug === slug);
     return post ? {body:view.articleView(post,content),title:post.seoTitle || post.title,desc:post.seoDescription || post.summary,image:post.image} : missing;
   }
-  if (section === 'gioi-thieu' || section === 'doi-tac') return {body:view.aboutView(content),title:section === 'doi-tac' ? 'Đối tác của Defavico' : 'Giới thiệu Defavico Travel'};
-  if (section === 'lien-he') return {body:view.contact,title:'Liên hệ',state:{address:view.gfOffice.address}};
-  if (section === 'tu-van') return consultation(content,inquiryContext);
+  if (section === 'gioi-thieu' || section === 'doi-tac') return {...pageMeta(section==='doi-tac'?'partners':'about','Defavico Travel'),body:view.aboutView(content,section)};
+  if (section === 'lien-he') return {...pageMeta('contact','Liên hệ'),body:view.publicContactView(content),state:{address:view.designSection(content,'contact').address}};
+  if (section === 'tu-van') return {...pageMeta('consultation','Yêu cầu tư vấn'), ...consultation(content,inquiryContext)};
   return missing;
 }
 
@@ -156,7 +164,7 @@ function setupMap(state) {
     mapToggle.textContent = map.hidden ? 'Xem bản đồ tại đây' : 'Thu gọn bản đồ';
     if (!map.hidden && !map.firstChild) {
       const frame = document.createElement('iframe');
-      frame.title = 'Bản đồ văn phòng Defavico tại Rungis';
+      frame.title = 'Bản đồ văn phòng Defavico';
       frame.loading = 'lazy';
       frame.referrerPolicy = 'no-referrer-when-downgrade';
       frame.src = 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponent(state.address);
@@ -226,6 +234,7 @@ function restoreInteraction(info) {
 function display(content, page, route) {
   const state = page.state || {};
   const header = localize(view.nav('/'+(route.section || ''),content));
+  const footer = localize(view.foot(content));
   const body = localize(page.body);
   const stateKey = JSON.stringify(state);
   const bodyChanged = !displayed || displayed.body!==body || displayed.stateKey!==stateKey;
@@ -233,27 +242,31 @@ function display(content, page, route) {
   const oldMain = app.querySelector('#dv-main');
   const previous = displayed;
   const interaction = previous && bodyChanged && !previous.error && !page.error ? captureInteraction() : null;
-  if (headerChanged || !oldMain) {
-    const oldBody = oldMain && !bodyChanged ? oldMain : null;
-    app.innerHTML = '<div class="dv-site">'+header+'<main id="dv-main" tabindex="-1">'+body+'</main>'+localize(view.foot())+'</div>';
-    if (oldBody) app.querySelector('#dv-main').replaceWith(oldBody);
+  if (!oldMain) {
+    app.innerHTML = '<div class="dv-site">'+header+'<main id="dv-main" tabindex="-1">'+body+'</main>'+footer+'</div>';
     view.bindNav(app);
-  } else if (bodyChanged) {
-    oldMain.innerHTML = body;
+  } else {
+    if (headerChanged) {
+      app.querySelector('.dv-skip')?.remove();
+      app.querySelector('.dv-header').outerHTML = header;
+      view.bindNav(app);
+    }
+    if (footer !== previous?.footer) app.querySelector('.dv-foot').outerHTML = footer;
+    if (bodyChanged) oldMain.innerHTML = body;
   }
   if (bodyChanged) {
     if (state.tours) setupCatalogue(state);
     if (state.interests) setupConsultation(state,inquiryContext);
     if (state.address) setupMap(state);
-    view.bindHero(app);
+    view.bindHero(app,content,localPath);
     view.bindGallery(app);
     if (page.error) app.querySelector('#pages-retry').onclick = refresh;
     if (interaction) restoreInteraction(interaction);
   }
-  displayed = {body, header, stateKey, state, error:page.error};
+  displayed = {body, header, footer, siteDesign:content.siteDesign, stateKey, state, error:page.error};
   updateHead(page,route);
   if (!previous || previous.error) {
-    const anchor = route.section === 'doi-tac' ? '.dv-aboutservice' : ['#nguon-anh','#lich-trinh'].includes(route.url.hash) ? route.url.hash : null;
+    const anchor = ['#nguon-anh','#lich-trinh'].includes(route.url.hash) ? route.url.hash : null;
     if (anchor) requestAnimationFrame(()=>app.querySelector(anchor)?.scrollIntoView());
   }
 }
@@ -291,8 +304,12 @@ async function refresh() {
       return;
     }
     currentData = undefined;
-    const body = '<section class="dv-pad dv-interior dv-empty"><h1>Chưa tải được nội dung mới nhất</h1><p>Vui lòng kiểm tra kết nối hoặc liên hệ <a href="mailto:'+view.gfOffice.email+'">'+view.gfOffice.email+'</a>.</p><button id="pages-retry" class="dv-btn dv-darkbtn" type="button">Thử lại</button></section>';
-    display({services:[]}, {body, title:'Chưa tải được nội dung',missing:true,error:true}, pageAddress());
+    const fallback = {services:[],siteDesign:displayed?.siteDesign};
+    const email=view.designSection(fallback,'contact').email;
+    const address=view.designLink('mailto:'+email);
+    const contact=address ? ' hoặc liên hệ <a href="'+esc(address)+'">'+esc(email)+'</a>' : '';
+    const body = '<section class="dv-pad dv-interior dv-empty"><h1>Chưa tải được nội dung mới nhất</h1><p>Vui lòng kiểm tra kết nối'+contact+'.</p><button id="pages-retry" class="dv-btn dv-darkbtn" type="button">Thử lại</button></section>';
+    display(fallback, {body, title:'Chưa tải được nội dung',missing:true,error:true}, pageAddress());
   } finally {
     clearTimeout(timeout);
     inFlight = false;
