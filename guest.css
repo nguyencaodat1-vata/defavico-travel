@@ -276,3 +276,56 @@
 
 .dv-credits{max-width:850px;margin-top:36px;padding-top:18px;border-top:1px solid var(--dv-line);color:#63706a;font-size:13px}.dv-site .dv-credits h2{font:600 14px var(--dv-sans);margin-bottom:6px}.dv-credits a{text-decoration:underline}.dv-rates{width:100%;margin:12px 0;border-collapse:collapse}.dv-rates th,.dv-rates td{padding:7px 4px;border-bottom:1px solid #ced6cd;text-align:left}
 .dv-emptyactions{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+
+.dv-site .dv-skip:focus{transform:translateY(0)}
+.dv-site .dv-herophoto{object-position:50% 47%}
+.dv-home-search{display:flex;align-items:stretch;max-width:490px;margin:26px 0 0;padding:5px;background:#fffcf5;border:1px solid #eadbc0;border-radius:8px;box-shadow:0 8px 30px #0d1e243b}
+.dv-home-search label{display:flex;gap:10px;align-items:center;flex:1;min-width:0;padding:0 10px;color:#5e746f}
+.dv-home-search input{width:100%;min-width:0;height:44px;border:0;outline:none;background:transparent;color:#1f3940;font-size:15px}
+.dv-home-search input:focus-visible{outline-offset:1px}
+.dv-home-search button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;padding:0 18px;border:0;border-radius:4px;background:#174047;color:white;font-weight:700}
+.dv-home-search button:hover,.dv-home-search button:focus-visible{background:#24555b}
+.dv-trip{grid-template-areas:"media title" "media info";grid-template-rows:auto 1fr;row-gap:0}
+.dv-triphead{grid-area:title;min-width:0;padding-top:12px}
+.dv-tripmedia{grid-area:media;min-width:0}
+.dv-tripinfo{grid-area:info;min-width:0}
+.dv-tripactions,.dv-itinheading,.gf-servicelinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dv-tripactions{gap:14px 20px}
+.dv-dfacts b{overflow-wrap:anywhere}
+.dv-itin{scroll-margin-top:24px}
+.dv-itinheading{justify-content:space-between;margin-bottom:12px}
+.dv-itinheading h2{margin:0}
+.dv-expanddays{min-height:42px;padding:8px 13px;border:1px solid var(--dv-line);border-radius:5px;background:transparent;color:var(--dv-ink);font-size:14px}
+.dv-site p.dv-tripnotice{margin:0 0 16px;padding:11px 14px;background:#efece1;border-inline-start:3px solid #ad8849;color:#495b57;font-size:14px}
+.dv-day summary b,.gf-service-body{overflow-wrap:anywhere}
+.gf-servicelinks>a:last-child:not(:first-child){color:#345453;text-decoration:underline;text-underline-offset:3px}
+.dv-contactnext{align-self:center;max-width:540px}
+.dv-contactnext p{margin:12px 0 18px;color:#4f625f;line-height:1.65}
+.dv-connection-note{margin:12px auto;padding:12px;width:min(90%,850px);border-inline-start:3px solid #ae894f;color:#534126;background:#f6eddb}
+.dv-connection-note button{margin-left:6px;text-decoration:underline;background:transparent;border:0;color:#344d49;font-weight:600}
+@media(max-width:850px) {
+ .dv-site .dv-menubtn,.dv-site .dv-subbtn,.dv-site .dv-slidecontrol button{min-height:44px;min-width:44px}
+ .dv-site .dv-navitem>a,.dv-site .dv-submenu a{display:flex;align-items:center;min-height:44px}
+ .dv-site .dv-navcta{min-height:42px}
+}
+@media(max-width:660px) {
+ .dv-trip{grid-template-areas:"title" "media" "info";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;row-gap:16px}
+ .dv-triphead{padding-top:0}
+ .dv-triphead h1{margin:8px 0 0}
+ .dv-home-search input,.dv-site .dv-searchlabel input,.dv-site .dv-filters select{font-size:16px}
+ .dv-home-search button{padding-inline:12px}
+ .dv-home-search{margin-top:22px;gap:1px}
+ .dv-home-search label{padding-inline:6px;gap:5px}
+ .dv-tripactions .dv-textlink,.dv-catchips button,.dv-mobilefilter,.dv-resultline .dv-reset,.dv-itinheading button{min-height:44px}
+ .dv-site .dv-catchips{gap:6px;margin:13px 0}
+ .dv-itinheading{gap:8px}
+ .dv-day summary{grid-template-columns:55px minmax(0,1fr) 20px;gap:8px}
+ .dv-day>div{padding-left:0}
+ .gf-servicelinks{gap:10px}
+}
+
+.dv-gallery{position:relative}
+.dv-ph-count{position:absolute;right:10px;bottom:10px;padding:4px 9px;border-radius:100px;background:#172e32da;color:white;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ .dv-site .gf-field>input,.dv-site .gf-field>select,.dv-site .gf-field>textarea{font-size:16px;min-height:44px}
+}

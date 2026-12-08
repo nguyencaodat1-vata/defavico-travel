@@ -1,12 +1,13 @@
 import * as view from './catalog-views.js';
+import { consultation, setupConsultation } from './pages-inquiry.js';
 
 const base = new URL('.', import.meta.url).pathname;
 const catalogURL = 'https://defavico-admin.nguyencaodat1.chatgpt.site/api/public/catalog';
-const onlineSite = 'https://defavico-travel.nguyencaodat1.chatgpt.site';
 const app = document.querySelector('#app');
 const description = 'Khám phá tour châu Âu, lịch trình từng ngày và dịch vụ du lịch của Defavico Travel.';
 const groups = {tours: 'tours', 'dich-vu': 'services', 'cam-nang': 'posts'};
 const {esc, ico} = view;
+const inquiryContext = {base, localPath, esc, ico, view, app};
 
 function localPath(path) {
   if (!path.startsWith('/') || path.startsWith('//') || (base !== '/' && path.startsWith(base))) return path;
@@ -24,7 +25,7 @@ function localPath(path) {
   return base + url.pathname.slice(1) + url.search + url.hash;
 }
 function localize(markup) {
-  return markup.replace(/\b(href|src|data-ph)="(\/(?!\/)[^"]*)"/g, (_, attr, path) => {
+  return markup.replace(/\b(href|src|data-ph|action)="(\/(?!\/)[^"]*)"/g, (_, attr, path) => {
     try { return attr+'="'+esc(localPath(path.replace(/&amp;/g, '&'))) +'"'; }
     catch { return attr+'="#"'; }
   });
@@ -39,24 +40,6 @@ function pageAddress() {
   return {section:extra.length ? null : section, slug, url, pretty:Boolean(encodedSlug)};
 }
 const emptyTours = '<div class="dv-empty" hidden id="pages-empty"><h3>Chưa tìm thấy hành trình phù hợp</h3><p>Bạn có thể thay đổi bộ lọc hoặc gửi nhu cầu để Defavico thiết kế tour riêng.</p><div class="dv-emptyactions"><a class="dv-btn dv-darkbtn" href="/tu-van">Yêu cầu thiết kế tour '+ico('arrow',15)+'</a><button class="dv-reset" type="button">Xóa bộ lọc</button></div></div>';
-
-function consultation(content) {
-  const interests = [
-    ...content.tours.map(t=>({key:'tour',value:t.slug,title:t.name,group:'Hành trình',image:localPath(t.image || '/assets/riviera.jpg'),summary:t.summary})),
-    ...content.services.map(s=>({key:'service',value:s.slug,title:s.title,group:'Dịch vụ',image:localPath(s.image || '/assets/riviera.jpg'),summary:s.summary})),
-    ...view.categories.map(c=>({key:'dong',value:c,title:c,group:'Dòng tour'}))
-  ];
-  const options = ['Hành trình','Dịch vụ','Dòng tour'].map(group => '<optgroup label="'+group+'">'+interests.map((entry,index) =>
-    entry.group===group ? '<option value="'+index+'">'+esc(entry.title)+'</option>' : '').join('')+'</optgroup>').join('');
-  const body = `<div class="gf-wrap"><nav class="gf-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <span>Yêu cầu tư vấn</span></nav>
-<div class="gf-consult"><section class="gf-formpane"><h1>Tư vấn chuyến đi</h1><p class="gf-intro">Chọn hành trình hoặc dịch vụ, sau đó trao đổi trực tiếp với đội ngũ Defavico tại Pháp.</p>
-<label class="gf-field"><span>Bạn quan tâm đến</span><select id="pages-interest"><option value="">Hành trình thiết kế riêng</option>${options}</select></label>
-<p><a id="pages-email" class="dv-btn dv-darkbtn" href="mailto:${view.gfOffice.email}">Tư vấn qua email ${ico('arrow',16)}</a></p>
-<p>Điện thoại: <a class="dv-textlink" href="tel:${view.gfOffice.tel}">${view.gfOffice.phone}</a></p>
-<p class="gf-intro">Nếu có quyền truy cập website Defavico, bạn cũng có thể <a id="pages-online" href="${onlineSite}/tu-van">gửi yêu cầu qua biểu mẫu trực tuyến</a>.</p></section>
-<aside class="gf-aside"><img id="pages-interest-photo" src="/assets/riviera.jpg" alt="" loading="lazy"><div><small id="pages-interest-group"></small><h2 id="pages-interest-name"></h2><p id="pages-interest-summary"></p><a href="/tours">Khám phá các tour ${ico('arrow',16)}</a></div></aside></div></div>`;
-  return {body, title:'Yêu cầu tư vấn', state:{interests,email:view.gfOffice.email,online:onlineSite+'/tu-van',defaultImage:localPath('/assets/riviera.jpg')}};
-}
 
 function selectPage(content, route) {
   const {section, slug, url} = route;
@@ -87,13 +70,10 @@ function selectPage(content, route) {
   }
   if (section === 'gioi-thieu' || section === 'doi-tac') return {body:view.aboutView(content),title:section === 'doi-tac' ? 'Đối tác của Defavico' : 'Giới thiệu Defavico Travel'};
   if (section === 'lien-he') return {body:view.contact,title:'Liên hệ',state:{address:view.gfOffice.address}};
-  if (section === 'tu-van') return consultation(content);
+  if (section === 'tu-van') return consultation(content,inquiryContext);
   return missing;
 }
 
-function normalize(text) {
-  return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
-}
 function setupCatalogue(state) {
   const search = app.querySelector('#dv-query');
   const controls = [...app.querySelectorAll('[data-filter]')];
@@ -110,7 +90,7 @@ function setupCatalogue(state) {
   }
   function refresh(write) {
     const filters = Object.fromEntries(controls.map(control => [control.dataset.filter, control.value]));
-    const query = normalize(search.value.trim());
+    const query = search.value.trim();
     let count = 0;
     for (const [index, card] of articles.entries()) {
       const tour = state.tours[index];
@@ -122,12 +102,18 @@ function setupCatalogue(state) {
         && (!filters.country || tour.destinations.includes(filters.country))
         && (!filters.duration || durations[filters.duration])
         && (!filters.price || prices[filters.price])
-        && (!query || normalize([tour.name, ...tour.destinations].join(' ')).includes(query));
+        && view.matchesTourQuery(tour, query);
       card.hidden = !matches;
       if (matches) count++;
     }
     for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.category === category));
     app.querySelector('#dv-count').textContent = count + ' hành trình';
+    const activeFilters = Object.values(filters).filter(Boolean).length;
+    const countEl = app.querySelector('.dv-filter-count');
+    countEl.hidden = activeFilters === 0;
+    countEl.textContent = activeFilters ? ' ('+activeFilters+')' : '';
+    const clear = app.querySelector('.dv-resultline .dv-reset');
+    clear.hidden = !activeFilters && !query && !category;
     empty.hidden = count > 0;
     const formLink = new URL(empty.querySelector('a').href);
     if (category) formLink.searchParams.set('dong', category);
@@ -179,37 +165,6 @@ function setupMap(state) {
   };
 }
 
-function setupConsultation(state) {
-  const selector = app.querySelector('#pages-interest');
-  const url = new URL(location.href);
-  const keys = ['tour', 'service', 'dong'];
-  const entries = state.interests;
-  const selected = entries.findIndex(entry => url.searchParams.get(entry.key) === entry.value);
-  selector.value = selected < 0 ? '' : String(selected);
-  function setInterest(write) {
-    const entry = selector.value === '' ? null : entries[Number(selector.value)];
-    if (write) {
-      for (const key of keys) url.searchParams.delete(key);
-      if (entry) url.searchParams.set(entry.key, entry.value);
-      history.replaceState(history.state, '', url.href);
-    }
-    const topic = entry?.title || (url.searchParams.has('service') ? 'Dịch vụ du lịch' : 'Hành trình châu Âu');
-    const subject = 'Yêu cầu tư vấn – '+topic;
-    const body = 'Chào Defavico Travel,\n\nTôi muốn được tư vấn về '+topic+'.\nNgày đi dự kiến: \nSố khách: \nNhu cầu của tôi: ';
-    app.querySelector('#pages-email').href = 'mailto:'+state.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    const online = new URL(state.online);
-    if (entry) online.searchParams.set(entry.key, entry.value);
-    else if (url.searchParams.has('service')) online.searchParams.set('service', '');
-    app.querySelector('#pages-online').href = online.href;
-    app.querySelector('#pages-interest-group').textContent = entry?.group || 'Defavico Travel';
-    app.querySelector('#pages-interest-name').textContent = topic;
-    app.querySelector('#pages-interest-summary').textContent = entry?.summary || 'Đội ngũ tại Pháp sẽ trao đổi lịch trình, thời gian và dịch vụ theo nhu cầu của bạn.';
-    app.querySelector('#pages-interest-photo').src = entry?.image || state.defaultImage;
-  }
-  setInterest(false);
-  selector.addEventListener('change',()=>setInterest(true));
-}
-
 function setMeta(attribute, name, value) {
   let el = document.head.querySelector('meta['+attribute+'="'+name+'"]');
   if (!el) {
@@ -242,23 +197,25 @@ function captureInteraction() {
   const selectedPhoto = app.querySelector('[data-ph][aria-pressed="true"]')?.dataset.ph;
   const details = new Map();
   app.querySelectorAll('details').forEach((el,i) => {
-    const key = el.classList.contains('gf-service') ? displayed.state.serviceIDs?.[i] : i;
+    const key = el.classList.contains('gf-service') ? el.dataset.serviceId : i;
     if (key != null) details.set(key, el.open);
   });
-  return {activeId:active?.id, filter:active?.dataset.filter, query:active?.id==='dv-query' ? [active.value, active.selectionStart, active.selectionEnd] : null, filterOpen, selectedPhoto, details};
+  return {activeId:active?.id, filter:active?.dataset.filter, query:['dv-query','dv-home-query'].includes(active?.id) ? [active.value, active.selectionStart, active.selectionEnd] : null, homeQuery:app.querySelector('#dv-home-query')?.value, filterOpen, selectedPhoto, details};
 }
-function restoreInteraction(info, state) {
+function restoreInteraction(info) {
+  const home = app.querySelector('#dv-home-query');
+  if (home && info.homeQuery != null) home.value = info.homeQuery;
   if (info.filterOpen) app.querySelector('.dv-mobilefilter')?.click();
   const photo = [...app.querySelectorAll('[data-ph]')].find(el => el.dataset.ph===info.selectedPhoto);
   photo?.click();
   app.querySelectorAll('details').forEach((el,i) => {
-    const key = el.classList.contains('gf-service') ? state.serviceIDs?.[i] : i;
+    const key = el.classList.contains('gf-service') ? el.dataset.serviceId : i;
     if (info.details.has(key)) el.open = info.details.get(key);
   });
   const focus = info.filter ? [...app.querySelectorAll('[data-filter]')].find(el=>el.dataset.filter===info.filter) : document.getElementById(info.activeId || '');
   if (focus) {
     focus.focus({preventScroll:true});
-    if (info.query && focus.id==='dv-query') {
+    if (info.query && ['dv-query','dv-home-query'].includes(focus.id)) {
       const [value, start, end] = info.query;
       focus.value = value;
       focus.setSelectionRange(start, end);
@@ -286,17 +243,17 @@ function display(content, page, route) {
   }
   if (bodyChanged) {
     if (state.tours) setupCatalogue(state);
-    if (state.interests) setupConsultation(state);
+    if (state.interests) setupConsultation(state,inquiryContext);
     if (state.address) setupMap(state);
     view.bindHero(app);
     view.bindGallery(app);
     if (page.error) app.querySelector('#pages-retry').onclick = refresh;
-    if (interaction) restoreInteraction(interaction,state);
+    if (interaction) restoreInteraction(interaction);
   }
   displayed = {body, header, stateKey, state, error:page.error};
   updateHead(page,route);
   if (!previous || previous.error) {
-    const anchor = route.section === 'doi-tac' ? '.dv-aboutservice' : route.url.hash === '#nguon-anh' ? '#nguon-anh' : null;
+    const anchor = route.section === 'doi-tac' ? '.dv-aboutservice' : ['#nguon-anh','#lich-trinh'].includes(route.url.hash) ? route.url.hash : null;
     if (anchor) requestAnimationFrame(()=>app.querySelector(anchor)?.scrollIntoView());
   }
 }
@@ -313,6 +270,7 @@ async function refresh() {
     if (!response.ok) throw new Error('Catalogue unavailable');
     const content = await response.json();
     if (!['tours','services','posts','partners'].every(key => Array.isArray(content[key]))) throw new Error('Invalid catalogue');
+    app.querySelector('.dv-connection-note')?.remove();
     const signature = JSON.stringify(content);
     if (signature !== currentData || displayed?.error) {
       const route = pageAddress();
@@ -320,6 +278,18 @@ async function refresh() {
       currentData = signature;
     }
   } catch {
+    const route = pageAddress();
+    if (route.section === 'tu-van' && displayed?.state.interests) {
+      if (!app.querySelector('.dv-connection-note')) {
+        const note = document.createElement('div');
+        note.className = 'dv-connection-note';
+        note.setAttribute('role','status');
+        note.innerHTML = 'Kết nối đang gián đoạn. Nội dung anh/chị đang điền vẫn được giữ trên trang này. <button type="button">Thử kết nối lại</button>';
+        note.querySelector('button').onclick = refresh;
+        app.querySelector('#dv-main').prepend(note);
+      }
+      return;
+    }
     currentData = undefined;
     const body = '<section class="dv-pad dv-interior dv-empty"><h1>Chưa tải được nội dung mới nhất</h1><p>Vui lòng kiểm tra kết nối hoặc liên hệ <a href="mailto:'+view.gfOffice.email+'">'+view.gfOffice.email+'</a>.</p><button id="pages-retry" class="dv-btn dv-darkbtn" type="button">Thử lại</button></section>';
     display({services:[]}, {body, title:'Chưa tải được nội dung',missing:true,error:true}, pageAddress());
