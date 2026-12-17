@@ -1,19 +1,65 @@
 # Defavico Travel
 
-[**Mở website Defavico Travel trên GitHub Pages**](https://nguyencaodat1-vata.github.io/defavico-travel/) · [Xem các tour](https://nguyencaodat1-vata.github.io/defavico-travel/tours/) · [Trang quản trị](https://nguyencaodat1-vata.github.io/defavico-travel/admin/)
+Website và trang quản trị của Defavico Travel trong một ứng dụng Next.js. Trang khách ở `/`, trang quản trị ở `/admin`.
 
-## Tiếp nhận yêu cầu tư vấn
+## Có gì trong website
 
-Từ một tour hoặc dịch vụ, khách chọn **Tư vấn**, điền họ tên, số khách và ít nhất một cách liên hệ. Khi khách đồng ý cho Defavico lưu thông tin và bấm **Gửi yêu cầu tư vấn**, trang khách chuyển yêu cầu tới hệ thống tiếp nhận. Khách thấy mã yêu cầu sau khi hệ thống lưu thành công. Quản trị viên hoặc nhân viên tư vấn đăng nhập rồi mở **Yêu cầu tư vấn** để xem thông tin và xử lý.
+- **Trang khách:** tour, dịch vụ, cẩm nang, giới thiệu, đối tác, liên hệ và form gửi yêu cầu tư vấn.
+- **Quản trị:** sửa tour, dịch vụ, bài viết, đối tác, ảnh và chữ trên các trang. Lưu xong là trang khách đổi theo.
+- **Yêu cầu tư vấn:** mỗi yêu cầu vào hộp thư quản trị, có trạng thái và người phụ trách.
+- **Phân quyền:** quản trị viên, biên tập nội dung, tư vấn viên.
 
-Khách cũng có thể chọn **Liên hệ qua email** để tự gửi thư. Nút **Mở bản nháp email** chỉ soạn nội dung trong ứng dụng email của khách. Yêu cầu gửi qua nút này do nhân viên tiếp nhận tại hộp thư.
+## Chạy thử trên máy
 
-Trang đăng nhập dùng email và mật khẩu được cấp. Quản trị viên quản lý tài khoản và nghiệp vụ, biên tập viên quản lý nội dung, nhân viên tư vấn xử lý hồ sơ khách. Tài khoản demo dùng hồ sơ mẫu.
+Cần [Bun](https://bun.sh) và [Docker](https://www.docker.com).
 
-## Cập nhật danh mục trên GitHub Pages
+1. Cài thư viện và tạo file cấu hình:
 
-Trong trang quản trị, mở tour, dịch vụ, bài viết hoặc đối tác cần sửa rồi lưu và xuất bản. Trang khách đọc danh mục đã xuất bản từ hệ thống quản trị mỗi lần mở, khi quay lại thẻ trình duyệt và mỗi 20 giây khi đang xem. Bản nháp và hồ sơ tư vấn chỉ có trong quản trị.
+   ```bash
+   bun install
+   cp .env.example .env
+   ```
 
-Để thay logo, ảnh trình chiếu, chữ trên các trang hoặc liên kết ở chân trang, đăng nhập bằng tài khoản Quản trị hệ thống hoặc Biên tập nội dung. Trong mục **Nội dung website**, chọn khu vực cần sửa. Có thể tải ảnh từ thiết bị, điền mô tả ảnh và xem trước. **Lưu nháp** giữ nội dung đang hiển thị cho khách. Khi sẵn sàng, chọn **Xuất bản**. Thay đổi ở đầu trang và chân trang áp dụng cho các trang khách.
+2. Mở `.env` và điền ba dòng. Tạo `BETTER_AUTH_SECRET` bằng lệnh `openssl rand -base64 32`. Mật khẩu nên có ít nhất 12 ký tự.
 
-Khi sửa giao diện hoặc mã nguồn, chạy `node scripts/build-pages.mjs` và đưa nội dung thư mục `pages-output/` vào thư mục gốc của nhánh `gh-pages`. Đường dẫn chia sẻ cho tour mới có dạng `/defavico-travel/tours/?id=slug-cua-tour`.
+   ```
+   BETTER_AUTH_SECRET=
+   SEED_ADMIN_EMAIL=
+   SEED_ADMIN_PASSWORD=
+   ```
+
+3. Tạo cơ sở dữ liệu (chỉ làm một lần, những lần sau dùng `bun run db:up`):
+
+   ```bash
+   docker run -d --name defavico-postgres -p 127.0.0.1:5442:5432 -e POSTGRES_USER=defavico -e POSTGRES_PASSWORD=defavico -e POSTGRES_DB=defavico -v defavico-pgdata:/var/lib/postgresql postgres:18
+   ```
+
+4. Tạo bảng, nạp nội dung của website cũ, rồi chạy:
+
+   ```bash
+   bun run db:migrate
+   bun run db:seed
+   bun run dev
+   ```
+
+Mở http://localhost:3100 và http://localhost:3100/admin, đăng nhập bằng email và mật khẩu đã điền ở bước 2.
+
+Khi chạy trên máy, email được ghi vào `.data/mail` và ảnh tải lên nằm trong `.data/uploads`, chưa cần tài khoản dịch vụ nào.
+
+## Đưa lên mạng
+
+Cấu hình đã chuẩn bị cho Vercel, gồm lịch gửi lại email lỗi mỗi 15 phút (`vercel.json`). Cần thêm Postgres, Resend (gửi email), Upstash Redis (giới hạn số lần gửi) và Cloudflare R2 (lưu ảnh). Mọi biến cần điền nằm trong `.env.example`.
+
+Tạo tài khoản quản trị đầu tiên trên môi trường thật:
+
+```bash
+STAFF_PASSWORD='...' bun run staff:create --email ten@congty.com --name "Họ tên" --role admin
+```
+
+## Kiểm tra trước khi gửi mã
+
+```bash
+bun run lint && bun run typecheck && bun test && bun run build
+```
+
+Quy ước viết mã nằm trong `AGENTS.md`.
